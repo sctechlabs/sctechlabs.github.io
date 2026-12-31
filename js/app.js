@@ -1,8 +1,8 @@
-// SmartConnect Technologies — Interactive Platform Logic
+// SCTechLabs — Interactive Platform Logic
 (function () {
   const I18N = window.SC_I18N;
   const COURSES = window.SC_COURSES;
-  const STORAGE_KEY = 'smartconnect_pilot_state_v1';
+  const STORAGE_KEY = 'sctechlabs_state_v1';
   const LIFETIME_PRICE = 399;
 
   // Persistent State

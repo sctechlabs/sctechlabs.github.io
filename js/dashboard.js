@@ -1,10 +1,10 @@
-// SmartConnect Technologies — Learner Studio & Course Player Engine
+// SCTechLabs — Learner Studio & Course Player Engine
 // Bilingual (EN & BM), 100% original workspace with full dashboard & player parity.
 
 (function () {
   const COURSES = window.SC_COURSES || [];
-  const PILOT_KEY = 'smartconnect_pilot_state_v1';
-  const STUDIO_KEY = 'smartconnect_studio_v1';
+  const PILOT_KEY = 'sctechlabs_state_v1';
+  const STUDIO_KEY = 'sctechlabs_studio_v1';
 
   // Bilingual Studio UI Dictionary
   const DICT = {
@@ -20,7 +20,7 @@
       tabTools: 'Habit Studio',
       railCatalog: 'Explore Catalog',
       railLanguage: 'Language',
-      railBackHome: '← Back to SmartConnect Home',
+      railBackHome: '← Back to SCTechLabs Home',
       btnPlanStudy: 'Schedule Study Time',
       btnBrowseMore: '+ Add Courses',
       greetingMorning: 'Good morning',
@@ -144,7 +144,7 @@
       tabTools: 'Studio Tabiat',
       railCatalog: 'Teroka Katalog',
       railLanguage: 'Bahasa',
-      railBackHome: '← Kembali ke Utama SmartConnect',
+      railBackHome: '← Kembali ke Utama SCTechLabs',
       btnPlanStudy: 'Jadual Masa Belajar',
       btnBrowseMore: '+ Tambah Kursus',
       greetingMorning: 'Selamat pagi',
@@ -393,7 +393,7 @@
       messages: [
         {
           id: 'th-faculty',
-          sender: 'SmartConnect AI Faculty',
+          sender: 'SCTechLabs AI & Venture Faculty',
           role: { en: 'Curriculum Mentor Team', ms: 'Pasukan Mentor Kurikulum' },
           unread: true,
           items: [
@@ -401,15 +401,15 @@
               from: 'incoming',
               time: 'Today · 09:15',
               text: {
-                en: 'Welcome to SmartConnect Learner Studio! Start with your unlocked Module 1, bookmark key prompts in Lesson Notes, and reply here anytime you have a question about a lab.',
-                ms: 'Selamat datang ke Studio Pelajar SmartConnect! Mulakan dengan Modul 1 anda, simpan prompt penting dalam Nota Pelajaran, dan balas di sini jika ada soalan.',
+                en: 'Welcome to SCTechLabs Learner Studio! Start with your unlocked Module 1, bookmark key prompts in Lesson Notes, and reply here anytime you have a question about a lab.',
+                ms: 'Selamat datang ke Studio Pelajar SCTechLabs! Mulakan dengan Modul 1 anda, simpan prompt penting dalam Nota Pelajaran, dan balas di sini jika ada soalan.',
               },
             },
           ],
         },
         {
           id: 'th-support',
-          sender: 'SmartConnect Learner Support',
+          sender: 'SCTechLabs Learner Support',
           role: { en: 'Billing & Technical Desk', ms: 'Meja Bil & Teknikal' },
           unread: false,
           items: [
@@ -511,7 +511,7 @@
     studio.purchases.unshift({
       id: `INV-${Date.now().toString().slice(-6)}`,
       date: new Date().toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' }),
-      item: 'SmartConnect All-Access Lifetime Pass (All 8 Courses)',
+      item: 'SCTechLabs All-Access Lifetime Pass (All 8 Courses)',
       amount: 'RM399',
       method: (studio.paymentMethods.find((p) => p.isDefault) || { type: 'FPX Online Banking' }).type,
       status: 'Paid · Lifetime',
@@ -705,7 +705,10 @@
       month: 'long',
       year: 'numeric',
     });
-    document.getElementById('studioDateKicker').textContent = `SMARTCONNECT LEARNER STUDIO · ${dateStr.toUpperCase()}`;
+    document.getElementById('studioDateKicker').textContent = `SCTECHLABS LEARNER STUDIO · ${dateStr.toUpperCase()}`;
+
+    const mobAv = document.getElementById('mobileAvatarInitials');
+    if (mobAv) mobAv.textContent = initials || 'SC';
 
     const owned = getOwnedCourses();
     const activeOwned = owned.filter((c) => !studio.archived.includes(c.id));
@@ -811,6 +814,116 @@
         switchDashboardTab('courses');
       });
     }
+  }
+
+  // Render Redesigned Floating Account & Navigation Popover (Image 2 functions, 100% SCTechLabs look)
+  function renderAccountMenuPopover() {
+    const pop = document.getElementById('accountMenuPopover');
+    if (!pop) return;
+    const isMs = pilot.lang === 'ms';
+    const user = pilot.user || { name: 'Builder', email: '' };
+    const initials = user.name
+      .split(' ')
+      .map((p) => p[0])
+      .slice(0, 2)
+      .join('')
+      .toUpperCase();
+    const unreadNotifs = (studio.notifications || []).filter((n) => n.unread).length;
+    const unreadMsgs = (studio.messages || []).filter((m) => m.unread).length;
+
+    pop.innerHTML = `
+      <div class="acc-pop-hero">
+        <div class="acc-pop-avatar">${initials || 'SC'}</div>
+        <div style="min-width:0;">
+          <strong>${user.name}</strong>
+          <small>${user.email}</small>
+        </div>
+      </div>
+
+      <div class="acc-pop-group">
+        <button type="button" class="acc-pop-item" data-ap-tab="courses">
+          <span>${isMs ? 'Pembelajaran Saya' : 'My Learning'}</span>
+          <span class="acc-pop-pill soft">${getOwnedCourses().length}</span>
+        </button>
+        <button type="button" class="acc-pop-item" data-ap-tab="wishlist">
+          <span>${isMs ? 'Disimpan / Senarai Hajat' : 'Saved / Wishlist'}</span>
+          <span class="acc-pop-pill soft">${studio.wishlist.length}</span>
+        </button>
+        <button type="button" class="acc-pop-item" data-ap-tab="lists">
+          <span>${isMs ? 'Koleksi Saya' : 'My Collections'}</span>
+        </button>
+        <button type="button" class="acc-pop-item" data-ap-tab="certifications">
+          <span>${isMs ? 'Sijil & Projek' : 'Credentials'}</span>
+        </button>
+      </div>
+
+      <div class="acc-pop-group">
+        <button type="button" class="acc-pop-item" id="apOpenNotifs">
+          <span>${isMs ? 'Notifikasi' : 'Notifications'}</span>
+          ${unreadNotifs > 0 ? `<span class="acc-pop-pill coral">${unreadNotifs > 9 ? '9+' : unreadNotifs}</span>` : ''}
+        </button>
+        <button type="button" class="acc-pop-item" data-ap-tab="messages">
+          <span>${isMs ? 'Mesej & Mentor' : 'Messages'}</span>
+          ${unreadMsgs > 0 ? `<span class="acc-pop-pill teal">${unreadMsgs > 9 ? '9+' : unreadMsgs}</span>` : ''}
+        </button>
+      </div>
+
+      <div class="acc-pop-group">
+        <button type="button" class="acc-pop-item" data-ap-acc="settings"><span>${isMs ? 'Tetapan Akaun' : 'Account Settings'}</span></button>
+        <button type="button" class="acc-pop-item" data-ap-acc="payments"><span>${isMs ? 'Kaedah Pembayaran' : 'Payment Methods'}</span></button>
+        <button type="button" class="acc-pop-item" data-ap-acc="plans"><span>${isMs ? 'Akses & Pelan' : 'Access & Plans'}</span></button>
+        <button type="button" class="acc-pop-item" data-ap-acc="credits">
+          <span>${isMs ? 'Kredit SCTechLabs' : 'SCTechLabs Credits'}</span>
+          <span class="acc-pop-pill soft">RM${studio.credits.toFixed(0)}</span>
+        </button>
+        <button type="button" class="acc-pop-item" data-ap-acc="history"><span>${isMs ? 'Sejarah Pembelian' : 'Purchase History'}</span></button>
+      </div>
+
+      <div class="acc-pop-group">
+        <button type="button" class="acc-pop-item" id="apToggleLang">
+          <span>${isMs ? 'Bahasa' : 'Language'}</span>
+          <span class="acc-pop-pill soft">${pilot.lang === 'ms' ? 'Bahasa Malaysia' : 'English'}</span>
+        </button>
+        <button type="button" class="acc-pop-item danger" id="apSignOut">
+          <span>${isMs ? 'Log Keluar' : 'Sign out'}</span>
+        </button>
+      </div>
+    `;
+
+    pop.querySelectorAll('[data-ap-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pop.hidden = true;
+        switchDashboardTab(btn.dataset.apTab);
+      });
+    });
+
+    pop.querySelectorAll('[data-ap-acc]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pop.hidden = true;
+        studio.accountSubTab = btn.dataset.apAcc;
+        switchDashboardTab('account');
+      });
+    });
+
+    document.getElementById('apOpenNotifs').addEventListener('click', () => {
+      pop.hidden = true;
+      renderNotificationsDrawer();
+      document.getElementById('notifDrawer').hidden = false;
+    });
+
+    document.getElementById('apToggleLang').addEventListener('click', () => {
+      pilot.lang = pilot.lang === 'en' ? 'ms' : 'en';
+      player.captionLang = pilot.lang;
+      saveAll();
+      renderAllDashboard();
+      renderAccountMenuPopover();
+    });
+
+    document.getElementById('apSignOut').addEventListener('click', () => {
+      if (window.SCAuth) window.SCAuth.signOut();
+      pilot.user = null;
+      window.location.href = 'index.html';
+    });
   }
 
   // Render Slide-Over Notifications Drawer
@@ -1350,7 +1463,7 @@
       bodyHtml = `
         <div class="tool-box">
           <h3>${isMs ? 'Status Akses Semasa Anda' : 'Your Current Access & Plans'}</h3>
-          <p>${isMs ? 'SmartConnect menggunakan bayaran sekali sahaja — tiada yuran langganan bulanan.' : 'SmartConnect uses one-time payments only — zero recurring monthly subscriptions.'}</p>
+          <p>${isMs ? 'SCTechLabs menggunakan bayaran sekali sahaja — tiada yuran langganan bulanan.' : 'SCTechLabs uses one-time payments only — zero recurring monthly subscriptions.'}</p>
           <div class="credit-hero-card">
             <div>
               <span style="font-size:0.74rem;letter-spacing:0.1em;font-weight:800;color:#9EE7D8;">
@@ -1389,7 +1502,7 @@
       bodyHtml = `
         <div class="tools-grid">
           <div class="tool-box">
-            <h3>${isMs ? 'Baki Kredit SmartConnect' : 'SmartConnect Credits Balance'}</h3>
+            <h3>${isMs ? 'Baki Kredit SCTechLabs' : 'SCTechLabs Credits Balance'}</h3>
             <p>${isMs ? 'Gunakan kredit atau baucar ke atas pembelian kursus atau Pas Seumur Hidup RM399.' : 'Apply credits or promotional vouchers toward any one-time course or the RM399 Lifetime Pass.'}</p>
             <div class="credit-hero-card">
               <div>
@@ -1877,7 +1990,7 @@
              </div>`
           : `<div class="empty-panel" style="margin-bottom:1.5rem;">
                <h3>${pilot.lang === 'ms' ? 'Lengkapkan 100% kursus untuk membuka sijil projek anda' : 'Complete 100% of any course to unlock your Capstone Credential'}</h3>
-               <p>${pilot.lang === 'ms' ? 'Setiap sijil SmartConnect turut memaparkan projek AI sebenar yang telah anda bina.' : 'Every SmartConnect credential verifies both course completion and your shipped AI deliverable.'}</p>
+               <p>${pilot.lang === 'ms' ? 'Setiap sijil SCTechLabs turut memaparkan projek AI atau startup sebenar yang telah anda bina.' : 'Every SCTechLabs credential verifies both course completion and your shipped AI or venture deliverable.'}</p>
              </div>`
       }
 
@@ -1947,7 +2060,7 @@
                       <div class="reminder-item">
                         <div>
                           <strong>${r.title}</strong>
-                          <small>${c ? c.title[pilot.lang] : 'SmartConnect Studio'} · ${r.days.join(', ')} @ ${r.time} (${r.duration}m)</small>
+                          <small>${c ? c.title[pilot.lang] : 'SCTechLabs Studio'} · ${r.days.join(', ')} @ ${r.time} (${r.duration}m)</small>
                         </div>
                         <div style="display:flex;gap:0.4rem;">
                           <button type="button" class="sc-btn sc-btn-outline sc-btn-sm" data-export-rem="${r.id}">.ics</button>
@@ -3006,7 +3119,7 @@
     );
     return {
       id: `rem-${Date.now()}`,
-      title: document.getElementById('schedTitleInput').value.trim() || 'SmartConnect Study Session',
+      title: document.getElementById('schedTitleInput').value.trim() || 'SCTechLabs Study Session',
       courseId: document.getElementById('schedCourseSelect').value,
       time: document.getElementById('schedTimeInput').value || '20:30',
       duration: Number(document.getElementById('schedDurationSelect').value) || 30,
@@ -3027,15 +3140,15 @@
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//SmartConnect Technologies//Learner Studio//EN',
+      'PRODID:-//SCTechLabs//Learner Studio//EN',
       'BEGIN:VEVENT',
       `UID:${rem.id}@sctechlabs.github.io`,
       `DTSTAMP:${fmtIcs(new Date())}`,
       `DTSTART:${fmtIcs(start)}`,
       `DTEND:${fmtIcs(end)}`,
       `RRULE:FREQ=WEEKLY;BYDAY=${byDay}`,
-      `SUMMARY:SmartConnect Study — ${rem.title}`,
-      `DESCRIPTION:Focus course: ${course ? course.title.en : 'SmartConnect Learner Studio'} (https://sctechlabs.github.io/dashboard.html)`,
+      `SUMMARY:SCTechLabs Study — ${rem.title}`,
+      `DESCRIPTION:Focus course: ${course ? course.title.en : 'SCTechLabs Learner Studio'} (https://sctechlabs.github.io/dashboard.html)`,
       'END:VEVENT',
       'END:VCALENDAR',
     ].join('\r\n');
@@ -3044,7 +3157,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'smartconnect-study-rhythm.ics';
+    a.download = 'sctechlabs-study-rhythm.ics';
     a.click();
     URL.revokeObjectURL(url);
     showToast(pilot.lang === 'ms' ? 'Fail kalendar (.ics) dimuat turun!' : 'Calendar reminder (.ics) downloaded!');
@@ -3062,10 +3175,10 @@
   function openCertificateModal(courseId) {
     const course = getCourseById(courseId);
     if (!course) return;
-    const learnerName = (pilot.user && pilot.user.name) || 'SmartConnect Builder';
+    const learnerName = (pilot.user && pilot.user.name) || 'SCTechLabs Builder';
     document.getElementById('certPreviewBody').innerHTML = `
       <div class="cert-frame">
-        <span class="cert-kicker">SMARTCONNECT TECHNOLOGIES · VERIFIED CAPSTONE CREDENTIAL</span>
+        <span class="cert-kicker">SCTECHLABS · VERIFIED CAPSTONE CREDENTIAL</span>
         <h2>${learnerName}</h2>
         <p style="margin:0.25rem 0;color:var(--ink-500);font-size:0.86rem;">
           ${pilot.lang === 'ms' ? 'telah berjaya menamatkan trek praktikal dwibahasa' : 'has successfully completed the practical bilingual track'}
@@ -3188,7 +3301,18 @@
       renderProfileAndRailCounts();
     });
     document.getElementById('openMsgHeaderBtn').addEventListener('click', () => switchDashboardTab('messages'));
-    document.getElementById('openAccountHeaderBtn').addEventListener('click', () => switchDashboardTab('account'));
+    const toggleAccountPopover = (e) => {
+      e.stopPropagation();
+      const pop = document.getElementById('accountMenuPopover');
+      const qp = document.getElementById('quickCoursesPopover');
+      if (qp) qp.hidden = true;
+      const willOpen = pop.hidden;
+      if (willOpen) renderAccountMenuPopover();
+      pop.hidden = !willOpen;
+    };
+    document.getElementById('openAccountHeaderBtn').addEventListener('click', toggleAccountPopover);
+    const mobAvBtn = document.getElementById('mobileAvatarBtn');
+    if (mobAvBtn) mobAvBtn.addEventListener('click', toggleAccountPopover);
     document.getElementById('railProfileBox').addEventListener('click', () => switchDashboardTab('account'));
     document.getElementById('railProfileBox').style.cursor = 'pointer';
 
@@ -3268,9 +3392,11 @@
       if (!e.target.closest('.pt-progress-wrap')) {
         document.getElementById('ptProgressPopover').hidden = true;
       }
-      if (!e.target.closest('.util-pop-wrap')) {
+      if (!e.target.closest('.util-pop-wrap') && !e.target.closest('#mobileAvatarBtn')) {
         const qp = document.getElementById('quickCoursesPopover');
         if (qp) qp.hidden = true;
+        const ap = document.getElementById('accountMenuPopover');
+        if (ap) ap.hidden = true;
       }
     });
 

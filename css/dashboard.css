@@ -1,5 +1,5 @@
 /* =====================================================================
-   SmartConnect Technologies — Learner Studio Design System
+   SCTechLabs — Learner Studio Design System
    100% Original Architecture: Deep-Plum Left Rail + Warm Ivory Bento Canvas
    + Left-Syllabus / Right-Theater Course Studio
    ===================================================================== */
@@ -721,7 +721,7 @@ img { max-width: 100%; display: block; }
 .util-badge.teal { background: var(--teal-500); }
 .util-badge.zero { display: none; }
 
-/* Quick Jump Popover (100% distinct SmartConnect floating deck) */
+/* Quick Jump Popover (100% distinct SCTechLabs floating deck) */
 .util-popover {
   position: absolute;
   top: 48px;
@@ -734,6 +734,121 @@ img { max-width: 100%; display: block; }
   box-shadow: var(--shadow-md);
   padding: 0.85rem;
   z-index: 85;
+}
+
+/* Redesigned Floating Account & Navigation Popover (Image 2 function, 100% SCTechLabs look) */
+.account-popover {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 318px;
+  max-width: calc(100vw - 1.5rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(31, 11, 46, 0.22);
+  overflow: hidden;
+  z-index: 95;
+}
+
+.acc-pop-hero {
+  background: linear-gradient(135deg, var(--plum-950), #4B1D6C 68%, #1C665A);
+  color: #fff;
+  padding: 1rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.acc-pop-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--coral-500), var(--gold-500));
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.acc-pop-hero strong {
+  display: block;
+  font-size: 0.94rem;
+  line-height: 1.2;
+}
+.acc-pop-hero small {
+  display: block;
+  font-size: 0.74rem;
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 210px;
+}
+
+.acc-pop-group {
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  gap: 2px;
+}
+.acc-pop-group:last-child { border-bottom: none; }
+
+.acc-pop-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0.55rem 0.7rem;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s, color 0.14s;
+}
+.acc-pop-item:hover {
+  background: var(--plum-50);
+  color: var(--plum-900);
+}
+.acc-pop-item.danger {
+  color: var(--coral-600);
+  font-weight: 700;
+}
+.acc-pop-item.danger:hover {
+  background: var(--coral-100);
+}
+
+.acc-pop-pill {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+}
+.acc-pop-pill.coral { background: var(--coral-500); color: #fff; }
+.acc-pop-pill.teal { background: var(--teal-500); color: #fff; }
+.acc-pop-pill.soft { background: var(--plum-100); color: var(--plum-900); }
+
+.mobile-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.mobile-avatar-trigger {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  background: linear-gradient(135deg, var(--teal-500), var(--coral-500));
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
 }
 
 .qp-head {
@@ -1019,13 +1134,16 @@ img { max-width: 100%; display: block; }
   }
   .account-subtabs::-webkit-scrollbar { display: none; }
   .acc-subtab { flex-shrink: 0; white-space: nowrap; }
-  .util-popover {
+  .util-popover,
+  .account-popover {
     position: fixed;
     left: 0.75rem;
     right: 0.75rem;
-    top: 64px;
+    top: 60px;
     width: auto;
     max-width: none;
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
   }
 }
 

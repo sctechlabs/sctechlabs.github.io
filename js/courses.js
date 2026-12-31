@@ -1,5 +1,5 @@
-// SmartConnect Technologies — Bilingual Course Catalogue (EN & BM)
-// 4 practical tracks across Learn -> Build -> Launch stages
+// SCTechLabs — Bilingual AI, Emerging Tech & Entrepreneurship Course Catalogue (EN & BM)
+// 4 practical tracks designed to turn learners into builders and new tech entrepreneurs
 
 window.SC_COURSES = [
   {
@@ -10,61 +10,61 @@ window.SC_COURSES = [
     origin: 'original',
     priceRM: 89,
     rating: 4.9,
-    reviews: 128,
-    duration: '4h 20m',
+    reviews: 142,
+    duration: '4h 30m',
     lessonsCount: 14,
     languages: ['EN', 'BM'],
     image: 'assets/images/track-genai.jpg',
     instructor: {
-      name: 'SmartConnect AI Faculty',
-      roleEn: 'Applied AI & Workplace Productivity Curriculum Team',
-      roleMs: 'Pasukan Kurikulum AI Gunaan & Produktiviti Kerja',
+      name: 'SCTechLabs AI Faculty',
+      roleEn: 'Applied Generative AI & Multimodal Systems',
+      roleMs: 'Fakulti AI Generatif Gunaan & Sistem Multimodal',
     },
     title: {
-      en: 'Generative AI at Work: Bilingual Prompting & Daily Productivity',
-      ms: 'AI Generatif di Tempat Kerja: Prompting Dwibahasa & Produktiviti Harian',
+      en: 'Applied Generative AI & Multimodal Systems for Modern Builders',
+      ms: 'AI Generatif Gunaan & Sistem Multimodal untuk Pembina Moden',
     },
     summary: {
-      en: 'Go beyond basic chat. Build repeatable prompt systems for reports, meeting analysis, research synthesis, and executive emails in English and Bahasa Malaysia.',
-      ms: 'Melangkaui sembang asas. Bina sistem prompt boleh guna semula untuk laporan, analisis mesyuarat, penyelidikan, dan e-mel rasmi dalam Bahasa Inggeris & BM.',
+      en: 'Master structured prompt engineering, vision & voice AI workflows, document intelligence, and package your first commercial AI productivity service in English and Bahasa Malaysia.',
+      ms: 'Kuasai kejuruteraan prompt berstruktur, aliran kerja AI visual & suara, analisis dokumen, serta pakejkan perkhidmatan produktiviti AI komersial pertama anda dalam EN & BM.',
     },
     projectDeliverable: {
-      en: 'Personal AI Prompt Playbook & Automated Weekly Report Assistant',
-      ms: 'Buku Panduan Prompt AI Peribadi & Pembantu Laporan Mingguan Automatik',
+      en: 'Monetizable AI Prompt Playbook & Bilingual Executive Copilot',
+      ms: 'Buku Panduan Prompt AI Komersial & Pembantu Eksekutif Dwibahasa',
     },
     modules: [
       {
         id: 'm1',
-        duration: '12 min',
+        duration: '14 min',
         freePreview: true,
         title: {
-          en: '1. Structured Prompt Frameworks (Context, Role, Output)',
-          ms: '1. Rangka Kerja Prompt Berstruktur (Konteks, Peranan, Hasil)',
+          en: '1. Structured Prompt Architecture (C.R.O.C) & Model Selection',
+          ms: '1. Seni Bina Prompt Berstruktur (C.R.O.C) & Pemilihan Model',
         },
         script: {
-          en: 'Learn the 4-part C.R.O.C formula to turn vague prompts into consistent, workplace-ready documents in seconds. Includes real Malaysian SME and university office templates.',
-          ms: 'Pelajari formula 4 bahagian C.R.O.C untuk menukar arahan kabur menjadi dokumen pejabat berkualiti tinggi dalam beberapa saat. Termasuk templat PKS dan pejabat di Malaysia.',
+          en: 'Move from casual chatting to engineering reliable AI outputs. Learn how founders and consultants structure context, constraints, and evaluation rubrics across frontier models.',
+          ms: 'Melangkah daripada sembang biasa kepada kejuruteraan output AI yang konsisten. Pelajari cara pengasas menyusun konteks, kekangan, dan rubrik penilaian merentasi model AI moden.',
         },
         actionTip: {
-          en: 'Hands-on exercise: Draft a bilingual stakeholder brief from raw meeting notes.',
-          ms: 'Latihan praktikal: Draf taklimat pihak berkepentingan dwibahasa daripada nota mesyuarat.',
+          en: 'Venture Lab: Build a repeatable bilingual proposal generator for SME clients.',
+          ms: 'Makmal Usaha Niaga: Bina penjana kertas cadangan dwibahasa untuk pelanggan PKS.',
         },
       },
       {
         id: 'm2',
         duration: '18 min',
-        freePreview: true,
+        freePreview: false,
         title: {
-          en: '2. Research Synthesis & Fact-Checking with AI',
-          ms: '2. Sintesis Penyelidikan & Semakan Fakta dengan AI',
+          en: '2. Multimodal AI: Vision, Voice & Document Intelligence',
+          ms: '2. AI Multimodal: Penglihatan, Suara & Kepintaran Dokumen',
         },
         script: {
-          en: 'Upload PDFs, policy briefs, and market data safely. Learn citation verification habits so you never ship hallucinated numbers.',
-          ms: 'Muat naik PDF, kertas dasar, dan data pasaran dengan selamat. Pelajari teknik pengesahan sumber supaya anda tidak tersalah guna fakta.',
+          en: 'Combine PDFs, invoices, spreadsheets, and audio recordings to extract verified insights with zero hallucinations.',
+          ms: 'Gabungkan PDF, invois, hamparan data, dan rakaman audio untuk mengekstrak maklumat sahih tanpa halusinasi.',
         },
         actionTip: {
-          en: 'Hands-on exercise: Summarize a 30-page industry report into 5 executive takeaways.',
-          ms: 'Latihan praktikal: Ringkaskan laporan industri 30 halaman kepada 5 isi penting.',
+          en: 'Lab: Automate meeting-to-action briefs from voice notes and financial tables.',
+          ms: 'Makmal: Automasi ringkasan mesyuarat daripada nota suara dan jadual kewangan.',
         },
       },
       {
@@ -72,16 +72,16 @@ window.SC_COURSES = [
         duration: '24 min',
         freePreview: false,
         title: {
-          en: '3. Capstone Build: Your Reusable Work AI Assistant',
-          ms: '3. Projek Akhir: Pembantu AI Kerja Boleh Guna Semula Anda',
+          en: '3. Capstone: Packaging Your First AI Micro-Service Offer',
+          ms: '3. Projek Akhir: Mempakejkan Tawaran Perkhidmatan Mikro AI Pertama',
         },
         script: {
-          en: 'Package your top 10 work workflows into a custom AI workspace you can share with colleagues or clients.',
-          ms: 'Pakejkan 10 aliran kerja utama anda ke dalam ruang kerja AI khas yang boleh dikongsi bersama rakan sekerja.',
+          en: 'Turn your custom AI workspace into a productized service package you can pitch to local businesses and teams.',
+          ms: 'Tukarkan ruang kerja AI tersuai anda kepada pakej perkhidmatan yang sedia ditawarkan kepada perniagaan tempatan.',
         },
         actionTip: {
-          en: 'Deliverable: Export and publish your Prompt Playbook link.',
-          ms: 'Hasil projek: Eksport dan terbitkan pautan Buku Panduan Prompt anda.',
+          en: 'Deliverable: Publish your client-ready AI Service Playbook & pricing sheet.',
+          ms: 'Hasil Projek: Terbitkan Buku Panduan Perkhidmatan AI & helaian harga anda.',
         },
       },
     ],
@@ -95,27 +95,27 @@ window.SC_COURSES = [
     origin: 'original',
     priceRM: 119,
     rating: 4.9,
-    reviews: 96,
-    duration: '6h 15m',
+    reviews: 118,
+    duration: '6h 20m',
     lessonsCount: 18,
     languages: ['EN', 'BM'],
     image: 'assets/images/track-building.jpg',
     instructor: {
-      name: 'SmartConnect Engineering Faculty',
-      roleEn: 'Web Architecture, AI Coding & Deployment Team',
-      roleMs: 'Pasukan Seni Bina Web, Kod AI & Pelancaran',
+      name: 'SCTechLabs Product Engineering',
+      roleEn: 'AI-Assisted Software & Cloud Launch Team',
+      roleMs: 'Pasukan Perisian Berbantukan AI & Pelancaran Awan',
     },
     title: {
-      en: 'Building Real Websites & Web Apps with AI Coding Tools & GitHub',
-      ms: 'Membina Laman Web & Aplikasi Sebenar dengan AI Coding & GitHub',
+      en: 'AI-Assisted Full-Stack Web Products & Zero-Cost Cloud Launch',
+      ms: 'Produk Web Full-Stack Berbantukan AI & Pelancaran Awan Kos Sifar',
     },
     summary: {
-      en: 'No computer science degree needed. Design, code, debug, and deploy a live responsive website and web tool using VS Code, AI coding assistants, and GitHub Pages.',
-      ms: 'Tiada ijazah sains komputer diperlukan. Reka bentuk, kod, nyahpepijat, dan lancarkan laman web responsif secara langsung menggunakan VS Code, AI, dan GitHub Pages.',
+      en: 'Turn a startup concept into a live, responsive web application without a CS degree. Use AI coding studios, GitHub workflows, and cloud hosting to ship products customers can use today.',
+      ms: 'Tukar idea startup menjadi aplikasi web responsif sebenar tanpa ijazah sains komputer. Gunakan studio kod AI, GitHub, dan hos awan untuk melancarkan produk hari ini.',
     },
     projectDeliverable: {
-      en: 'Live Deployed Bilingual Web App hosted on GitHub Pages',
-      ms: 'Aplikasi Web Dwibahasa Aktif yang Dihoskan di GitHub Pages',
+      en: 'Live Revenue-Ready Bilingual Web App Deployed to Production',
+      ms: 'Aplikasi Web Dwibahasa Sedia Jana Hasil yang Dilancarkan Secara Langsung',
     },
     modules: [
       {
@@ -123,254 +123,50 @@ window.SC_COURSES = [
         duration: '15 min',
         freePreview: true,
         title: {
-          en: '1. Setting Up Your AI Coding Studio (VS Code + GitHub)',
-          ms: '1. Menyediakan Studio Kod AI Anda (VS Code + GitHub)',
+          en: '1. Spec-Driven AI Coding Studio & GitHub Workflow',
+          ms: '1. Studio Kod AI Berasaskan Spesifikasi & Aliran Kerja GitHub',
         },
         script: {
-          en: 'Configure your local workspace, write clear technical specs for AI coding assistants, and commit your first clean project to GitHub.',
-          ms: 'Konfigurasi ruang kerja anda, tulis spesifikasi teknikal yang jelas untuk pembantu kod AI, dan simpan projek pertama ke GitHub.',
+          en: 'Write crisp product specifications so AI coding tools build clean, maintainable web apps instead of fragile prototypes.',
+          ms: 'Tulis spesifikasi produk yang jelas supaya pembantu kod AI membina aplikasi web yang kemas dan mudah diselenggara.',
         },
         actionTip: {
-          en: 'Hands-on exercise: Create your repository and push an interactive landing page.',
-          ms: 'Latihan praktikal: Cipta repositori anda dan muat naik halaman pendaratan interaktif.',
+          en: 'Lab: Initialize your startup repository and deploy v0.1 live.',
+          ms: 'Makmal: Mulakan repositori startup anda dan lancarkan versi v0.1 secara langsung.',
         },
       },
       {
         id: 'm2',
         duration: '22 min',
-        freePreview: true,
+        freePreview: false,
         title: {
-          en: '2. Prompt-Driven UI Architecture & Responsive Design',
-          ms: '2. Seni Bina UI Berpandukan Prompt & Reka Bentuk Responsif',
+          en: '2. High-Converting Mobile-First UI & Interactive State',
+          ms: '2. UI Mesra Telefon Pintar & Keadaan Interaktif Sebenar',
         },
         script: {
-          en: 'Stop getting generic AI layouts. Direct color systems, typography, mobile navigation, and interactive state cleanly.',
-          ms: 'Elakkan susun atur AI yang membosankan. Kawal sistem warna, tipografi, navigasi mudah alih, dan fungsi interaktif dengan tepat.',
+          en: 'Design distinctive brand interfaces, mobile navigation, persistent user state, and smooth bilingual switching.',
+          ms: 'Reka antara muka jenama tersendiri, navigasi telefon pintar, simpanan pengguna, dan suis dwibahasa lancar.',
         },
         actionTip: {
-          en: 'Hands-on exercise: Add dark/light or bilingual toggle state to your app.',
-          ms: 'Latihan praktikal: Tambah suis dwibahasa EN/BM pada aplikasi web anda.',
+          en: 'Lab: Ship a responsive interactive dashboard verified on mobile viewports.',
+          ms: 'Makmal: Siapkan papan pemuka interaktif yang diuji pada paparan telefon pintar.',
         },
       },
       {
         id: 'm3',
-        duration: '28 min',
+        duration: '26 min',
         freePreview: false,
         title: {
-          en: '3. Capstone Ship: Custom Domain & Live Deployment',
-          ms: '3. Pelancaran Projek: Domain Tersuai & Siaran Langsung',
+          en: '3. Capstone Ship: Custom Domain, Analytics & Public Launch',
+          ms: '3. Pelancaran Projek: Domain Tersuai, Analitik & Siaran Umum',
         },
         script: {
-          en: 'Test across mobile and desktop, optimize load speed, and deploy publicly on GitHub Pages at RM0 hosting cost.',
-          ms: 'Uji pada telefon pintar dan komputer, optimumkan kelajuan, dan lancarkan secara percuma di GitHub Pages.',
+          en: 'Connect custom domains, add basic visitor analytics, and publish your web product at zero monthly server cost.',
+          ms: 'Sambungkan domain tersuai, tambah analitik pelawat, dan terbitkan produk web anda dengan kos pelayan RM0.',
         },
         actionTip: {
-          en: 'Deliverable: Share your live *.github.io web app URL.',
-          ms: 'Hasil projek: Kongsi pautan aplikasi web *.github.io anda yang aktif.',
-        },
-      },
-    ],
-  },
-
-  {
-    id: 'automation-ai-agents-sme',
-    track: 'automation',
-    stage: 'build',
-    level: 'intermediate',
-    origin: 'partner',
-    priceRM: 129,
-    rating: 4.8,
-    reviews: 84,
-    duration: '5h 40m',
-    lessonsCount: 16,
-    languages: ['EN', 'BM'],
-    image: 'assets/images/track-automation.jpg',
-    instructor: {
-      name: 'Aina Sofea Razak',
-      roleEn: 'Industry Practitioner · Automation Architect (KL)',
-      roleMs: 'Pengamal Industri · Arkitek Automasi (KL)',
-    },
-    title: {
-      en: 'Automation & AI Agents for Small Businesses (WhatsApp, Sheets & Email)',
-      ms: 'Automasi & Ejen AI untuk Perniagaan Kecil (WhatsApp, Sheets & E-mel)',
-    },
-    summary: {
-      en: 'Save 10+ hours every week. Build practical AI agents that reply to customer inquiries, log orders into Google Sheets, and trigger follow-up invoices automatically.',
-      ms: 'Jimat 10+ jam setiap minggu. Bina ejen AI praktikal yang membalas pertanyaan pelanggan, merekod pesanan ke Google Sheets, dan menghantar invois secara automatik.',
-    },
-    projectDeliverable: {
-      en: 'Working 24/7 SME Lead Qualification & Auto-Quotation Agent',
-      ms: 'Ejen AI Penapisan Prospek & Sebut Harga Automatik 24/7 untuk PKS',
-    },
-    modules: [
-      {
-        id: 'm1',
-        duration: '14 min',
-        freePreview: true,
-        title: {
-          en: '1. Mapping Repetitive Business Workflows for AI',
-          ms: '1. Memetakan Aliran Kerja Berulang Perniagaan untuk AI',
-        },
-        script: {
-          en: 'Identify which SME tasks give the highest ROI when automated: customer FAQs, appointment booking, and order tracking.',
-          ms: 'Kenal pasti tugasan PKS yang memberi pulangan tertinggi apabila diautomasikan: soalan lazim pelanggan, tempahan, dan penjejakan pesanan.',
-        },
-        actionTip: {
-          en: 'Hands-on exercise: Audit 5 weekly tasks and score their automation value.',
-          ms: 'Latihan praktikal: Audit 5 tugasan mingguan dan nilai impak automasinya.',
-        },
-      },
-      {
-        id: 'm2',
-        duration: '25 min',
-        freePreview: false,
-        title: {
-          en: '2. Connecting Webhooks, Spreadsheets & LLM Routers',
-          ms: '2. Menyambungkan Webhook, Hamparan & Penghala LLM',
-        },
-        script: {
-          en: 'Wire up triggers, structured JSON outputs, and human-in-the-loop approval steps so your agent never makes costly errors.',
-          ms: 'Sambungkan pencetus, output JSON berstruktur, dan langkah semakan manusia agar ejen AI sentiasa tepat dan selamat.',
-        },
-        actionTip: {
-          en: 'Deliverable: Deploy a live test webhook that drafts replies in EN & BM.',
-          ms: 'Hasil projek: Lancarkan ujian webhook yang mendraf balasan dalam EN & BM.',
-        },
-      },
-    ],
-  },
-
-  {
-    id: 'startup-idea-to-first-users',
-    track: 'startup',
-    stage: 'launch',
-    level: 'beginner',
-    origin: 'original',
-    priceRM: 109,
-    rating: 4.9,
-    reviews: 73,
-    duration: '5h 00m',
-    lessonsCount: 15,
-    languages: ['EN', 'BM'],
-    image: 'assets/images/track-startup.jpg',
-    instructor: {
-      name: 'SmartConnect Venture Faculty',
-      roleEn: 'Product Validation & Startup Launch Team',
-      roleMs: 'Pasukan Pengesahan Produk & Pelancaran Startup',
-    },
-    title: {
-      en: 'Startup Creation: From AI Prototype to First Paying Users & Pitch',
-      ms: 'Penciptaan Startup: Dari Prototaip AI ke Pengguna Berbayar & Pitch',
-    },
-    summary: {
-      en: 'Turn your course project into a real digital business. Validate demand before over-building, run learner/customer interviews, price in RM, and craft an investor-ready deck.',
-      ms: 'Tukar projek kursus anda menjadi perniagaan digital sebenar. Sahkan permintaan sebelum membina terlalu awal, jalankan temu bual pelanggan, tetapkan harga RM, dan hasilkan dek pitch mantap.',
-    },
-    projectDeliverable: {
-      en: 'Validated MVP Landing Page, Pricing Test & 10-Slide Grant/Investor Deck',
-      ms: 'Halaman MVP Disahkan, Ujian Harga & Dek Geran/Pelabur 10 Slaid',
-    },
-    modules: [
-      {
-        id: 'm1',
-        duration: '16 min',
-        freePreview: true,
-        title: {
-          en: '1. Testing Demand Before Building Everything',
-          ms: '1. Menguji Permintaan Sebelum Membina Semuanya',
-        },
-        script: {
-          en: 'Learn lean customer discovery tailored for Malaysia and Southeast Asia: interview scripts, waitlist smoke tests, and pre-order validation.',
-          ms: 'Pelajari kaedah penerokaan pelanggan yang sesuai untuk Malaysia dan Asia Tenggara: skrip temu bual, ujian senarai menunggu, dan pengesahan pra-tempahan.',
-        },
-        actionTip: {
-          en: 'Hands-on exercise: Write 5 unbiased discovery questions for 10 target users.',
-          ms: 'Latihan praktikal: Tulis 5 soalan temu bual tanpa bias untuk 10 pengguna sasaran.',
-        },
-      },
-      {
-        id: 'm2',
-        duration: '20 min',
-        freePreview: false,
-        title: {
-          en: '2. Crafting Your 10-Slide Startup & Grant Pitch Deck',
-          ms: '2. Menghasilkan Dek Pitch Startup & Geran 10 Slaid',
-        },
-        script: {
-          en: 'Structure problem, traction evidence, business model, roadmap, and funding ask clearly for accelerators and grants.',
-          ms: 'Susun masalah, bukti pasaran, model perniagaan, pelan hala tuju, dan permohonan dana dengan jelas untuk pemecut startup dan geran.',
-        },
-        actionTip: {
-          en: 'Deliverable: Complete your 10-slide pitch deck and 3-minute recorded demo.',
-          ms: 'Hasil projek: Lengkapkan dek pitch 10 slaid dan demo rakaman 3 minit anda.',
-        },
-      },
-    ],
-  },
-
-  {
-    id: 'genai-content-sme-marketing',
-    track: 'genai',
-    stage: 'learn',
-    level: 'beginner',
-    origin: 'partner',
-    priceRM: 79,
-    rating: 4.8,
-    reviews: 112,
-    duration: '3h 45m',
-    lessonsCount: 12,
-    languages: ['EN', 'BM'],
-    image: 'assets/images/track-genai.jpg',
-    instructor: {
-      name: 'Farid Hakim',
-      roleEn: 'Industry Practitioner · Digital Growth Strategist',
-      roleMs: 'Pengamal Industri · Pakar Strategi Pertumbuhan Digital',
-    },
-    title: {
-      en: 'AI Content Studio for Local Brands: Copy, Visuals & Bilingual Campaigns',
-      ms: 'Studio Kandungan AI untuk Jenama Tempatan: Teks, Visual & Kempen Dwibahasa',
-    },
-    summary: {
-      en: 'Create authentic Bahasa Malaysia and English social campaigns, product photography, and video scripts without sounding robotic.',
-      ms: 'Hasilkan kempen media sosial Bahasa Malaysia dan Inggeris yang tulen, visual produk, dan skrip video tanpa berbunyi seperti robot.',
-    },
-    projectDeliverable: {
-      en: '30-Day Bilingual Campaign Kit & Brand Voice AI Guide',
-      ms: 'Kit Kempen Dwibahasa 30 Hari & Panduan Suara Jenama AI',
-    },
-    modules: [
-      {
-        id: 'm1',
-        duration: '13 min',
-        freePreview: true,
-        title: {
-          en: '1. Teaching AI Natural Malaysian Tone (EN & BM)',
-          ms: '1. Melatih AI Menggunakan Gaya Bahasa Malaysia yang Semula Jadi',
-        },
-        script: {
-          en: 'Fix awkward literal translations by giving AI local context, cultural idioms, and audience personas.',
-          ms: 'Betulkan terjemahan literal yang kaku dengan memberi AI konteks tempatan dan persona pelanggan sebenar.',
-        },
-        actionTip: {
-          en: 'Hands-on exercise: Convert a dull product spec into 3 high-converting posts.',
-          ms: 'Latihan praktikal: Tukar spesifikasi produk biasa kepada 3 hantaran media sosial menarik.',
-        },
-      },
-      {
-        id: 'm2',
-        duration: '19 min',
-        freePreview: false,
-        title: {
-          en: '2. Visual Storytelling & Ethical Brand Assets',
-          ms: '2. Penceritaan Visual & Aset Jenama Beretika',
-        },
-        script: {
-          en: 'Generate consistent brand visuals, slide graphics, and product mockups ready for TikTok, Instagram, and web.',
-          ms: 'Jana visual jenama yang konsisten, grafik slaid, dan olok-olok produk sedia untuk TikTok, Instagram dan web.',
-        },
-        actionTip: {
-          en: 'Deliverable: Publish a cohesive 5-piece bilingual launch campaign.',
-          ms: 'Hasil projek: Terbitkan kempen pelancaran dwibahasa 5 bahagian yang seragam.',
+          en: 'Deliverable: Share your live production product URL & GitHub release.',
+          ms: 'Hasil Projek: Kongsi pautan produk langsung dan keluaran GitHub anda.',
         },
       },
     ],
@@ -384,27 +180,27 @@ window.SC_COURSES = [
     origin: 'partner',
     priceRM: 129,
     rating: 4.9,
-    reviews: 67,
-    duration: '7h 10m',
+    reviews: 89,
+    duration: '7h 15m',
     lessonsCount: 20,
     languages: ['EN', 'BM'],
     image: 'assets/images/track-building.jpg',
     instructor: {
       name: 'Lim Wei Jian',
-      roleEn: 'Industry Practitioner · Full-Stack AI Engineer',
-      roleMs: 'Pengamal Industri · Jurutera AI Full-Stack',
+      roleEn: 'Emerging Tech Architect · IoT, Edge AI & Cloud SaaS',
+      roleMs: 'Arkitek Teknologi Baharu · IoT, Edge AI & Awan SaaS',
     },
     title: {
-      en: 'Build a Micro-SaaS AI Tool: APIs, Auth & Local Payment Flows',
-      ms: 'Bina Alat AI Micro-SaaS: API, Log Masuk & Aliran Pembayaran Tempatan',
+      en: 'Emerging Tech Lab: IoT, Edge AI, Smart Sensors & Micro-SaaS Products',
+      ms: 'Makmal Teknologi Baharu: IoT, Edge AI, Sensor Pintar & Produk Micro-SaaS',
     },
     summary: {
-      en: 'Go from static pages to a real AI-powered SaaS product with API keys, user accounts, database persistence, and Malaysian FPX/card checkout readiness.',
-      ms: 'Melangkah daripada halaman statik kepada produk SaaS berkuasa AI sebenar lengkap dengan API, akaun pengguna, pangkalan data, dan persediaan bayaran FPX/kad.',
+      en: 'Bridge emerging technologies with real commercial value. Build cloud dashboards connected to IoT telemetry, edge computer vision, LLM APIs, and local FPX/card monetization.',
+      ms: 'Hubungkan teknologi baharu dengan nilai komersial sebenar. Bina papan pemuka awan yang disambungkan kepada telemetri IoT, visi komputer pinggir, API AI, dan pembayaran FPX.',
     },
     projectDeliverable: {
-      en: 'Deployed AI Micro-SaaS Prototype with Login & Usage Tracking',
-      ms: 'Prototaip Micro-SaaS AI Aktif dengan Log Masuk & Penjejakan Penggunaan',
+      en: 'Smart Edge-to-Cloud Prototype + Commercial Micro-SaaS MVP',
+      ms: 'Prototaip Pintar Edge-ke-Awan + MVP Micro-SaaS Komersial',
     },
     modules: [
       {
@@ -412,16 +208,16 @@ window.SC_COURSES = [
         duration: '17 min',
         freePreview: true,
         title: {
-          en: '1. Architecting a Lean AI Wrapper That Actually Solves a Pain Point',
-          ms: '1. Seni Bina Aplikasi AI Ringkas yang Benar-Benar Menyelesaikan Masalah',
+          en: '1. Emerging Tech Landscape: Edge AI, IoT & Computer Vision Opportunities',
+          ms: '1. Landskap Teknologi Baharu: Peluang Edge AI, IoT & Visi Komputer',
         },
         script: {
-          en: 'Choose a narrow workflow problem, design clean API prompts, and protect your API keys securely on the server side.',
-          ms: 'Pilih masalah aliran kerja yang spesifik, reka prompt API yang kemas, dan lindungi kunci API anda di bahagian pelayan.',
+          en: 'Discover high-margin B2B opportunities in smart agriculture, retail analytics, logistics tracking, and clinic automation across Southeast Asia.',
+          ms: 'Terokai peluang B2B bermargin tinggi dalam pertanian pintar, analitik runcit, penjejakan logistik, dan automasi klinik di Asia Tenggara.',
         },
         actionTip: {
-          en: 'Hands-on exercise: Wire your first structured JSON endpoint.',
-          ms: 'Latihan praktikal: Sambungkan titik akhir JSON berstruktur pertama anda.',
+          en: 'Lab: Architect an Edge-to-Cloud data pipeline for a local industry use case.',
+          ms: 'Makmal: Reka seni bina saluran data Edge-ke-Awan untuk kes industri tempatan.',
         },
       },
       {
@@ -429,16 +225,84 @@ window.SC_COURSES = [
         duration: '26 min',
         freePreview: false,
         title: {
-          en: '2. Connecting Database, Auth & One-Time Checkout',
-          ms: '2. Menyambungkan Pangkalan Data, Pengesahan & Pembayaran Sekali',
+          en: '2. Connecting Live APIs, Telemetry Dashboards & Payment Checkout',
+          ms: '2. Menyambungkan API Langsung, Papan Pemuka Telemetri & Pembayaran',
         },
         script: {
-          en: 'Store user projects cleanly and prepare your app for real RM/USD checkout flows.',
-          ms: 'Simpan projek pengguna dengan teratur dan sediakan aplikasi anda untuk transaksi RM/USD sebenar.',
+          en: 'Stream sensor or AI vision events into a real-time web dashboard with user accounts and RM/USD checkout flows.',
+          ms: 'Alirkan data sensor atau visi AI ke papan pemuka web masa nyata lengkap dengan akaun pengguna dan aliran bayaran RM/USD.',
         },
         actionTip: {
-          en: 'Deliverable: Demo a working end-to-end user signup and AI tool run.',
-          ms: 'Hasil projek: Tunjukkan demo penuh pendaftaran pengguna dan penggunaan alat AI.',
+          en: 'Deliverable: Demo an end-to-end connected micro-SaaS prototype.',
+          ms: 'Hasil Projek: Tunjukkan demo penuh prototaip micro-SaaS berhubung anda.',
+        },
+      },
+    ],
+  },
+
+  {
+    id: 'automation-ai-agents-sme',
+    track: 'automation',
+    stage: 'build',
+    level: 'intermediate',
+    origin: 'partner',
+    priceRM: 129,
+    rating: 4.8,
+    reviews: 94,
+    duration: '5h 45m',
+    lessonsCount: 16,
+    languages: ['EN', 'BM'],
+    image: 'assets/images/track-automation.jpg',
+    instructor: {
+      name: 'Aina Sofea Razak',
+      roleEn: 'Autonomous Systems & AI Automation Founder',
+      roleMs: 'Pengasas Sistem Autonomi & Automasi AI',
+    },
+    title: {
+      en: 'Autonomous AI Agents & Business Automation Agency Blueprint',
+      ms: 'Ejen AI Autonomi & Pelan Induk Agensi Automasi Perniagaan',
+    },
+    summary: {
+      en: 'Build 24/7 AI sales, WhatsApp lead qualification, appointment booking, and auto-invoicing agents — and learn how to launch your own AI automation agency serving SMEs.',
+      ms: 'Bina ejen jualan AI 24/7, penapisan prospek WhatsApp, tempahan janji temu, dan invois automatik — serta cara melancarkan agensi automasi AI untuk PKS.',
+    },
+    projectDeliverable: {
+      en: 'Live 24/7 SME Lead & Quotation AI Agent + Agency Retainer Kit',
+      ms: 'Ejen AI Prospek & Sebut Harga PKS 24/7 + Kit Langganan Agensi',
+    },
+    modules: [
+      {
+        id: 'm1',
+        duration: '15 min',
+        freePreview: true,
+        title: {
+          en: '1. High-ROI Business Workflows SMEs Will Pay to Automate',
+          ms: '1. Aliran Kerja Perniagaan Berimpak Tinggi yang Sanggup Dibayar PKS',
+        },
+        script: {
+          en: 'Learn how to audit a business in 20 minutes, quantify hours saved in RM, and design a clear automation blueprint.',
+          ms: 'Pelajari cara mengaudit perniagaan dalam 20 minit, mengira penjimatan dalam RM, dan membina pelan automasi jelas.',
+        },
+        actionTip: {
+          en: 'Lab: Complete an ROI Automation Audit scorecard for a real SME.',
+          ms: 'Makmal: Lengkapkan kad skor Audit ROI Automasi untuk sebuah PKS sebenar.',
+        },
+      },
+      {
+        id: 'm2',
+        duration: '25 min',
+        freePreview: false,
+        title: {
+          en: '2. Orchestrating Webhooks, CRM Routers & Human-in-the-Loop Safety',
+          ms: '2. Mengorkestra Webhook, Penghala CRM & Keselamatan Semakan Manusia',
+        },
+        script: {
+          en: 'Connect messaging channels, Google Sheets/CRMs, and structured JSON LLM routers with rock-solid guardrails.',
+          ms: 'Sambungkan saluran mesej, Google Sheets/CRM, dan penghala LLM JSON berstruktur dengan kawalan keselamatan kukuh.',
+        },
+        actionTip: {
+          en: 'Deliverable: Launch a live bilingual lead-to-quotation webhook agent.',
+          ms: 'Hasil Projek: Lancarkan ejen webhook prospek-ke-sebut-harga dwibahasa.',
         },
       },
     ],
@@ -452,44 +316,44 @@ window.SC_COURSES = [
     origin: 'partner',
     priceRM: 119,
     rating: 4.8,
-    reviews: 59,
-    duration: '5h 15m',
+    reviews: 74,
+    duration: '5h 20m',
     lessonsCount: 15,
     languages: ['EN', 'BM'],
     image: 'assets/images/track-automation.jpg',
     instructor: {
       name: 'Nurul Huda Ismail',
-      roleEn: 'Industry Practitioner · Applied AI Trainer',
-      roleMs: 'Pengamal Industri · Jurulatih AI Gunaan',
+      roleEn: 'Enterprise AI & Multi-Agent Systems Engineer',
+      roleMs: 'Jurutera AI Perusahaan & Sistem Berbilang Ejen',
     },
     title: {
-      en: 'Agentic Workflows & Document Q&A Bots for Teams & Educators',
-      ms: 'Aliran Kerja Ejen AI & Bot Soal Jawab Dokumen untuk Pasukan & Pendidik',
+      en: 'Multi-Agent RAG Systems & Private Enterprise Document Intelligence',
+      ms: 'Sistem RAG Berbilang Ejen & Kepintaran Dokumen Perusahaan Peribadi',
     },
     summary: {
-      en: 'Ride Malaysia’s #1 fastest-growing AI skill (+156% YoY). Build multi-step agentic workflows that search SOPs, grade rubrics, and route approvals automatically.',
-      ms: 'Kuasai kemahiran AI paling pesat berkembang di Malaysia (+156% YoY). Bina aliran kerja ejen berbilang langkah untuk carian SOP, semakan rubrik, dan kelulusan automatik.',
+      en: 'Design multi-agent workflows and private Retrieval-Augmented Generation (RAG) bots that search SOPs, contracts, and bilingual policies with clickable citations.',
+      ms: 'Reka aliran kerja berbilang ejen dan bot RAG peribadi yang mencari SOP, kontrak, dan dasar dwibahasa lengkap dengan petikan sumber boleh klik.',
     },
     projectDeliverable: {
-      en: 'Private Knowledge-Base Q&A Bot for SOPs or Course Notes',
-      ms: 'Bot Soal Jawab Pangkalan Pengetahuan Peribadi untuk SOP atau Nota',
+      en: 'Private Citation-Verified Enterprise Knowledge Agent',
+      ms: 'Ejen Pengetahuan Perusahaan Peribadi dengan Pengesahan Sumber',
     },
     modules: [
       {
         id: 'm1',
-        duration: '15 min',
+        duration: '16 min',
         freePreview: true,
         title: {
-          en: '1. Why Agentic Workflows Are Growing 156% in Malaysia',
-          ms: '1. Mengapa Aliran Kerja Ejen AI Berkembang 156% di Malaysia',
+          en: '1. Designing Multi-Agent Roles: Planner, Researcher & Verifier',
+          ms: '1. Mereka Peranan Berbilang Ejen: Perancang, Penyelidik & Pengesah',
         },
         script: {
-          en: 'Understand the leap from single prompts to multi-step agents that plan, look up verified documents, and execute actions.',
-          ms: 'Fahami lonjakan daripada satu arahan kepada ejen berbilang langkah yang merancang, merujuk dokumen sah, dan melaksanakan tindakan.',
+          en: 'Move beyond single prompts by chaining specialized agents that retrieve verified facts, draft responses, and check compliance.',
+          ms: 'Melangkaui satu arahan dengan merangkai ejen khusus yang mencari fakta sahih, mendraf jawapan, dan menyemak pematuhan.',
         },
         actionTip: {
-          en: 'Hands-on exercise: Design a 3-step document triage agent flowchart.',
-          ms: 'Latihan praktikal: Reka carta alir ejen saringan dokumen 3 langkah.',
+          en: 'Lab: Diagram a 3-agent document triage workflow for a clinic or HR team.',
+          ms: 'Makmal: Lakarkan aliran kerja saringan dokumen 3 ejen untuk klinik atau HR.',
         },
       },
       {
@@ -497,16 +361,152 @@ window.SC_COURSES = [
         duration: '24 min',
         freePreview: false,
         title: {
-          en: '2. Grounding Answers in Your Own Bilingual Documents',
-          ms: '2. Menambat Jawapan pada Dokumen Dwibahasa Anda Sendiri',
+          en: '2. Indexing Bilingual PDFs & Grounded Citation Retrieval',
+          ms: '2. Mengindeks PDF Dwibahasa & Carian Petikan Sumber Tepat',
         },
         script: {
-          en: 'Chunk, index, and cite PDF policies in both English and Bahasa Malaysia with reliable accuracy.',
-          ms: 'Pecahkan, indeks, dan rujuk dokumen dasar PDF dalam Bahasa Inggeris dan BM dengan ketepatan tinggi.',
+          en: 'Chunk, embed, and ground Bahasa Malaysia and English SOP documents so your bot cites exact page and clause numbers.',
+          ms: 'Pecahkan, indeks, dan tambat dokumen SOP Bahasa Malaysia dan Inggeris supaya bot merujuk nombor halaman tepat.',
         },
         actionTip: {
-          en: 'Deliverable: Deploy a working SOP helper bot with clickable citations.',
-          ms: 'Hasil projek: Lancarkan bot pembantu SOP aktif dengan rujukan sumber.',
+          en: 'Deliverable: Deploy a private SOP assistant with zero-hallucination guardrails.',
+          ms: 'Hasil Projek: Lancarkan pembantu SOP peribadi dengan kawalan anti-halusinasi.',
+        },
+      },
+    ],
+  },
+
+  {
+    id: 'genai-content-sme-marketing',
+    track: 'genai',
+    stage: 'learn',
+    level: 'beginner',
+    origin: 'partner',
+    priceRM: 79,
+    rating: 4.8,
+    reviews: 121,
+    duration: '3h 50m',
+    lessonsCount: 12,
+    languages: ['EN', 'BM'],
+    image: 'assets/images/track-genai.jpg',
+    instructor: {
+      name: 'Farid Hakim',
+      roleEn: 'AI Media Studio & Digital Commerce Strategist',
+      roleMs: 'Pakar Studio Media AI & Dagangan Digital',
+    },
+    title: {
+      en: 'AI Creative & Media Engine: Brand Visuals, Video & E-Commerce Growth',
+      ms: 'Enjin Kreatif & Media AI: Visual Jenama, Video & Pertumbuhan E-Dagang',
+    },
+    summary: {
+      en: 'Launch a lean digital brand or creative agency powered by generative AI. Produce authentic EN & BM campaigns, studio-grade product visuals, and short-form video scripts.',
+      ms: 'Lancarkan jenama digital atau agensi kreatif berkuasa AI generatif. Hasilkan kempen EN & BM tulen, visual produk berkualiti studio, dan skrip video pendek.',
+    },
+    projectDeliverable: {
+      en: '30-Day Bilingual Brand Launch Kit & AI Content Engine',
+      ms: 'Kit Pelancaran Jenama Dwibahasa 30 Hari & Enjin Kandungan AI',
+    },
+    modules: [
+      {
+        id: 'm1',
+        duration: '13 min',
+        freePreview: true,
+        title: {
+          en: '1. Brand Voice Systems for Authentic Malaysian & SEA Copy (EN & BM)',
+          ms: '1. Sistem Suara Jenama untuk Teks Malaysia & SEA yang Tulen (EN & BM)',
+        },
+        script: {
+          en: 'Train AI on local idioms, audience pain points, and direct-response storytelling so your brand stands out from generic copy.',
+          ms: 'Latih AI dengan gaya bahasa tempatan dan penceritaan berkesan supaya jenama anda menonjol daripada teks generik.',
+        },
+        actionTip: {
+          en: 'Lab: Build a reusable Brand Voice System Prompt for your venture.',
+          ms: 'Makmal: Bina Sistem Prompt Suara Jenama boleh guna semula untuk bisnes anda.',
+        },
+      },
+      {
+        id: 'm2',
+        duration: '19 min',
+        freePreview: false,
+        title: {
+          en: '2. Generative Product Photography, Short Video & Conversion Funnels',
+          ms: '2. Fotografi Produk Generatif, Video Pendek & Corong Jualan',
+        },
+        script: {
+          en: 'Create cohesive visual ad creatives and landing page assets ready for TikTok Shop, Instagram, and web storefronts.',
+          ms: 'Hasilkan kreatif iklan visual yang seragam sedia untuk TikTok Shop, Instagram, dan kedai web.',
+        },
+        actionTip: {
+          en: 'Deliverable: Ship a complete 5-asset bilingual launch campaign.',
+          ms: 'Hasil Projek: Siapkan kempen pelancaran dwibahasa 5 aset yang lengkap.',
+        },
+      },
+    ],
+  },
+
+  {
+    id: 'startup-idea-to-first-users',
+    track: 'startup',
+    stage: 'launch',
+    level: 'beginner',
+    origin: 'original',
+    priceRM: 109,
+    rating: 4.9,
+    reviews: 97,
+    duration: '5h 15m',
+    lessonsCount: 15,
+    languages: ['EN', 'BM'],
+    image: 'assets/images/track-startup.jpg',
+    instructor: {
+      name: 'SCTechLabs Venture Faculty',
+      roleEn: 'Startup Creation, Validation & Founder Mentorship',
+      roleMs: 'Fakulti Penciptaan Startup, Validasi & Bimbingan Pengasas',
+    },
+    title: {
+      en: 'Zero-to-One Tech Entrepreneur: Validate, Build MVP & Win First Customers',
+      ms: 'Usahawan Teknologi Sifar-ke-Satu: Sahkan Idea, Bina MVP & Pelanggan Pertama',
+    },
+    summary: {
+      en: 'Designed to produce new tech entrepreneurs. Turn your AI or emerging tech idea into a validated business: run customer discovery, launch a smoke-test MVP, price in RM/USD, and close your first 10 paying customers.',
+      ms: 'Direka untuk melahirkan usahawan teknologi baharu. Tukar idea AI anda menjadi bisnes sahih: jalankan penerokaan pelanggan, lancarkan MVP ujian, tetapkan harga RM/USD, dan dapatkan 10 pelanggan berbayar pertama.',
+    },
+    projectDeliverable: {
+      en: 'Validated Startup MVP, Revenue Model & First-10-Customers Playbook',
+      ms: 'MVP Startup Disahkan, Model Hasil & Buku Panduan 10 Pelanggan Pertama',
+    },
+    modules: [
+      {
+        id: 'm1',
+        duration: '16 min',
+        freePreview: true,
+        title: {
+          en: '1. Problem Discovery & Demand Validation Before Writing Code',
+          ms: '1. Penerokaan Masalah & Pengesahan Permintaan Sebelum Membina Kod',
+        },
+        script: {
+          en: 'Avoid the #1 startup trap — building what nobody buys. Use unbiased discovery interviews and landing-page demand tests tailored for Southeast Asian buyers.',
+          ms: 'Elakkan perangkap utama startup — membina produk yang tiada pembeli. Gunakan temu bual tanpa bias dan ujian permintaan untuk pasaran Asia Tenggara.',
+        },
+        actionTip: {
+          en: 'Founder Sprint: Interview 10 target buyers and score pain severity.',
+          ms: 'Pecutan Pengasas: Temu bual 10 sasaran pelanggan dan nilai tahap keperluan mereka.',
+        },
+      },
+      {
+        id: 'm2',
+        duration: '22 min',
+        freePreview: false,
+        title: {
+          en: '2. Rapid MVP Design, Pricing Strategy & Closing Pre-Orders',
+          ms: '2. Reka Bentuk MVP Pantas, Strategi Harga & Jualan Pra-Tempahan',
+        },
+        script: {
+          en: 'Package your minimum viable offer, set one-time vs recurring pricing in RM, and run structured sales conversations that convert.',
+          ms: 'Pakejkan tawaran minimum berdaya maju, tetapkan harga RM yang meyakinkan, dan jalankan perbualan jualan berstruktur.',
+        },
+        actionTip: {
+          en: 'Deliverable: Publish your live MVP offer page and collect your first sign-ups.',
+          ms: 'Hasil Projek: Terbitkan halaman tawaran MVP anda dan kumpul pendaftaran pertama.',
         },
       },
     ],
@@ -520,61 +520,61 @@ window.SC_COURSES = [
     origin: 'partner',
     priceRM: 99,
     rating: 4.9,
-    reviews: 61,
-    duration: '4h 30m',
-    lessonsCount: 13,
+    reviews: 82,
+    duration: '4h 45m',
+    lessonsCount: 14,
     languages: ['EN', 'BM'],
     image: 'assets/images/track-startup.jpg',
     instructor: {
       name: 'Hafizuddin Karim',
-      roleEn: 'Industry Practitioner · SaaS Growth Advisor',
-      roleMs: 'Pengamal Industri · Penasihat Pertumbuhan SaaS',
+      roleEn: 'Venture Builder, Grant Advisor & SEA Startup Mentor',
+      roleMs: 'Pembina Usaha Niaga, Penasihat Geran & Mentor Startup SEA',
     },
     title: {
-      en: 'Go-To-Market in Southeast Asia: Pricing, Pilots & First 100 Customers',
-      ms: 'Strategi Pasaran Asia Tenggara: Harga, Perintis & 100 Pelanggan Pertama',
+      en: 'Venture Launchpad: Grants, Angel Pitching & Scaling to 100+ Customers',
+      ms: 'Pelancar Startup: Geran, Pitch Pelabur & Skala ke 100+ Pelanggan',
     },
     summary: {
-      en: 'Built specifically for Southeast Asian builders. Learn how to run a paid pilot cohort, partner with universities and SMEs, and scale from Malaysia to regional markets.',
-      ms: 'Direka khusus untuk pembina produk Asia Tenggara. Pelajari cara menjalankan kohort perintis berbayar, bekerjasama dengan universiti & PKS, dan berkembang ke pasaran serantau.',
+      en: 'Take your validated startup to the next level. Master unit economics, craft an investable 10-slide grant & angel pitch deck (Cradle, MDEC, regional accelerators), and build repeatable B2B/B2C growth loops.',
+      ms: 'Bawa startup anda ke tahap seterusnya. Kuasai ekonomi unit, hasilkan dek pitch geran & pelabur 10 slaid (Cradle, MDEC, pemecut serantau), dan bina enjin pertumbuhan B2B/B2C.',
     },
     projectDeliverable: {
-      en: '90-Day Pilot Launch Plan & Customer Acquisition Playbook',
-      ms: 'Pelan Pelancaran Perintis 90 Hari & Buku Panduan Pemerolehan Pelanggan',
+      en: 'Investor-Ready 10-Slide Pitch Deck, Financial Model & 90-Day Growth Plan',
+      ms: 'Dek Pitch Pelabur 10 Slaid, Model Kewangan & Pelan Pertumbuhan 90 Hari',
     },
     modules: [
       {
         id: 'm1',
-        duration: '14 min',
+        duration: '15 min',
         freePreview: true,
         title: {
-          en: '1. Pricing Models That Work in Malaysia & SEA',
-          ms: '1. Model Harga yang Berkesan di Malaysia & Asia Tenggara',
+          en: '1. Startup Unit Economics, Business Registration & SEA Grant Landscape',
+          ms: '1. Ekonomi Unit Startup, Pendaftaran Perniagaan & Landskap Geran SEA',
         },
         script: {
-          en: 'Compare one-time lifetime passes, pilot cohorts, and B2B workshops — and pick the model that builds trust fastest.',
-          ms: 'Bandingkan pas seumur hidup bayaran sekali, kohort perintis, dan bengkel B2B untuk membina kepercayaan dengan pantas.',
+          en: 'Understand CAC, LTV, burn rate, and how new tech entrepreneurs in Malaysia and Southeast Asia qualify for early innovation grants and pre-seed funding.',
+          ms: 'Fahami CAC, LTV, aliran tunai, dan bagaimana usahawan teknologi baharu di Malaysia & Asia Tenggara layak memohon geran inovasi serta dana pra-benih.',
         },
         actionTip: {
-          en: 'Hands-on exercise: Design your Pilot Cohort offer page.',
-          ms: 'Latihan praktikal: Reka halaman tawaran Kohort Perintis anda.',
+          en: 'Founder Sprint: Build your 12-month revenue & break-even sheet in RM.',
+          ms: 'Pecutan Pengasas: Bina helaian unjuran hasil 12 bulan & pulang modal dalam RM.',
         },
       },
       {
         id: 'm2',
-        duration: '21 min',
+        duration: '23 min',
         freePreview: false,
         title: {
-          en: '2. Landing Your First 100 Users Without Paid Ads',
-          ms: '2. Mendapatkan 100 Pengguna Pertama Tanpa Iklan Berbayar',
+          en: '2. Crafting a Winning 10-Slide Pitch Deck & Scaling Past 100 Users',
+          ms: '2. Menghasilkan Dek Pitch 10 Slaid Mantap & Skala Melebihi 100 Pengguna',
         },
         script: {
-          en: 'Use LinkedIn storytelling, local tech communities, workshops, and content partnerships to grow organically.',
-          ms: 'Gunakan penceritaan LinkedIn, komuniti teknologi tempatan, bengkel, dan rakan kandungan untuk pertumbuhan organik.',
+          en: 'Tell a sharp traction story for accelerators and angel investors while running organic B2B partnerships, community demos, and referral loops.',
+          ms: 'Sampaikan kisah daya tarikan pasaran yang tajam untuk pelabur sambil membina kerjasama B2B organik dan komuniti pengguna.',
         },
         actionTip: {
-          en: 'Deliverable: Execute your 14-day outreach sprint tracker.',
-          ms: 'Hasil projek: Jalankan penjejak pecutan pemasaran 14 hari anda.',
+          en: 'Deliverable: Complete your 10-slide venture deck + 3-minute founder pitch script.',
+          ms: 'Hasil Projek: Lengkapkan dek usaha niaga 10 slaid + skrip pitch pengasas 3 minit.',
         },
       },
     ],

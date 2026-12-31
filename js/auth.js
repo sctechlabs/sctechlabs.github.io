@@ -1,4 +1,4 @@
-// SmartConnect Technologies — Shared Gmail Authentication & Access Control
+// SCTechLabs — Shared Gmail Authentication & Access Control
 // Rules:
 // - Sign up & Sign in require a valid Gmail account (@gmail.com)
 // - New Gmail accounts unlock ONLY ONE respective starter module (not the Lifetime Pass)
@@ -10,8 +10,8 @@ window.SC_AUTH_CONFIG = {
 };
 
 window.SCAuth = (function () {
-  const PILOT_KEY = 'smartconnect_pilot_state_v1';
-  const ACCOUNTS_KEY = 'smartconnect_accounts_v1';
+  const PILOT_KEY = 'sctechlabs_state_v1';
+  const ACCOUNTS_KEY = 'sctechlabs_accounts_v1';
 
   function loadPilot() {
     try {

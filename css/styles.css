@@ -1,7 +1,7 @@
-/* SmartConnect Technologies — Design System
-   Brand Palette (from startup pitch deck, distinct from Udemy):
+/* SCTechLabs — Design System
+   Brand Palette:
    Deep Plum: #3E1956 | Vivid Plum: #7A288A | Teal (Build): #239B84
-   Coral (Launch): #E85B3C | Gold (Original): #F2B134 | Surface: #FAF8FC
+   Coral (Launch): #E85B3C | Gold: #F2B134 | Surface: #FAF8FC
 */
 
 :root {
@@ -2469,40 +2469,65 @@ button, input, select {
   }
 }
 
-/* Narrow Phone View (360px - 560px): Keep navbar 100% single-row with zero overflow */
-@media (max-width: 560px) {
+/* Narrow Phone View (360px - 640px): Guarantee 100% visible single-row header */
+@media (max-width: 640px) {
   .nav-inner {
-    gap: 0.5rem;
-    padding: 0.6rem 0;
+    gap: 0.35rem;
+    padding: 0.55rem 0;
+  }
+  .brand {
+    gap: 0.42rem;
+    min-width: 0;
   }
   .brand-mark {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
   }
   .brand-text strong {
-    font-size: 1rem;
+    font-size: 0.96rem;
+    white-space: nowrap;
   }
   .brand-text small {
-    font-size: 0.62rem;
+    display: none;
   }
   .nav-actions {
     margin-left: auto;
-    gap: 0.4rem;
+    gap: 0.3rem;
+    flex-shrink: 0;
   }
   #guestAuthGroup,
   #signOutNavBtn {
     display: none !important;
   }
+  .icon-btn {
+    padding: 0.32rem 0.46rem;
+    gap: 0.22rem;
+  }
+  .icon-btn svg {
+    width: 17px;
+    height: 17px;
+  }
+  .badge-count {
+    min-width: 17px;
+    height: 17px;
+    font-size: 0.66rem;
+    padding: 0 4px;
+  }
   .lang-switch {
-    padding: 2px 3px 2px 6px;
+    padding: 2px;
   }
   .lang-globe {
-    width: 13px;
-    height: 13px;
+    display: none;
   }
   .lang-btn {
-    padding: 0.2rem 0.48rem;
-    font-size: 0.7rem;
+    padding: 0.22rem 0.44rem;
+    font-size: 0.68rem;
+  }
+  .mobile-menu-btn {
+    width: 34px;
+    height: 34px;
+    padding: 6px;
+    flex-shrink: 0;
   }
   .card-actions {
     flex-direction: column;
