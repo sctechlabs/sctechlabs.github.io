@@ -107,6 +107,20 @@
       emptyCoursesDesc: 'Try adjusting your filters or explore more practical AI tracks in the catalog.',
       newCollectionPlaceholder: 'Create a collection (e.g. Weekend AI Builds)...',
       createCollectionBtn: '+ New Collection',
+      authSignIn: 'Sign in',
+      authSignUp: 'Sign up',
+      authSignOut: 'Sign out',
+      gateEyebrow: 'LEARNER STUDIO ACCESS',
+      gateTitleSignin: 'Sign in with Gmail to enter your dashboard',
+      gateTitleSignup: 'Sign up with Gmail to enter your dashboard',
+      gateDescSignin: 'Access your bilingual English & Bahasa Malaysia courses, weekly study rhythm, and notes.',
+      gateDescSignup: 'Create your free SmartConnect account with Gmail for instant access to your bilingual studio.',
+      gateGmailBtn: 'Continue with Gmail',
+      gateNameLabel: 'Full Name',
+      gateGmailLabel: 'Gmail Address',
+      gatePassLabel: 'Password',
+      gateSubmitSignin: 'Sign in & Enter Dashboard',
+      gateSubmitSignup: 'Sign up & Enter Dashboard',
     },
     ms: {
       studioSub: 'Studio Pelajar',
@@ -207,6 +221,20 @@
       emptyCoursesDesc: 'Cuba ubah penapis anda atau teroka lebih banyak trek AI praktikal dalam katalog.',
       newCollectionPlaceholder: 'Cipta koleksi baharu (cth. Projek Hujung Minggu)...',
       createCollectionBtn: '+ Koleksi Baharu',
+      authSignIn: 'Log masuk',
+      authSignUp: 'Daftar',
+      authSignOut: 'Log keluar',
+      gateEyebrow: 'AKSES STUDIO PELAJAR',
+      gateTitleSignin: 'Log masuk dengan Gmail untuk masuk ke papan pemuka',
+      gateTitleSignup: 'Daftar dengan Gmail untuk masuk ke papan pemuka',
+      gateDescSignin: 'Akses kursus dwibahasa Bahasa Inggeris & Bahasa Malaysia, rentak belajar mingguan, dan nota anda.',
+      gateDescSignup: 'Cipta akaun SmartConnect dengan Gmail untuk akses terus ke Studio Pelajar dwibahasa anda.',
+      gateGmailBtn: 'Teruskan dengan Gmail',
+      gateNameLabel: 'Nama Penuh',
+      gateGmailLabel: 'Alamat Gmail',
+      gatePassLabel: 'Kata Laluan',
+      gateSubmitSignin: 'Log Masuk & Buka Papan Pemuka',
+      gateSubmitSignup: 'Daftar & Buka Papan Pemuka',
     },
   };
 
@@ -310,18 +338,17 @@
 
   let pilot = loadPilotState();
   let studio = loadStudioState();
+  let gateMode = 'signin';
 
-  // Seed friendly Pilot Studio access if learner opens dashboard directly with zero enrollments
-  if (!pilot.hasLifetimePass && pilot.enrolled.length === 0) {
-    pilot.hasLifetimePass = true;
-    pilot.enrolled = COURSES.map((c) => c.id);
-    if (!pilot.completedLessons['genai-work-toolkit']) {
-      pilot.completedLessons['genai-work-toolkit'] = ['m1'];
+  function ensureEnrolledCoursesForUser() {
+    if (!pilot.hasLifetimePass && pilot.enrolled.length === 0) {
+      pilot.hasLifetimePass = true;
+      pilot.enrolled = COURSES.map((c) => c.id);
+      if (!pilot.completedLessons['genai-work-toolkit']) {
+        pilot.completedLessons['genai-work-toolkit'] = ['m1'];
+      }
+      saveAll();
     }
-    if (!pilot.user) {
-      pilot.user = { name: 'Pilot Builder', email: 'builder@sctechlabs.github.io' };
-    }
-    saveAll();
   }
 
   function saveAll() {
@@ -460,13 +487,15 @@
       .toUpperCase();
     document.getElementById('profileInitials').textContent = initials || 'SC';
     document.getElementById('profileName').textContent = name;
-    document.getElementById('profileTier').textContent = pilot.hasLifetimePass
-      ? pilot.lang === 'ms'
-        ? 'Pas Seumur Hidup · Aktif'
-        : 'Lifetime Pass · Active'
-      : pilot.lang === 'ms'
-      ? 'Akaun Pelajar Perintis'
-      : 'Pilot Learner Account';
+    document.getElementById('profileTier').textContent =
+      (pilot.user && pilot.user.email) ||
+      (pilot.hasLifetimePass
+        ? pilot.lang === 'ms'
+          ? 'Pas Seumur Hidup · Aktif'
+          : 'Lifetime Pass · Active'
+        : pilot.lang === 'ms'
+        ? 'Akaun Pelajar'
+        : 'Learner Account');
 
     const hour = new Date().getHours();
     const greetKey =
@@ -2216,13 +2245,49 @@
         pilot.lang = btn.dataset.lang;
         player.captionLang = pilot.lang;
         saveAll();
-        if (player.courseId) {
+        if (!pilot.user) {
+          renderAuthGate();
+        } else if (player.courseId) {
           renderPlayerView();
         } else {
           renderAllDashboard();
         }
         showToast(pilot.lang === 'ms' ? 'Bahasa ditukar ke Bahasa Malaysia' : 'Language switched to English');
       });
+    });
+
+    // Dashboard Sign Out
+    document.getElementById('studioSignOutBtn').addEventListener('click', () => {
+      if (window.SCAuth) window.SCAuth.signOut();
+      pilot.user = null;
+      window.location.href = 'index.html';
+    });
+
+    // Auth Gate controls
+    document.querySelectorAll('[data-gate-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        gateMode = btn.dataset.gateMode;
+        renderAuthGate();
+      });
+    });
+    document.getElementById('gateGmailBtn').addEventListener('click', () => {
+      document.getElementById('gateEmailInput').focus();
+    });
+    document.getElementById('gateAuthForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('gateNameInput').value.trim();
+      const email = document.getElementById('gateEmailInput').value.trim();
+      const password = document.getElementById('gatePassInput').value;
+      const res =
+        gateMode === 'signup'
+          ? window.SCAuth.signUp({ name, email, password, provider: 'gmail' })
+          : window.SCAuth.signIn({ email, password, provider: 'gmail' });
+      if (!res.ok) {
+        showGateError(res.error);
+        return;
+      }
+      pilot = loadPilotState();
+      enterAuthorizedStudio();
     });
 
     // Header Quick Schedule button
@@ -2482,12 +2547,106 @@
     });
   }
 
-  // Boot + support deep linking to #course/<courseId>
+  function showGateError(code) {
+    const err = document.getElementById('gateErrorMsg');
+    const msgs = {
+      en: {
+        invalid_email: 'Please enter a valid Gmail address (e.g. yourname@gmail.com).',
+        gmail_required: 'Please use a Gmail address ending with @gmail.com.',
+        weak_password: 'Password must be at least 6 characters.',
+        not_found: 'Account not found. Switch to Sign up to create your account.',
+        wrong_password: 'Incorrect password. Please try again.',
+      },
+      ms: {
+        invalid_email: 'Sila masukkan alamat Gmail yang sah (cth. nama@gmail.com).',
+        gmail_required: 'Sila gunakan alamat Gmail yang berakhir dengan @gmail.com.',
+        weak_password: 'Kata laluan mestilah sekurang-kurangnya 6 aksara.',
+        not_found: 'Akaun tidak ditemui. Tukar ke Daftar untuk mencipta akaun anda.',
+        wrong_password: 'Kata laluan tidak tepat. Sila cuba lagi.',
+      },
+    };
+    err.textContent = (msgs[pilot.lang] && msgs[pilot.lang][code]) || msgs.en.invalid_email;
+    err.hidden = false;
+  }
+
+  function renderAuthGate() {
+    applyStaticI18n();
+    const isSignup = gateMode === 'signup';
+    document.getElementById('authGateView').hidden = false;
+    document.getElementById('dashboardView').hidden = true;
+    document.getElementById('playerView').hidden = true;
+
+    document.getElementById('gateTabSignin').classList.toggle('active', !isSignup);
+    document.getElementById('gateTabSignup').classList.toggle('active', isSignup);
+    document.getElementById('gateNameWrap').hidden = !isSignup;
+    document.getElementById('gateNameInput').required = isSignup;
+    document.getElementById('gateTitle').textContent = isSignup ? t('gateTitleSignup') : t('gateTitleSignin');
+    document.getElementById('gateDesc').textContent = isSignup ? t('gateDescSignup') : t('gateDescSignin');
+    document.getElementById('gateSubmitBtn').textContent = isSignup ? t('gateSubmitSignup') : t('gateSubmitSignin');
+    document.getElementById('gateErrorMsg').hidden = true;
+
+    const gsiSlot = document.getElementById('gateGoogleGsiSlot');
+    const gmailBtn = document.getElementById('gateGmailBtn');
+    if (window.SCAuth && gsiSlot) {
+      const liveReady = window.SCAuth.initGoogleIdentity(gsiSlot, () => {
+        pilot = loadPilotState();
+        enterAuthorizedStudio();
+      });
+      if (gmailBtn) gmailBtn.hidden = liveReady;
+    }
+
+    const savedWrap = document.getElementById('gateSavedGmails');
+    if (savedWrap && window.SCAuth) {
+      const saved = window.SCAuth.getSavedGmailAccounts();
+      if (!isSignup && saved.length > 0) {
+        savedWrap.hidden = false;
+        savedWrap.innerHTML = saved
+          .slice(0, 3)
+          .map(
+            (acc) => `
+            <button type="button" class="reminder-item" style="width:100%;cursor:pointer;text-align:left;" data-gate-quick="${acc.email}">
+              <div>
+                <strong>${acc.name}</strong>
+                <small>${acc.email}</small>
+              </div>
+              <span style="font-weight:800;color:var(--teal-600);">${pilot.lang === 'ms' ? 'Masuk →' : 'Continue →'}</span>
+            </button>
+          `
+          )
+          .join('');
+        savedWrap.querySelectorAll('[data-gate-quick]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const res = window.SCAuth.signIn({ email: btn.dataset.gateQuick, provider: 'gmail' });
+            if (res.ok) {
+              pilot = loadPilotState();
+              enterAuthorizedStudio();
+            }
+          });
+        });
+      } else {
+        savedWrap.hidden = true;
+        savedWrap.innerHTML = '';
+      }
+    }
+  }
+
+  function enterAuthorizedStudio() {
+    ensureEnrolledCoursesForUser();
+    document.getElementById('authGateView').hidden = true;
+    const hashMatch = window.location.hash.match(/^#course\/(.+)$/);
+    if (hashMatch && getCourseById(hashMatch[1])) {
+      openCoursePlayer(hashMatch[1]);
+    } else {
+      document.getElementById('dashboardView').hidden = false;
+      renderAllDashboard();
+    }
+  }
+
+  // Boot: enforce login before entering Dashboard
   initEvents();
-  const hashMatch = window.location.hash.match(/^#course\/(.+)$/);
-  if (hashMatch && getCourseById(hashMatch[1])) {
-    openCoursePlayer(hashMatch[1]);
+  if (!pilot.user) {
+    renderAuthGate();
   } else {
-    renderAllDashboard();
+    enterAuthorizedStudio();
   }
 })();

@@ -40,6 +40,7 @@
   let activeModalCourseId = null;
   let activeLessonIndex = 0;
   let playerLang = state.lang;
+  let authMode = 'signin'; // 'signin' | 'signup'
 
   function saveState() {
     try {
@@ -88,13 +89,23 @@
       btn.classList.toggle('active', btn.dataset.lang === state.lang);
     });
 
-    // Update Auth Button if logged in
-    const authBtn = document.getElementById('authTriggerBtn');
-    if (state.user) {
-      authBtn.textContent = `${state.user.name.split(' ')[0]}`;
-    } else {
-      authBtn.textContent = t('signup');
-    }
+    // Toggle Guest (Sign in / Sign up) vs Logged-in (Dashboard + Sign out)
+    const isLoggedIn = Boolean(state.user);
+    const guestGroup = document.getElementById('guestAuthGroup');
+    const userGroup = document.getElementById('userAuthGroup');
+    if (guestGroup) guestGroup.hidden = isLoggedIn;
+    if (userGroup) userGroup.hidden = !isLoggedIn;
+
+    const mSignIn = document.getElementById('mobileSignInBtn');
+    const mSignUp = document.getElementById('mobileSignUpBtn');
+    const mDash = document.getElementById('mobileDashboardLink');
+    const mOut = document.getElementById('mobileSignOutBtn');
+    if (mSignIn) mSignIn.hidden = isLoggedIn;
+    if (mSignUp) mSignUp.hidden = isLoggedIn;
+    if (mDash) mDash.hidden = !isLoggedIn;
+    if (mOut) mOut.hidden = !isLoggedIn;
+
+    syncAuthModalCopy();
 
     // Update Lifetime buttons if owned
     const heroLife = document.getElementById('heroLifetimeBtn');
@@ -753,6 +764,116 @@
     });
   }
 
+  function syncAuthModalCopy() {
+    const isSignup = authMode === 'signup';
+    const tabIn = document.getElementById('authTabSignin');
+    const tabUp = document.getElementById('authTabSignup');
+    if (tabIn) tabIn.classList.toggle('active', !isSignup);
+    if (tabUp) tabUp.classList.toggle('active', isSignup);
+
+    const nameWrap = document.getElementById('authNameWrap');
+    const nameInput = document.getElementById('authName');
+    if (nameWrap) nameWrap.hidden = !isSignup;
+    if (nameInput) nameInput.required = isSignup;
+
+    const titleEl = document.getElementById('authModalTitle');
+    const subEl = document.getElementById('authModalSub');
+    const submitEl = document.getElementById('authSubmitBtn');
+    const promptEl = document.getElementById('authSwitchPrompt');
+    const switchBtn = document.getElementById('authSwitchModeBtn');
+
+    if (titleEl) titleEl.textContent = isSignup ? t('authTitleSignup') : t('authTitle');
+    if (subEl) subEl.textContent = isSignup ? t('authSubSignup') : t('authSub');
+    if (submitEl) submitEl.textContent = isSignup ? t('authSubmitSignup') : t('authSubmitSignin');
+    if (promptEl) promptEl.textContent = isSignup ? t('authHaveAccount') : t('authNoAccount');
+    if (switchBtn) switchBtn.textContent = isSignup ? t('login') : t('signup');
+  }
+
+  function openAuthModal(mode = 'signin') {
+    authMode = mode;
+    const errEl = document.getElementById('authErrorMsg');
+    if (errEl) {
+      errEl.hidden = true;
+      errEl.textContent = '';
+    }
+    syncAuthModalCopy();
+
+    // Render live Google button if Client ID is configured
+    const gsiSlot = document.getElementById('googleGsiSlot');
+    const gmailFallbackBtn = document.getElementById('gmailContinueToggle');
+    if (window.SCAuth && gsiSlot) {
+      const liveReady = window.SCAuth.initGoogleIdentity(gsiSlot, () => {
+        window.location.href = 'dashboard.html';
+      });
+      if (gmailFallbackBtn) gmailFallbackBtn.hidden = liveReady;
+    }
+
+    // Show saved Gmail quick-pickers on Sign In
+    const savedWrap = document.getElementById('savedGmailList');
+    if (savedWrap && window.SCAuth) {
+      const saved = window.SCAuth.getSavedGmailAccounts();
+      if (mode === 'signin' && saved.length > 0) {
+        savedWrap.hidden = false;
+        savedWrap.innerHTML = saved
+          .slice(0, 3)
+          .map(
+            (acc) => `
+            <button type="button" class="saved-gmail-item" data-quick-gmail="${acc.email}">
+              <div>
+                <strong>${acc.name}</strong>
+                <small>${acc.email}</small>
+              </div>
+              <span style="font-size:0.78rem;font-weight:800;color:var(--teal-600);">${state.lang === 'ms' ? 'Masuk →' : 'Continue →'}</span>
+            </button>
+          `
+          )
+          .join('');
+        savedWrap.querySelectorAll('[data-quick-gmail]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const res = window.SCAuth.signIn({ email: btn.dataset.quickGmail, provider: 'gmail' });
+            if (res.ok) window.location.href = 'dashboard.html';
+          });
+        });
+      } else {
+        savedWrap.hidden = true;
+        savedWrap.innerHTML = '';
+      }
+    }
+
+    document.getElementById('authModal').hidden = false;
+  }
+
+  function showAuthError(code) {
+    const errEl = document.getElementById('authErrorMsg');
+    if (!errEl) return;
+    const msgs = {
+      en: {
+        invalid_email: 'Please enter a valid Gmail address (e.g. yourname@gmail.com).',
+        gmail_required: 'Please use a Gmail address ending with @gmail.com.',
+        weak_password: 'Password must be at least 6 characters.',
+        not_found: 'Account not found. Switch to Sign up to create your account.',
+        wrong_password: 'Incorrect password. Please try again.',
+      },
+      ms: {
+        invalid_email: 'Sila masukkan alamat Gmail yang sah (cth. nama@gmail.com).',
+        gmail_required: 'Sila gunakan alamat Gmail yang berakhir dengan @gmail.com.',
+        weak_password: 'Kata laluan mestilah sekurang-kurangnya 6 aksara.',
+        not_found: 'Akaun tidak ditemui. Tukar ke Daftar untuk mencipta akaun anda.',
+        wrong_password: 'Kata laluan tidak tepat. Sila cuba lagi.',
+      },
+    };
+    errEl.textContent = (msgs[state.lang] && msgs[state.lang][code]) || msgs.en.invalid_email;
+    errEl.hidden = false;
+  }
+
+  function handleSignOut() {
+    if (window.SCAuth) window.SCAuth.signOut();
+    state.user = null;
+    saveState();
+    applyTranslations();
+    showToast(state.lang === 'ms' ? 'Anda telah log keluar.' : 'You have signed out.');
+  }
+
   function closeModal(id) {
     const el = document.getElementById(id);
     if (el) el.hidden = true;
@@ -880,13 +1001,42 @@
     // Drawers & Modals triggers
     document.getElementById('openCartBtn').addEventListener('click', openCart);
     document.getElementById('openLearningBtn').addEventListener('click', () => {
-      window.location.href = 'dashboard.html';
-    });
-    document.getElementById('authTriggerBtn').addEventListener('click', () => {
       if (state.user) {
         window.location.href = 'dashboard.html';
       } else {
-        document.getElementById('authModal').hidden = false;
+        openAuthModal('signin');
+      }
+    });
+    document.getElementById('openSignInBtn').addEventListener('click', () => openAuthModal('signin'));
+    document.getElementById('openSignUpBtn').addEventListener('click', () => openAuthModal('signup'));
+    document.getElementById('signOutNavBtn').addEventListener('click', handleSignOut);
+
+    // Mobile auth triggers
+    document.getElementById('mobileSignInBtn').addEventListener('click', () => {
+      document.getElementById('mobileNav').hidden = true;
+      openAuthModal('signin');
+    });
+    document.getElementById('mobileSignUpBtn').addEventListener('click', () => {
+      document.getElementById('mobileNav').hidden = true;
+      openAuthModal('signup');
+    });
+    document.getElementById('mobileSignOutBtn').addEventListener('click', () => {
+      document.getElementById('mobileNav').hidden = true;
+      handleSignOut();
+    });
+
+    // Auth modal tabs & Gmail button
+    document.querySelectorAll('[data-auth-mode]').forEach((tab) => {
+      tab.addEventListener('click', () => openAuthModal(tab.dataset.authMode));
+    });
+    document.getElementById('authSwitchModeBtn').addEventListener('click', () => {
+      openAuthModal(authMode === 'signin' ? 'signup' : 'signin');
+    });
+    document.getElementById('gmailContinueToggle').addEventListener('click', () => {
+      const emailField = document.getElementById('authEmail');
+      emailField.focus();
+      if (!emailField.value) {
+        emailField.placeholder = 'yourname@gmail.com';
       }
     });
 
@@ -900,22 +1050,26 @@
       });
     });
 
-    // Auth Form
+    // Gmail Sign In / Sign Up Form -> Enter Dashboard immediately after login
     document.getElementById('authForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('authName').value.trim();
       const email = document.getElementById('authEmail').value.trim();
-      if (!name || !email) return;
-      state.user = { name, email };
-      saveState();
+      const password = document.getElementById('authPassword').value;
+
+      const res =
+        authMode === 'signup'
+          ? window.SCAuth.signUp({ name, email, password, provider: 'gmail' })
+          : window.SCAuth.signIn({ email, password, provider: 'gmail' });
+
+      if (!res.ok) {
+        showAuthError(res.error);
+        return;
+      }
+
+      state = loadState();
       closeModal('authModal');
-      applyTranslations();
-      showToast(
-        state.lang === 'ms'
-          ? `Selamat datang, ${name}!`
-          : `Welcome to SmartConnect, ${name}!`
-      );
-      openLearning();
+      window.location.href = 'dashboard.html';
     });
 
     // Escape key closes active modal/drawer

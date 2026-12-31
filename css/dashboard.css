@@ -345,6 +345,156 @@ img { max-width: 100%; display: block; }
 }
 .rail-back-home:hover { color: #fff; }
 
+.rail-signout-btn {
+  width: 100%;
+  background: rgba(232, 91, 60, 0.16);
+  color: #FFD0C5;
+  border: 1px solid rgba(232, 91, 60, 0.35);
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s ease;
+}
+.rail-signout-btn:hover {
+  background: var(--coral-500);
+  color: #fff;
+}
+
+/* =====================================================================
+   AUTH GATE VIEW (Sign in / Sign up with Gmail before entering Dashboard)
+   ===================================================================== */
+.auth-gate-shell {
+  min-height: 100vh;
+  background: radial-gradient(circle at 15% 20%, rgba(122, 40, 138, 0.08), transparent 45%),
+              radial-gradient(circle at 85% 80%, rgba(35, 155, 132, 0.1), transparent 45%),
+              var(--canvas);
+  padding: 1.5rem 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.auth-gate-topbar {
+  width: 100%;
+  max-width: 1080px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.2rem;
+  flex-wrap: wrap;
+}
+
+.rail-brand-text.dark strong { color: var(--plum-950); }
+.rail-brand-text.dark small { color: var(--teal-600); }
+
+.gate-top-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.lang-pill-mini.light {
+  background: var(--plum-100);
+  border: 1px solid var(--border);
+}
+.lang-pill-mini.light .lang-btn { color: var(--ink-700); }
+.lang-pill-mini.light .lang-btn.active {
+  background: var(--plum-900);
+  color: #fff;
+}
+
+.auth-gate-card {
+  width: 100%;
+  max-width: 450px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 1.85rem 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.auth-gate-card h1 {
+  margin: 0.3rem 0 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  line-height: 1.22;
+  color: var(--plum-950);
+}
+
+.gate-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+}
+
+.gate-tab {
+  border: none;
+  background: transparent;
+  padding: 0.55rem 0.75rem;
+  border-radius: 9px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-700);
+  cursor: pointer;
+}
+.gate-tab.active {
+  background: var(--plum-900);
+  color: #fff;
+}
+
+.btn-gmail-studio {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.72rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--ink-900);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+.btn-gmail-studio:hover {
+  border-color: var(--plum-700);
+  background: var(--plum-50);
+}
+
+.gate-gsi-slot:not(:empty) {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.9rem;
+}
+
+.gate-saved-list {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.gate-error {
+  background: var(--coral-100);
+  color: var(--coral-600);
+  border: 1px solid rgba(232, 91, 60, 0.35);
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.9rem;
+}
+
 /* Main Ivory Canvas */
 .studio-main {
   padding: 2rem 2.4rem 3.5rem;

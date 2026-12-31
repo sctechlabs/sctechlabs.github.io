@@ -248,13 +248,43 @@ button, input, select {
   flex-shrink: 0;
 }
 
-/* Bilingual Toggle */
+.auth-btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.mobile-auth-link {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 0.65rem 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--plum-900);
+  cursor: pointer;
+}
+.mobile-auth-link.accent {
+  color: var(--coral-600);
+}
+
+/* Bilingual Toggle with Globe */
 .lang-switch {
   display: inline-flex;
-  padding: 3px;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 4px 3px 8px;
   border-radius: 999px;
   background: var(--plum-100);
   border: 1px solid var(--border);
+}
+
+.lang-globe {
+  width: 15px;
+  height: 15px;
+  color: var(--plum-800);
+  margin-right: 3px;
+  flex-shrink: 0;
 }
 
 .lang-btn {
@@ -1537,6 +1567,130 @@ button, input, select {
 .stack-form input:focus,
 .stack-form select:focus {
   border-color: var(--plum-700);
+}
+
+/* Gmail Auth Modal Styles */
+.auth-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--plum-100);
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 1.1rem;
+  margin-right: 2rem;
+}
+
+.auth-tab {
+  border: none;
+  background: transparent;
+  padding: 0.52rem 0.75rem;
+  border-radius: 9px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-700);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.auth-tab.active {
+  background: var(--plum-900);
+  color: var(--white);
+}
+
+.btn-gmail {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.72rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--ink-900);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 0.9rem;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.btn-gmail:hover {
+  background: var(--plum-50);
+  border-color: var(--plum-700);
+  transform: translateY(-1px);
+}
+
+.google-gsi-slot:not(:empty) {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.85rem;
+}
+
+.saved-gmail-list {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 0.95rem;
+}
+
+.saved-gmail-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--plum-50);
+  cursor: pointer;
+  text-align: left;
+}
+.saved-gmail-item:hover {
+  border-color: var(--teal-500);
+  background: var(--teal-100);
+}
+.saved-gmail-item strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--plum-900);
+}
+.saved-gmail-item small {
+  font-size: 0.75rem;
+  color: var(--ink-500);
+}
+
+.auth-error-banner {
+  background: var(--coral-100);
+  color: var(--coral-600);
+  border: 1px solid rgba(232, 91, 60, 0.35);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.85rem;
+}
+
+.auth-switch-hint {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--ink-500);
+}
+
+.auth-switch-link {
+  background: none;
+  border: none;
+  color: var(--plum-700);
+  font-weight: 800;
+  cursor: pointer;
+  margin-left: 0.25rem;
+}
+.auth-switch-link:hover {
+  text-decoration: underline;
 }
 
 /* Course Modal Player Styles */
