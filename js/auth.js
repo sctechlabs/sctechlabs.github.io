@@ -2,7 +2,7 @@
 // Rules:
 // - Sign up & Sign in require a valid Gmail account (@gmail.com)
 // - New Gmail accounts unlock ONLY ONE respective starter module (not the Lifetime Pass)
-// - Full course access requires one-time course purchase (RM79-RM129) or RM399 Lifetime Pass
+// - Full course access requires one-time course purchase (RM39-RM59) or RM299 Lifetime Pass
 // - Optional live Google OAuth 2.0: paste Web Client ID in SC_AUTH_CONFIG.googleClientId
 
 window.SC_AUTH_CONFIG = {

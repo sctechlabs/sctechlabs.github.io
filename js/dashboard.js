@@ -122,7 +122,7 @@
       gatePassLabel: 'Password',
       gateSubmitSignin: 'Sign in & Enter Dashboard',
       gateSubmitSignup: 'Sign up & Unlock 1 Starter Module',
-      railUpgradeLabel: '★ Lifetime Pass — RM399',
+      railUpgradeLabel: '★ Lifetime Pass — RM299',
       railPersonal: 'PERSONAL & BILLING',
       tabMessages: 'Messages',
       tabAccount: 'Account & Billing',
@@ -246,7 +246,7 @@
       gatePassLabel: 'Kata Laluan',
       gateSubmitSignin: 'Log Masuk & Buka Papan Pemuka',
       gateSubmitSignup: 'Daftar & Buka 1 Modul Permulaan',
-      railUpgradeLabel: '★ Pas Seumur Hidup — RM399',
+      railUpgradeLabel: '★ Pas Seumur Hidup — RM299',
       railPersonal: 'AKAUN & BIL',
       tabMessages: 'Mesej',
       tabAccount: 'Akaun & Pembayaran',
@@ -382,7 +382,7 @@
           id: 'n-promo',
           unread: false,
           time: '2 days ago',
-          title: { en: 'RM399 All-Access Lifetime Pass Available', ms: 'Pas Seumur Hidup RM399 Kini Tersedia' },
+          title: { en: 'RM299 All-Access Lifetime Pass Available', ms: 'Pas Seumur Hidup RM299 Kini Tersedia' },
           body: {
             en: 'Pay once to unlock all 8 bilingual courses and every future update with zero monthly fees.',
             ms: 'Bayar sekali untuk membuka kesemua 8 kursus dwibahasa tanpa yuran bulanan.',
@@ -505,14 +505,14 @@
     else renderAllDashboard();
   }
 
-  function unlockLifetimePass399() {
+  function unlockLifetimePass() {
     pilot.hasLifetimePass = true;
     pilot.enrolled = COURSES.map((c) => c.id);
     studio.purchases.unshift({
       id: `INV-${Date.now().toString().slice(-6)}`,
       date: new Date().toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' }),
       item: 'SCTechLabs All-Access Lifetime Pass (All 8 Courses)',
-      amount: 'RM399',
+      amount: 'RM299',
       method: (studio.paymentMethods.find((p) => p.isDefault) || { type: 'FPX Online Banking' }).type,
       status: 'Paid · Lifetime',
     });
@@ -520,7 +520,7 @@
       id: `n-life-${Date.now()}`,
       unread: true,
       time: 'Just now',
-      title: { en: 'RM399 All-Access Lifetime Pass Active!', ms: 'Pas Seumur Hidup RM399 Kini Aktif!' },
+      title: { en: 'RM299 All-Access Lifetime Pass Active!', ms: 'Pas Seumur Hidup RM299 Kini Aktif!' },
       body: {
         en: 'All 8 bilingual courses and future curriculum releases are now unlocked forever.',
         ms: 'Kesemua 8 kursus dwibahasa dan kemas kini masa hadapan kini dibuka selamanya.',
@@ -533,8 +533,8 @@
     }
     showToast(
       pilot.lang === 'ms'
-        ? 'Pas Seumur Hidup RM399 diaktifkan! Semua 8 kursus kini dibuka.'
-        : 'RM399 All-Access Lifetime Pass activated! All 8 courses are now unlocked.'
+        ? 'Pas Seumur Hidup RM299 diaktifkan! Semua 8 kursus kini dibuka.'
+        : 'RM299 All-Access Lifetime Pass activated! All 8 courses are now unlocked.'
     );
     if (player.courseId) renderPlayerView();
     else renderAllDashboard();
@@ -1418,7 +1418,7 @@
         <div class="tools-grid">
           <div class="tool-box">
             <h3>${isMs ? 'Kaedah Pembayaran Disimpan' : 'Saved Payment Methods'}</h3>
-            <p>${isMs ? 'Digunakan untuk pembelian sekali kursus atau Pas Seumur Hidup RM399.' : 'Used for one-time course purchases or the RM399 Lifetime Pass.'}</p>
+            <p>${isMs ? 'Digunakan untuk pembelian sekali kursus atau Pas Seumur Hidup RM299.' : 'Used for one-time course purchases or the RM299 Lifetime Pass.'}</p>
             ${studio.paymentMethods
               .map(
                 (pm) => `
@@ -1484,7 +1484,7 @@
             ${
               !pilot.hasLifetimePass
                 ? `<button type="button" class="sc-btn sc-btn-coral" id="accUpgradeLifetimeBtn">
-                     ${isMs ? 'Naik Taraf Pas Seumur Hidup — RM399' : 'Upgrade to Lifetime Pass — RM399'}
+                     ${isMs ? 'Naik Taraf Pas Seumur Hidup — RM299' : 'Upgrade to Lifetime Pass — RM299'}
                    </button>`
                 : ''
             }
@@ -1492,8 +1492,8 @@
           <p style="margin:0;font-size:0.84rem;color:var(--ink-700);">
             ${
               isMs
-                ? 'Setiap kursus yang dibeli pada harga masing-masing (RM79–RM129) kekal dalam akaun anda seumur hidup.'
-                : 'Every course purchased at its respective one-time price (RM79–RM129) remains unlocked in your account for life.'
+                ? 'Setiap kursus yang dibeli pada harga masing-masing (RM39–RM59) kekal dalam akaun anda seumur hidup.'
+                : 'Every course purchased at its respective one-time price (RM39–RM59) remains unlocked in your account for life.'
             }
           </p>
         </div>
@@ -1503,7 +1503,7 @@
         <div class="tools-grid">
           <div class="tool-box">
             <h3>${isMs ? 'Baki Kredit SCTechLabs' : 'SCTechLabs Credits Balance'}</h3>
-            <p>${isMs ? 'Gunakan kredit atau baucar ke atas pembelian kursus atau Pas Seumur Hidup RM399.' : 'Apply credits or promotional vouchers toward any one-time course or the RM399 Lifetime Pass.'}</p>
+            <p>${isMs ? 'Gunakan kredit atau baucar ke atas pembelian kursus atau Pas Seumur Hidup RM299.' : 'Apply credits or promotional vouchers toward any one-time course or the RM299 Lifetime Pass.'}</p>
             <div class="credit-hero-card">
               <div>
                 <span style="font-size:0.74rem;letter-spacing:0.1em;font-weight:800;color:#9EE7D8;">AVAILABLE BALANCE</span>
@@ -1653,7 +1653,7 @@
     });
 
     const accUpg = document.getElementById('accUpgradeLifetimeBtn');
-    if (accUpg) accUpg.addEventListener('click', unlockLifetimePass399);
+    if (accUpg) accUpg.addEventListener('click', unlockLifetimePass);
 
     const voucherForm = document.getElementById('redeemVoucherForm');
     if (voucherForm) {
@@ -1775,17 +1775,17 @@
                     <div>
                       <h3>${
                         pilot.lang === 'ms'
-                          ? 'Buka Semua 8 Kursus dengan Pas Seumur Hidup RM399'
-                          : 'Unlock All 8 Courses Forever with the RM399 Lifetime Pass'
+                          ? 'Buka Semua 8 Kursus dengan Pas Seumur Hidup RM299'
+                          : 'Unlock All 8 Courses Forever with the RM299 Lifetime Pass'
                       }</h3>
                       <p>${
                         pilot.lang === 'ms'
-                          ? 'Atau buka mana-mana kursus individu di bawah pada harga bayaran sekali masing-masing (RM79–RM129).'
-                          : 'Or purchase any individual course below at its respective one-time price (RM79–RM129) — zero monthly fees.'
+                          ? 'Atau buka mana-mana kursus individu di bawah pada harga bayaran sekali masing-masing (RM39–RM59).'
+                          : 'Or purchase any individual course below at its respective one-time price (RM39–RM59) — zero monthly fees.'
                       }</p>
                     </div>
                     <button type="button" class="sc-btn sc-btn-coral" id="dashUpgradeLifetimeBtn">
-                      ${pilot.lang === 'ms' ? 'Buka Pas Seumur Hidup — RM399' : 'Unlock Lifetime Pass — RM399'}
+                      ${pilot.lang === 'ms' ? 'Buka Pas Seumur Hidup — RM299' : 'Unlock Lifetime Pass — RM299'}
                     </button>
                   </div>
 
@@ -1831,7 +1831,7 @@
 
     const upgDashBtn = document.getElementById('dashUpgradeLifetimeBtn');
     if (upgDashBtn) {
-      upgDashBtn.addEventListener('click', unlockLifetimePass399);
+      upgDashBtn.addEventListener('click', unlockLifetimePass);
     }
 
     document.getElementById('fTrack').addEventListener('change', (e) => {
@@ -2432,21 +2432,21 @@
           <h4>🔒 ${pilot.lang === 'ms' ? 'Buka Modul Penuh Kursus Ini' : 'Unlock the Full Course Modules'}</h4>
           <p>${
             pilot.lang === 'ms'
-              ? `Akaun permulaan Gmail anda merangkumi 1 modul percuma. Buat bayaran sekali RM${course.priceRM} untuk membuka semua modul kursus ini, atau pilih Pas Seumur Hidup RM399 untuk semua 8 kursus.`
-              : `Your Gmail starter account includes 1 free respective module. Pay RM${course.priceRM} once to unlock every module in this course, or choose the RM399 Lifetime Pass for all 8 courses.`
+              ? `Akaun permulaan Gmail anda merangkumi 1 modul percuma. Buat bayaran sekali RM${course.priceRM} untuk membuka semua modul kursus ini, atau pilih Pas Seumur Hidup RM299 untuk semua 8 kursus.`
+              : `Your Gmail starter account includes 1 free respective module. Pay RM${course.priceRM} once to unlock every module in this course, or choose the RM299 Lifetime Pass for all 8 courses.`
           }</p>
           <div class="theater-lock-actions">
             <button type="button" class="sc-btn sc-btn-teal sc-btn-sm" id="stageUnlockSingleBtn">
               ${pilot.lang === 'ms' ? `Buka Kursus Ini — RM${course.priceRM}` : `Unlock This Course — RM${course.priceRM}`}
             </button>
             <button type="button" class="sc-btn sc-btn-coral sc-btn-sm" id="stageUnlockLifetimeBtn">
-              ${pilot.lang === 'ms' ? 'Pas Seumur Hidup — RM399' : 'Lifetime Pass — RM399'}
+              ${pilot.lang === 'ms' ? 'Pas Seumur Hidup — RM299' : 'Lifetime Pass — RM299'}
             </button>
           </div>
         </div>
       `;
       document.getElementById('stageUnlockSingleBtn').addEventListener('click', () => unlockSingleCourse(course.id));
-      document.getElementById('stageUnlockLifetimeBtn').addEventListener('click', unlockLifetimePass399);
+      document.getElementById('stageUnlockLifetimeBtn').addEventListener('click', unlockLifetimePass);
     } else {
       bigPlay.hidden = false;
       actionCard.textContent = les.actionTip[pilot.lang];
@@ -2514,8 +2514,8 @@
     if (!isLessonUnlocked(player.courseId, player.lessonId)) {
       showToast(
         pilot.lang === 'ms'
-          ? 'Modul ini terkunci. Buka kursus penuh atau Pas Seumur Hidup RM399.'
-          : 'This module is locked. Unlock the full course or RM399 Lifetime Pass.'
+          ? 'Modul ini terkunci. Buka kursus penuh atau Pas Seumur Hidup RM299.'
+          : 'This module is locked. Unlock the full course or RM299 Lifetime Pass.'
       );
       return;
     }
@@ -3254,7 +3254,7 @@
       pilot.user = null;
       window.location.href = 'index.html';
     });
-    document.getElementById('railUpgradeLifetimeBtn').addEventListener('click', unlockLifetimePass399);
+    document.getElementById('railUpgradeLifetimeBtn').addEventListener('click', unlockLifetimePass);
 
     // Auth Gate controls (Gmail-only, no password)
     document.querySelectorAll('[data-gate-mode]').forEach((btn) => {

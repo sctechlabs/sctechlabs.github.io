@@ -3,7 +3,7 @@
   const I18N = window.SC_I18N;
   const COURSES = window.SC_COURSES;
   const STORAGE_KEY = 'sctechlabs_state_v1';
-  const LIFETIME_PRICE = 399;
+  const LIFETIME_PRICE = 299;
 
   // Persistent State
   const defaultState = {
@@ -405,7 +405,7 @@
                      ${inCart ? t('cardInCart') + ' ✓' : `${t('cardAddCart')} — RM${course.priceRM}`}
                    </button>
                    <button type="button" class="btn btn-coral" id="modalAddLifetimeBtn">
-                     ${isMs ? 'Pas Seumur Hidup — RM399' : 'Lifetime Pass — RM399'}
+                     ${isMs ? 'Pas Seumur Hidup — RM299' : 'Lifetime Pass — RM299'}
                    </button>
                    <button type="button" class="btn btn-outline" id="modalTryGmailBtn">
                      ${isMs ? 'Cuba Modul 1 Percuma (Gmail)' : 'Try Module 1 Free (Gmail)'}
@@ -471,15 +471,15 @@
                       <h4>🔒 ${activeMod.title[playerLang]}</h4>
                       <p>${
                         isMs
-                          ? `Modul ini adalah sebahagian daripada kursus penuh. Buat bayaran sekali RM${course.priceRM} untuk kursus ini atau buka semua 8 kursus dengan Pas Seumur Hidup RM399.`
-                          : `This lesson is part of the full course. Pay RM${course.priceRM} once for lifetime access to this course, or unlock all 8 courses with the RM399 Lifetime Pass.`
+                          ? `Modul ini adalah sebahagian daripada kursus penuh. Buat bayaran sekali RM${course.priceRM} untuk kursus ini atau buka semua 8 kursus dengan Pas Seumur Hidup RM299.`
+                          : `This lesson is part of the full course. Pay RM${course.priceRM} once for lifetime access to this course, or unlock all 8 courses with the RM299 Lifetime Pass.`
                       }</p>
                       <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
                         <button type="button" class="btn btn-sm btn-teal" id="unlockSingleFromPlayerBtn">
                           ${isMs ? `Tambah Kursus — RM${course.priceRM}` : `Add Course — RM${course.priceRM}`}
                         </button>
                         <button type="button" class="btn btn-sm btn-coral" id="unlockFromPlayerBtn">
-                          ${isMs ? 'Pas Seumur Hidup — RM399' : 'Lifetime Pass — RM399'}
+                          ${isMs ? 'Pas Seumur Hidup — RM299' : 'Lifetime Pass — RM299'}
                         </button>
                       </div>
                     `
@@ -758,8 +758,8 @@
     renderCatalog();
     showToast(
       state.lang === 'ms'
-        ? 'Pas Akses Seumur Hidup RM399 ditambah ke troli!'
-        : 'All-Access Lifetime Pass (RM399) added to cart!'
+        ? 'Pas Akses Seumur Hidup RM299 ditambah ke troli!'
+        : 'All-Access Lifetime Pass (RM299) added to cart!'
     );
   }
 
@@ -845,7 +845,7 @@
           ? `<div class="upsell-box">
               <div>${t('cartUpgradeHint')}</div>
               <button type="button" class="btn btn-sm btn-primary" style="margin-top:0.55rem;" id="switchToLifetimeBtn">
-                ${state.lang === 'ms' ? 'Tukar ke Pas Seumur Hidup RM399' : 'Switch to RM399 Lifetime Pass'}
+                ${state.lang === 'ms' ? 'Tukar ke Pas Seumur Hidup RM299' : 'Switch to RM299 Lifetime Pass'}
               </button>
             </div>`
           : ''
