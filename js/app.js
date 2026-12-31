@@ -1,0 +1,960 @@
+// SmartConnect Technologies — Interactive Platform Logic
+(function () {
+  const I18N = window.SC_I18N;
+  const COURSES = window.SC_COURSES;
+  const STORAGE_KEY = 'smartconnect_pilot_state_v1';
+  const LIFETIME_PRICE = 299;
+
+  // Persistent State
+  const defaultState = {
+    lang: 'en',
+    track: 'all',
+    stage: 'all',
+    level: 'all',
+    origin: 'all',
+    search: '',
+    heroStage: 'learn',
+    cart: [], // array of course IDs or 'LIFETIME_PASS'
+    enrolled: [], // array of course IDs
+    hasLifetimePass: false,
+    completedLessons: {}, // { courseId: ['m1', ...] }
+    launchChecklist: { learned: false, built: false, deployed: false, pitched: false },
+    user: null, // { name, email }
+  };
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      return {
+        ...defaultState,
+        ...saved,
+        completedLessons: saved.completedLessons || {},
+        launchChecklist: { ...defaultState.launchChecklist, ...(saved.launchChecklist || {}) },
+      };
+    } catch {
+      return { ...defaultState };
+    }
+  }
+
+  let state = loadState();
+  let activeModalCourseId = null;
+  let activeLessonIndex = 0;
+  let playerLang = state.lang;
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  function t(key) {
+    return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+  }
+
+  function isCourseUnlocked(courseId) {
+    return state.hasLifetimePass || state.enrolled.includes(courseId);
+  }
+
+  function showToast(message) {
+    const stack = document.getElementById('toastStack');
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = message;
+    stack.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.25s';
+      setTimeout(() => el.remove(), 260);
+    }, 3000);
+  }
+
+  // Apply Translations to Static DOM
+  function applyTranslations() {
+    document.documentElement.lang = state.lang === 'ms' ? 'ms' : 'en';
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (key) el.textContent = t(key);
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (key) el.setAttribute('placeholder', t(key));
+    });
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.lang === state.lang);
+    });
+
+    // Update Auth Button if logged in
+    const authBtn = document.getElementById('authTriggerBtn');
+    if (state.user) {
+      authBtn.textContent = `${state.user.name.split(' ')[0]}`;
+    } else {
+      authBtn.textContent = t('signup');
+    }
+
+    // Update Lifetime buttons if owned
+    const heroLife = document.getElementById('heroLifetimeBtn');
+    const priceLife = document.getElementById('pricingLifetimeBtn');
+    if (state.hasLifetimePass) {
+      heroLife.textContent = t('planLifetimeOwned');
+      priceLife.textContent = t('planLifetimeOwned');
+    } else {
+      heroLife.textContent = t('heroCtaPrimary');
+      priceLife.textContent = t('planLifetimeCta');
+    }
+
+    renderHeroPreview();
+    renderCatalog();
+    updateBadges();
+  }
+
+  // Hero Interactive Stage Preview
+  function renderHeroPreview() {
+    const container = document.getElementById('heroStagePreview');
+    const stageData = {
+      learn: {
+        en: {
+          kicker: 'STAGE 1 · BILINGUAL FOUNDATION',
+          desc: 'Example: "Generative AI at Work" — Switch lessons seamlessly between English and Bahasa Malaysia with local workplace templates.',
+          cta: 'Filter Learn Courses →',
+        },
+        ms: {
+          kicker: 'FASA 1 · ASAS DWIBAHASA',
+          desc: 'Contoh: "AI Generatif di Tempat Kerja" — Tukar pelajaran antara Bahasa Inggeris dan BM dengan templat pejabat tempatan.',
+          cta: 'Lihat Kursus Fasa Belajar →',
+        },
+      },
+      build: {
+        en: {
+          kicker: 'STAGE 2 · REAL CAPSTONE OUTPUT',
+          desc: 'Example: Ship a live bilingual web app on GitHub Pages or an automated WhatsApp/Sheets AI agent for SMEs.',
+          cta: 'Filter Build Courses →',
+        },
+        ms: {
+          kicker: 'FASA 2 · HASIL PROJEK SEBENAR',
+          desc: 'Contoh: Siapkan aplikasi web dwibahasa di GitHub Pages atau ejen automasi WhatsApp/Sheets untuk PKS.',
+          cta: 'Lihat Kursus Fasa Bina →',
+        },
+      },
+      launch: {
+        en: {
+          kicker: 'STAGE 3 · FIRST USERS & PITCH',
+          desc: 'Example: Validate pricing in RM, run a pilot cohort, and prepare a 10-slide startup & grant pitch deck.',
+          cta: 'Filter Launch Courses →',
+        },
+        ms: {
+          kicker: 'FASA 3 · PENGGUNA PERTAMA & PITCH',
+          desc: 'Contoh: Sahkan harga dalam RM, jalankan kohort perintis, dan sediakan dek pembentangan geran 10 slaid.',
+          cta: 'Lihat Kursus Fasa Lancar →',
+        },
+      },
+    };
+
+    const current = stageData[state.heroStage][state.lang];
+    container.innerHTML = `
+      <div class="sp-kicker">${current.kicker}</div>
+      <p>${current.desc}</p>
+      <button type="button" id="heroJumpStageBtn">${current.cta}</button>
+    `;
+
+    document.querySelectorAll('.stage-tab').forEach((tab) => {
+      const active = tab.dataset.heroStage === state.heroStage;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', String(active));
+    });
+
+    const jumpBtn = document.getElementById('heroJumpStageBtn');
+    if (jumpBtn) {
+      jumpBtn.addEventListener('click', () => {
+        state.stage = state.heroStage;
+        state.track = 'all';
+        document.getElementById('stageFilter').value = state.stage;
+        syncTrackTabs();
+        renderCatalog();
+        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+  }
+
+  function syncTrackTabs() {
+    document.querySelectorAll('.track-pill').forEach((pill) => {
+      pill.classList.toggle('active', pill.dataset.track === state.track);
+    });
+  }
+
+  // Render Filtered Course Catalog
+  function getFilteredCourses() {
+    const q = state.search.trim().toLowerCase();
+    return COURSES.filter((c) => {
+      if (state.track !== 'all' && c.track !== state.track) return false;
+      if (state.stage !== 'all' && c.stage !== state.stage) return false;
+      if (state.level !== 'all' && c.level !== state.level) return false;
+      if (state.origin !== 'all' && c.origin !== state.origin) return false;
+      if (q) {
+        const hay = [
+          c.title.en,
+          c.title.ms,
+          c.summary.en,
+          c.summary.ms,
+          c.projectDeliverable.en,
+          c.projectDeliverable.ms,
+          c.instructor.name,
+          c.track,
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function getStageLabel(stage) {
+    if (stage === 'learn') return state.lang === 'ms' ? 'Belajar' : 'Learn';
+    if (stage === 'build') return state.lang === 'ms' ? 'Bina' : 'Build';
+    return state.lang === 'ms' ? 'Lancar' : 'Launch';
+  }
+
+  function renderCatalog() {
+    const grid = document.getElementById('courseGrid');
+    const empty = document.getElementById('emptyCatalog');
+    const countText = document.getElementById('courseCountText');
+    const list = getFilteredCourses();
+
+    countText.textContent = t('showingCount').replace('{count}', list.length);
+
+    if (list.length === 0) {
+      grid.innerHTML = '';
+      empty.hidden = false;
+      return;
+    }
+
+    empty.hidden = true;
+    grid.innerHTML = list
+      .map((course) => {
+        const unlocked = isCourseUnlocked(course.id);
+        const inCart = state.cart.includes(course.id);
+        const originLabel =
+          course.origin === 'original' ? t('cardOriginalBadge') : t('cardPartnerBadge');
+        const instructorRole =
+          state.lang === 'ms' ? course.instructor.roleMs : course.instructor.roleEn;
+
+        let actionBtnHtml = '';
+        if (unlocked) {
+          actionBtnHtml = `<button type="button" class="btn btn-teal" data-open-course="${course.id}">${t('cardStartLearning')}</button>`;
+        } else if (inCart) {
+          actionBtnHtml = `<button type="button" class="btn btn-outline" data-open-cart="true">${t('cardInCart')} ✓</button>`;
+        } else {
+          actionBtnHtml = `<button type="button" class="btn btn-primary" data-add-cart="${course.id}">${t('cardAddCart')}</button>`;
+        }
+
+        return `
+          <article class="course-card">
+            <div class="course-thumb">
+              <img src="${course.image}" alt="${course.title[state.lang]}" loading="lazy" />
+              <div class="thumb-badges-top">
+                <span class="pill-stage ${course.stage}">${getStageLabel(course.stage)}</span>
+                <span class="pill-origin ${course.origin}">${originLabel}</span>
+              </div>
+              <span class="thumb-lang-badge">EN · BM</span>
+            </div>
+
+            <div class="course-body">
+              <h3 class="course-title">${course.title[state.lang]}</h3>
+              <p class="course-instructor">${course.instructor.name} · ${instructorRole}</p>
+
+              <div class="course-meta-row">
+                <span class="rating-star">★ ${course.rating.toFixed(1)}</span>
+                <span>(${course.reviews})</span>
+                <span>·</span>
+                <span>${course.duration}</span>
+                <span>·</span>
+                <span>${course.lessonsCount} ${state.lang === 'ms' ? 'pelajaran' : 'lessons'}</span>
+              </div>
+
+              <div class="deliverable-box">
+                <span>${t('cardBuildLabel')}</span>
+                <strong>${course.projectDeliverable[state.lang]}</strong>
+              </div>
+
+              <div class="course-footer">
+                <div class="price-row">
+                  <span class="price-tag">RM${course.priceRM}</span>
+                  <span class="lifetime-note">${t('cardLifetimeIncluded')}</span>
+                </div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-outline" data-open-course="${course.id}">${t('cardPreview')}</button>
+                  ${actionBtnHtml}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  // Update Header Badges
+  function updateBadges() {
+    const enrolledCount = state.hasLifetimePass ? COURSES.length : state.enrolled.length;
+    document.getElementById('enrolledCountBadge').textContent = enrolledCount;
+    document.getElementById('cartCountBadge').textContent = state.cart.length;
+  }
+
+  // Course Detail & Bilingual Lesson Player Modal
+  function openCourseModal(courseId) {
+    const course = COURSES.find((c) => c.id === courseId);
+    if (!course) return;
+    activeModalCourseId = courseId;
+    activeLessonIndex = 0;
+    playerLang = state.lang;
+    renderCourseModal();
+    document.getElementById('courseModal').hidden = false;
+  }
+
+  function renderCourseModal() {
+    const course = COURSES.find((c) => c.id === activeModalCourseId);
+    if (!course) return;
+
+    const unlocked = isCourseUnlocked(course.id);
+    const inCart = state.cart.includes(course.id);
+    const completed = state.completedLessons[course.id] || [];
+    const activeMod = course.modules[activeLessonIndex] || course.modules[0];
+    const isModDone = completed.includes(activeMod.id);
+    const canViewMod = unlocked || activeMod.freePreview;
+
+    const body = document.getElementById('courseModalBody');
+    body.innerHTML = `
+      <div class="cm-header">
+        <div class="cm-thumb">
+          <img src="${course.image}" alt="${course.title[state.lang]}" />
+        </div>
+        <div>
+          <div class="cm-badges">
+            <span class="pill-stage ${course.stage}">${getStageLabel(course.stage)}</span>
+            <span class="pill-origin ${course.origin}">${course.origin === 'original' ? t('cardOriginalBadge') : t('cardPartnerBadge')}</span>
+            <span class="showcase-lang-tag">EN · BM</span>
+          </div>
+          <h2 class="cm-title">${course.title[state.lang]}</h2>
+          <p class="cm-summary">${course.summary[state.lang]}</p>
+          <div class="deliverable-box">
+            <span>${t('modalDeliverable')}</span>
+            <strong>${course.projectDeliverable[state.lang]}</strong>
+          </div>
+          ${
+            unlocked
+              ? `<span class="showcase-badge">${state.lang === 'ms' ? 'Akses Seumur Hidup Aktif ✓' : 'Lifetime Access Unlocked ✓'}</span>`
+              : `<div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary" id="modalAddSingleBtn">
+                    ${inCart ? t('cardInCart') + ' ✓' : `${t('cardAddCart')} — RM${course.priceRM}`}
+                  </button>
+                  <button type="button" class="btn btn-coral" id="modalAddLifetimeBtn">
+                    ${state.lang === 'ms' ? 'Pas Seumur Hidup — RM299' : 'Lifetime Pass — RM299'}
+                  </button>
+                </div>`
+          }
+        </div>
+      </div>
+
+      <div class="lesson-player-box">
+        <div class="lp-topbar">
+          <div>
+            <strong>${t('modalCurriculum')}</strong>
+            <div style="font-size:0.78rem;opacity:0.75;">${t('modalPreviewHint')}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.5rem;">
+            <span style="font-size:0.78rem;opacity:0.85;">${t('modalCaptionLang')}</span>
+            <div class="lp-lang-pills">
+              <button type="button" class="lp-lang-btn ${playerLang === 'en' ? 'active' : ''}" data-player-lang="en">English</button>
+              <button type="button" class="lp-lang-btn ${playerLang === 'ms' ? 'active' : ''}" data-player-lang="ms">Bahasa Malaysia</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lp-screen">
+          ${
+            canViewMod
+              ? `
+                <h4>${activeMod.title[playerLang]} · ${activeMod.duration}</h4>
+                <p>${activeMod.script[playerLang]}</p>
+                <div class="lp-action-tip">${activeMod.actionTip[playerLang]}</div>
+                <button type="button" class="btn btn-sm ${isModDone ? 'btn-teal' : 'btn-coral'}" id="toggleLessonDoneBtn">
+                  ${isModDone ? t('modalCompleted') : t('modalMarkComplete')}
+                </button>
+              `
+              : `
+                <h4>🔒 ${activeMod.title[playerLang]}</h4>
+                <p>${t('modalEnrollPrompt')}</p>
+                <button type="button" class="btn btn-sm btn-coral" id="unlockFromPlayerBtn">
+                  ${state.lang === 'ms' ? 'Buka dengan Pas Seumur Hidup RM299' : 'Unlock with RM299 Lifetime Pass'}
+                </button>
+              `
+          }
+        </div>
+      </div>
+
+      <div class="lesson-list">
+        ${course.modules
+          .map((mod, idx) => {
+            const done = completed.includes(mod.id);
+            const active = idx === activeLessonIndex;
+            return `
+              <button type="button" class="lesson-row ${active ? 'active' : ''}" data-lesson-idx="${idx}">
+                <span class="lesson-row-left">
+                  <span class="lesson-status-dot ${done ? 'done' : ''}">${done ? '✓' : idx + 1}</span>
+                  <span>
+                    <strong>${mod.title[playerLang]}</strong>
+                    <div style="font-size:0.78rem;color:var(--ink-500);">${mod.duration}</div>
+                  </span>
+                </span>
+                ${
+                  mod.freePreview && !unlocked
+                    ? `<span class="lesson-tag-free">${state.lang === 'ms' ? 'Pratonton Percuma' : 'Free Preview'}</span>`
+                    : unlocked
+                    ? `<span class="lesson-tag-free">${done ? '✓' : 'Play'}</span>`
+                    : `<span style="font-size:0.82rem;">🔒</span>`
+                }
+              </button>
+            `;
+          })
+          .join('')}
+      </div>
+    `;
+
+    // Bind inside modal
+    body.querySelectorAll('[data-player-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        playerLang = btn.dataset.playerLang;
+        renderCourseModal();
+      });
+    });
+
+    body.querySelectorAll('[data-lesson-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeLessonIndex = Number(btn.dataset.lessonIdx);
+        renderCourseModal();
+      });
+    });
+
+    const doneBtn = document.getElementById('toggleLessonDoneBtn');
+    if (doneBtn) {
+      doneBtn.addEventListener('click', () => {
+        const list = state.completedLessons[course.id] || [];
+        if (list.includes(activeMod.id)) {
+          state.completedLessons[course.id] = list.filter((id) => id !== activeMod.id);
+        } else {
+          state.completedLessons[course.id] = [...list, activeMod.id];
+          if (!unlocked) {
+            showToast(
+              state.lang === 'ms'
+                ? 'Kemajuan pratonton disimpan!'
+                : 'Preview progress saved!'
+            );
+          }
+        }
+        saveState();
+        renderCourseModal();
+      });
+    }
+
+    const addSingle = document.getElementById('modalAddSingleBtn');
+    if (addSingle) {
+      addSingle.addEventListener('click', () => {
+        if (inCart) {
+          closeModal('courseModal');
+          openCart();
+        } else {
+          addToCart(course.id);
+          renderCourseModal();
+        }
+      });
+    }
+
+    const addLife = document.getElementById('modalAddLifetimeBtn');
+    const unlockPlayer = document.getElementById('unlockFromPlayerBtn');
+    [addLife, unlockPlayer].forEach((b) => {
+      if (b) {
+        b.addEventListener('click', () => {
+          addLifetimeToCart();
+          closeModal('courseModal');
+          openCart();
+        });
+      }
+    });
+  }
+
+  // Cart Actions
+  function addToCart(courseId) {
+    if (state.hasLifetimePass || state.enrolled.includes(courseId)) return;
+    if (!state.cart.includes(courseId) && !state.cart.includes('LIFETIME_PASS')) {
+      state.cart.push(courseId);
+      saveState();
+      updateBadges();
+      renderCatalog();
+      showToast(
+        state.lang === 'ms' ? 'Kursus ditambah ke troli.' : 'Course added to your cart.'
+      );
+    }
+  }
+
+  function addLifetimeToCart() {
+    if (state.hasLifetimePass) {
+      openLearning();
+      return;
+    }
+    state.cart = ['LIFETIME_PASS'];
+    saveState();
+    updateBadges();
+    renderCatalog();
+    showToast(
+      state.lang === 'ms'
+        ? 'Pas Akses Seumur Hidup RM299 ditambah ke troli!'
+        : 'All-Access Lifetime Pass (RM299) added to cart!'
+    );
+  }
+
+  function removeFromCart(item) {
+    state.cart = state.cart.filter((i) => i !== item);
+    saveState();
+    updateBadges();
+    renderCatalog();
+    renderCart();
+  }
+
+  function openCart() {
+    renderCart();
+    document.getElementById('cartDrawer').hidden = false;
+  }
+
+  function renderCart() {
+    const body = document.getElementById('cartBody');
+    if (state.cart.length === 0) {
+      body.innerHTML = `
+        <p style="color:var(--ink-500);margin-bottom:1.2rem;">${t('cartEmpty')}</p>
+        ${
+          !state.hasLifetimePass
+            ? `<button type="button" class="btn btn-coral btn-block" id="cartQuickLifetime">${t('heroCtaPrimary')}</button>`
+            : ''
+        }
+      `;
+      const qBtn = document.getElementById('cartQuickLifetime');
+      if (qBtn) {
+        qBtn.addEventListener('click', () => {
+          addLifetimeToCart();
+          renderCart();
+        });
+      }
+      return;
+    }
+
+    let total = 0;
+    const hasPass = state.cart.includes('LIFETIME_PASS');
+    const itemsHtml = state.cart
+      .map((item) => {
+        if (item === 'LIFETIME_PASS') {
+          total += LIFETIME_PRICE;
+          return `
+            <div class="cart-item" style="border-color:var(--plum-700);background:var(--plum-50);">
+              <div class="cart-item-top">
+                <div>
+                  <strong>${t('planLifetimeName')} (All 8 Courses)</strong>
+                  <div style="font-size:0.8rem;color:var(--teal-600);font-weight:700;">${t('planLifetimePer')}</div>
+                </div>
+                <div style="text-align:right;">
+                  <strong>RM${LIFETIME_PRICE}</strong><br/>
+                  <button type="button" class="remove-btn" data-remove-cart="LIFETIME_PASS">Remove</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+        const c = COURSES.find((x) => x.id === item);
+        if (!c) return '';
+        total += c.priceRM;
+        return `
+          <div class="cart-item">
+            <div class="cart-item-top">
+              <div>
+                <strong>${c.title[state.lang]}</strong>
+                <div style="font-size:0.78rem;color:var(--ink-500);">${c.duration} · EN & BM</div>
+              </div>
+              <div style="text-align:right;">
+                <strong>RM${c.priceRM}</strong><br/>
+                <button type="button" class="remove-btn" data-remove-cart="${c.id}">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    body.innerHTML = `
+      ${itemsHtml}
+      ${
+        !hasPass
+          ? `<div class="upsell-box">
+              <div>${t('cartUpgradeHint')}</div>
+              <button type="button" class="btn btn-sm btn-primary" style="margin-top:0.55rem;" id="switchToLifetimeBtn">
+                ${state.lang === 'ms' ? 'Tukar ke Pas Seumur Hidup RM299' : 'Switch to RM299 Lifetime Pass'}
+              </button>
+            </div>`
+          : ''
+      }
+      <div class="cart-total-row">
+        <span>${t('cartTotal')}</span>
+        <span>RM${total}</span>
+      </div>
+      <button type="button" class="btn btn-coral btn-block btn-lg" id="checkoutDemoBtn">
+        ${t('cartCheckout')}
+      </button>
+    `;
+
+    body.querySelectorAll('[data-remove-cart]').forEach((btn) => {
+      btn.addEventListener('click', () => removeFromCart(btn.dataset.removeCart));
+    });
+
+    const swBtn = document.getElementById('switchToLifetimeBtn');
+    if (swBtn) {
+      swBtn.addEventListener('click', () => {
+        addLifetimeToCart();
+        renderCart();
+      });
+    }
+
+    const checkoutBtn = document.getElementById('checkoutDemoBtn');
+    if (checkoutBtn) {
+      checkoutBtn.addEventListener('click', () => {
+        if (state.cart.includes('LIFETIME_PASS')) {
+          state.hasLifetimePass = true;
+          state.enrolled = COURSES.map((c) => c.id);
+        } else {
+          state.cart.forEach((id) => {
+            if (!state.enrolled.includes(id)) state.enrolled.push(id);
+          });
+        }
+        state.cart = [];
+        saveState();
+        applyTranslations();
+        closeModal('cartDrawer');
+        showToast(
+          state.lang === 'ms'
+            ? 'Tahniah! Akses seumur hidup anda kini aktif.'
+            : 'Success! Your lifetime learning access is now active.'
+        );
+        openLearning();
+      });
+    }
+  }
+
+  // My Learning & Project Launchpad Drawer
+  function openLearning() {
+    renderLearning();
+    document.getElementById('learningDrawer').hidden = false;
+  }
+
+  function renderLearning() {
+    const body = document.getElementById('learningBody');
+    const unlockedCourses = COURSES.filter((c) => isCourseUnlocked(c.id));
+
+    if (unlockedCourses.length === 0) {
+      body.innerHTML = `
+        <p style="color:var(--ink-500);margin-bottom:1.2rem;">${t('learningEmpty')}</p>
+        <button type="button" class="btn btn-coral btn-block" id="learningUnlockBtn">${t('heroCtaPrimary')}</button>
+      `;
+      document.getElementById('learningUnlockBtn').addEventListener('click', () => {
+        closeModal('learningDrawer');
+        addLifetimeToCart();
+        openCart();
+      });
+      return;
+    }
+
+    const listHtml = unlockedCourses
+      .map((c) => {
+        const doneCount = (state.completedLessons[c.id] || []).length;
+        const pct = Math.round((doneCount / c.modules.length) * 100);
+        return `
+          <div class="learning-item">
+            <div class="cart-item-top">
+              <div>
+                <strong>${c.title[state.lang]}</strong>
+                <div style="font-size:0.78rem;color:var(--teal-600);font-weight:700;margin-top:0.2rem;">
+                  ${t('cardBuildLabel')} ${c.projectDeliverable[state.lang]}
+                </div>
+              </div>
+              <span class="pill-stage ${c.stage}">${getStageLabel(c.stage)}</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.8rem;">
+              <span>${t('learningProgress')}: ${pct}% (${doneCount}/${c.modules.length})</span>
+              <button type="button" class="btn btn-sm btn-primary" data-resume-course="${c.id}">
+                ${state.lang === 'ms' ? 'Buka Pelajaran' : 'Open Lessons'}
+              </button>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    const chk = state.launchChecklist;
+    body.innerHTML = `
+      ${
+        state.hasLifetimePass
+          ? `<div style="margin-bottom:1rem;"><span class="showcase-badge">${t('planLifetimeOwned')}</span></div>`
+          : ''
+      }
+      ${listHtml}
+      <div class="launchpad-box">
+        <h4>${t('learningLaunchCheck')}</h4>
+        <label class="check-row">
+          <input type="checkbox" data-launch-key="learned" ${chk.learned ? 'checked' : ''} />
+          <span>${state.lang === 'ms' ? '1. Belajar: Selesaikan modul teras dwibahasa' : '1. Learn: Complete core bilingual lessons'}</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" data-launch-key="built" ${chk.built ? 'checked' : ''} />
+          <span>${state.lang === 'ms' ? '2. Bina: Siapkan projek AI / automasi / laman web' : '2. Build: Finish your working AI tool, site, or workflow'}</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" data-launch-key="deployed" ${chk.deployed ? 'checked' : ''} />
+          <span>${state.lang === 'ms' ? '3. Terbit: Lancarkan prototaip di GitHub atau web' : '3. Ship: Publish live prototype on GitHub or the web'}</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" data-launch-key="pitched" ${chk.pitched ? 'checked' : ''} />
+          <span>${state.lang === 'ms' ? '4. Lancar: Uji bersama pengguna pertama & sediakan pitch' : '4. Launch: Test with first users & prepare startup pitch'}</span>
+        </label>
+      </div>
+    `;
+
+    body.querySelectorAll('[data-resume-course]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        closeModal('learningDrawer');
+        openCourseModal(btn.dataset.resumeCourse);
+      });
+    });
+
+    body.querySelectorAll('[data-launch-key]').forEach((box) => {
+      box.addEventListener('change', () => {
+        state.launchChecklist[box.dataset.launchKey] = box.checked;
+        saveState();
+      });
+    });
+  }
+
+  // Partner 70/30 Revenue Calculator
+  function updateCalculator() {
+    const learners = Number(document.getElementById('calcLearners').value);
+    const price = Number(document.getElementById('calcPrice').value);
+    const gross = learners * price;
+    const partner = Math.round(gross * 0.7);
+    const platform = gross - partner;
+
+    document.getElementById('calcLearnersVal').textContent = learners.toLocaleString();
+    document.getElementById('calcPriceVal').textContent = `RM${price}`;
+    document.getElementById('calcPartnerTotal').textContent = `RM${partner.toLocaleString()}`;
+    document.getElementById('calcPlatformTotal').textContent = `RM${platform.toLocaleString()}`;
+  }
+
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.hidden = true;
+  }
+
+  // Wire Up Events
+  function initEvents() {
+    // Announcement close
+    document.getElementById('closeAnnounce').addEventListener('click', () => {
+      document.getElementById('announceBar').style.display = 'none';
+    });
+
+    // Mobile menu
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      const nav = document.getElementById('mobileNav');
+      nav.hidden = !nav.hidden;
+    });
+
+    // Language switch
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.lang = btn.dataset.lang;
+        saveState();
+        applyTranslations();
+        showToast(
+          state.lang === 'ms'
+            ? 'Bahasa ditukar ke Bahasa Malaysia'
+            : 'Language switched to English'
+        );
+      });
+    });
+
+    // Hero interactive stage tabs
+    document.querySelectorAll('.stage-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        state.heroStage = tab.dataset.heroStage;
+        renderHeroPreview();
+      });
+    });
+
+    // Global Search
+    const searchInput = document.getElementById('globalSearch');
+    searchInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderCatalog();
+    });
+
+    // Track Pills
+    document.querySelectorAll('.track-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        state.track = pill.dataset.track;
+        syncTrackTabs();
+        renderCatalog();
+      });
+    });
+
+    // Footer Quick Track links
+    document.querySelectorAll('[data-quick-track]').forEach((link) => {
+      link.addEventListener('click', () => {
+        state.track = link.dataset.quickTrack;
+        syncTrackTabs();
+        renderCatalog();
+      });
+    });
+
+    // Secondary Filter dropdowns
+    document.getElementById('stageFilter').addEventListener('change', (e) => {
+      state.stage = e.target.value;
+      renderCatalog();
+    });
+    document.getElementById('levelFilter').addEventListener('change', (e) => {
+      state.level = e.target.value;
+      renderCatalog();
+    });
+    document.getElementById('originFilter').addEventListener('change', (e) => {
+      state.origin = e.target.value;
+      renderCatalog();
+    });
+
+    // Reset filters
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      state.track = 'all';
+      state.stage = 'all';
+      state.level = 'all';
+      state.origin = 'all';
+      state.search = '';
+      searchInput.value = '';
+      document.getElementById('stageFilter').value = 'all';
+      document.getElementById('levelFilter').value = 'all';
+      document.getElementById('originFilter').value = 'all';
+      syncTrackTabs();
+      renderCatalog();
+    });
+
+    // Event delegation on Course Grid
+    document.getElementById('courseGrid').addEventListener('click', (e) => {
+      const openBtn = e.target.closest('[data-open-course]');
+      if (openBtn) {
+        openCourseModal(openBtn.dataset.openCourse);
+        return;
+      }
+      const addBtn = e.target.closest('[data-add-cart]');
+      if (addBtn) {
+        addToCart(addBtn.dataset.addCart);
+        return;
+      }
+      const cartBtn = e.target.closest('[data-open-cart]');
+      if (cartBtn) {
+        openCart();
+      }
+    });
+
+    // Lifetime Pass CTAs
+    ['heroLifetimeBtn', 'pricingLifetimeBtn'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', () => {
+        if (state.hasLifetimePass) {
+          openLearning();
+        } else {
+          addLifetimeToCart();
+          openCart();
+        }
+      });
+    });
+
+    // Drawers & Modals triggers
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('openLearningBtn').addEventListener('click', openLearning);
+    document.getElementById('authTriggerBtn').addEventListener('click', () => {
+      if (state.user) {
+        openLearning();
+      } else {
+        document.getElementById('authModal').hidden = false;
+      }
+    });
+    document.getElementById('openPartnerModalBtn').addEventListener('click', () => {
+      document.getElementById('partnerModal').hidden = false;
+    });
+
+    // Close modals/drawers
+    document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+      btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+    });
+    document.querySelectorAll('.modal-backdrop, .drawer-backdrop').forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.hidden = true;
+      });
+    });
+
+    // Auth Form
+    document.getElementById('authForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('authName').value.trim();
+      const email = document.getElementById('authEmail').value.trim();
+      if (!name || !email) return;
+      state.user = { name, email };
+      saveState();
+      closeModal('authModal');
+      applyTranslations();
+      showToast(
+        state.lang === 'ms'
+          ? `Selamat datang, ${name}!`
+          : `Welcome to SmartConnect, ${name}!`
+      );
+      openLearning();
+    });
+
+    // Partner Application Form
+    document.getElementById('partnerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('partnerName').value.trim();
+      closeModal('partnerModal');
+      e.target.reset();
+      showToast(
+        state.lang === 'ms'
+          ? `Terima kasih, ${name}! Cadangan rakan kandungan anda diterima.`
+          : `Thank you, ${name}! Your 70/30 Content Partner proposal has been received.`
+      );
+    });
+
+    // Partner Calculator
+    document.getElementById('calcLearners').addEventListener('input', updateCalculator);
+    document.getElementById('calcPrice').addEventListener('input', updateCalculator);
+
+    // Escape key closes active modal/drawer
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['courseModal', 'cartDrawer', 'learningDrawer', 'authModal', 'partnerModal'].forEach(
+          closeModal
+        );
+      }
+    });
+  }
+
+  // Boot
+  initEvents();
+  updateCalculator();
+  applyTranslations();
+})();

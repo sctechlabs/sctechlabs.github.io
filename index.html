@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartConnect Technologies — Bilingual AI & Emerging Tech Courses (EN & BM)</title>
+  <meta name="description" content="AI and emerging technology courses for Southeast Asia, in English and Bahasa Malaysia. Learn, Build, and Launch real projects. Pay once, learn for life." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Pilot Announcement Bar -->
+  <div class="announce-bar" id="announceBar">
+    <div class="container announce-inner">
+      <div class="announce-copy">
+        <span class="announce-pill" data-i18n="announceBadge">PILOT ACCESS</span>
+        <span data-i18n="announceText">Pay once, learn for life — Bilingual AI & Tech courses for Southeast Asia (EN & BM).</span>
+      </div>
+      <div class="announce-actions">
+        <a href="#pricing" class="announce-cta" data-i18n="announceCta">View Lifetime Pass</a>
+        <button class="announce-close" id="closeAnnounce" aria-label="Dismiss announcement">&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="SmartConnect Technologies Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="#3E1956"/>
+            <circle cx="12" cy="13" r="4" fill="#9D4EDD"/>
+            <circle cx="24" cy="13" r="4" fill="#239B84"/>
+            <circle cx="18" cy="24" r="4.2" fill="#E85B3C"/>
+            <path d="M15 14.8L21 14.8M13.5 16.5L16.5 21M22.5 16.5L19.5 21" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>SmartConnect</strong>
+          <small data-i18n="brandSub">Technologies</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#catalog" data-i18n="navExplore">Explore Courses</a>
+        <a href="#journey" data-i18n="navJourney">Learn → Build → Launch</a>
+        <a href="#pricing" data-i18n="navPricing">Lifetime Pass</a>
+        <a href="#partners" data-i18n="navPartners">Teach (70% Share)</a>
+      </nav>
+
+      <div class="nav-search">
+        <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M9 15.5A6.5 6.5 0 1 0 9 2.5a6.5 6.5 0 0 0 0 13Zm8.5 2-3.6-3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <input type="search" id="globalSearch" placeholder="Search AI, agents, GitHub, startup..." data-i18n-placeholder="searchPlaceholder" aria-label="Search courses" />
+      </div>
+
+      <div class="nav-actions">
+        <!-- Bilingual Switch (EN / BM) -->
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ms">BM</button>
+        </div>
+
+        <button type="button" class="icon-btn learning-btn" id="openLearningBtn" title="My Learning">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2 6l10-4 10 4-10 4L2 6Z"/>
+            <path d="M6 8v6c0 2 3 4 6 4s6-2 6-4V8"/>
+          </svg>
+          <span class="btn-label" data-i18n="navMyLearning">My Learning</span>
+          <span class="badge-count" id="enrolledCountBadge">0</span>
+        </button>
+
+        <button type="button" class="icon-btn cart-btn" id="openCartBtn" aria-label="Shopping cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+            <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L21 8H7"/>
+          </svg>
+          <span class="badge-count coral" id="cartCountBadge">0</span>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm" id="authTriggerBtn" data-i18n="signup">Join Pilot</button>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#catalog" data-i18n="navExplore">Explore Courses</a>
+      <a href="#journey" data-i18n="navJourney">Learn → Build → Launch</a>
+      <a href="#pricing" data-i18n="navPricing">Lifetime Pass</a>
+      <a href="#partners" data-i18n="navPartners">Teach (70% Share)</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section — Editorial Split on Deep Plum Signature Canvas -->
+    <section class="hero">
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow-pill">
+            <span class="dot-live"></span>
+            <span data-i18n="heroEyebrow">Southeast Asia’s Practical AI & Startup Academy</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="heroTitle">From first AI lesson to your launched product.</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Short, hands-on courses in English and Bahasa Malaysia. Every course ends with a working AI tool, website, or workflow — pay once and keep lifetime access with zero monthly fees.
+          </p>
+
+          <div class="hero-ctas">
+            <button type="button" class="btn btn-coral btn-lg" id="heroLifetimeBtn" data-i18n="heroCtaPrimary">
+              Unlock Lifetime Pass — RM299
+            </button>
+            <a href="#catalog" class="btn btn-ghost-light btn-lg" data-i18n="heroCtaSecondary">Browse Courses</a>
+          </div>
+
+          <div class="hero-proof">
+            <div class="proof-item">
+              <strong data-i18n="heroProof1Num">697K</strong>
+              <span data-i18n="heroProof1Label">Malaysian workers impacted by AI & digital shift</span>
+            </div>
+            <div class="proof-item">
+              <strong data-i18n="heroProof2Num">1M+</strong>
+              <span data-i18n="heroProof2Label">Completed AI untuk Rakyat — ready for the next step</span>
+            </div>
+            <div class="proof-item">
+              <strong data-i18n="heroProof3Num">EN & BM</strong>
+              <span data-i18n="heroProof3Label">Designed bilingual from day one</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Learn -> Build -> Launch Showcase Card (Replaces Generic Stock Hero) -->
+        <div class="hero-showcase">
+          <div class="showcase-card">
+            <div class="showcase-top">
+              <span class="showcase-badge" data-i18n="heroCardBadge">LIVE PROJECT TRACK</span>
+              <span class="showcase-lang-tag">EN · BM</span>
+            </div>
+            <h2 class="showcase-title" data-i18n="heroCardTitle">Build & Ship with AI</h2>
+            <p class="showcase-sub" data-i18n="heroCardSub">Learn → Build → Launch in 4 weeks</p>
+
+            <div class="stage-switcher" role="tablist" aria-label="Interactive platform stages">
+              <button type="button" class="stage-tab active" data-hero-stage="learn" role="tab" aria-selected="true">
+                <span class="stage-orb orb-learn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+                </span>
+                <span>
+                  <strong data-i18n="heroStep1">Learn</strong>
+                  <small data-i18n="heroStep1Desc">Bilingual bite-sized lessons</small>
+                </span>
+              </button>
+
+              <button type="button" class="stage-tab" data-hero-stage="build" role="tab" aria-selected="false">
+                <span class="stage-orb orb-build">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.8 5.8a1.5 1.5 0 0 0 2.1 2.1l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.2 2.2-2.1-2.1 2.2-2.2Z"/></svg>
+                </span>
+                <span>
+                  <strong data-i18n="heroStep2">Build</strong>
+                  <small data-i18n="heroStep2Desc">Ship a real AI app or workflow</small>
+                </span>
+              </button>
+
+              <button type="button" class="stage-tab" data-hero-stage="launch" role="tab" aria-selected="false">
+                <span class="stage-orb orb-launch">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/></svg>
+                </span>
+                <span>
+                  <strong data-i18n="heroStep3">Launch</strong>
+                  <small data-i18n="heroStep3Desc">Find first users & pitch</small>
+                </span>
+              </button>
+            </div>
+
+            <div class="showcase-preview" id="heroStagePreview">
+              <!-- Populated dynamically by JS based on stage + language -->
+            </div>
+
+            <div class="showcase-footer">
+              <span data-i18n="heroCardFooter">One payment · Lifetime updates · No subscriptions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learn -> Build -> Launch Journey Section -->
+    <section class="section journey-section" id="journey">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-eyebrow" data-i18n="journeyEyebrow">NOT JUST CERTIFICATES</span>
+          <h2 class="section-title" data-i18n="journeyTitle">One platform takes learners from lesson to launch</h2>
+          <p class="section-sub" data-i18n="journeySub">
+            Most platforms stop when the video ends. SmartConnect guides you from practical learning to a finished project and your first real users.
+          </p>
+        </div>
+
+        <div class="journey-grid">
+          <article class="journey-card">
+            <div class="journey-icon icon-learn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+            </div>
+            <h3 data-i18n="stageLearnTitle">1. Learn</h3>
+            <p data-i18n="stageLearnDesc">
+              Short, practical courses on AI and emerging technology, taught clearly in both English and Bahasa Malaysia.
+            </p>
+          </article>
+
+          <div class="journey-arrow" aria-hidden="true">→</div>
+
+          <article class="journey-card">
+            <div class="journey-icon icon-build">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.8 5.8a1.5 1.5 0 0 0 2.1 2.1l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.2 2.2-2.1-2.1 2.2-2.2Z"/></svg>
+            </div>
+            <h3 data-i18n="stageBuildTitle">2. Build</h3>
+            <p data-i18n="stageBuildDesc">
+              Every course ends with a tangible deliverable — an AI tool, a live website on GitHub, or a working business automation.
+            </p>
+          </article>
+
+          <div class="journey-arrow" aria-hidden="true">→</div>
+
+          <article class="journey-card">
+            <div class="journey-icon icon-launch">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/></svg>
+            </div>
+            <h3 data-i18n="stageLaunchTitle">3. Launch</h3>
+            <p data-i18n="stageLaunchDesc">
+              Dedicated startup modules help you turn your capstone project into a first product, test pricing, and land customers.
+            </p>
+          </article>
+        </div>
+
+        <div class="lifetime-ribbon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span data-i18n="lifetimeBanner">Pay once and keep access for life — no recurring monthly subscription fees.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Practical Course Catalog Section -->
+    <section class="section catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow" data-i18n="catalogEyebrow">PRACTICAL CURRICULUM</span>
+            <h2 class="section-title" data-i18n="catalogTitle">Courses that teach skills you can ship today</h2>
+            <p class="section-sub" data-i18n="catalogSub">
+              Filter by track, stage, or difficulty. Switch any course preview between English and Bahasa Malaysia anytime.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Core Track Tabs -->
+        <div class="track-tabs" id="trackTabs" role="tablist" aria-label="Course tracks">
+          <button type="button" class="track-pill active" data-track="all" data-i18n="trackAll">All Tracks</button>
+          <button type="button" class="track-pill" data-track="genai" data-i18n="trackGenai">Generative AI at Work</button>
+          <button type="button" class="track-pill" data-track="building" data-i18n="trackBuilding">Building with AI</button>
+          <button type="button" class="track-pill" data-track="automation" data-i18n="trackAutomation">Automation & AI Agents</button>
+          <button type="button" class="track-pill" data-track="startup" data-i18n="trackStartup">Startup Creation</button>
+        </div>
+
+        <!-- Secondary Filter Toolbar -->
+        <div class="filter-bar">
+          <div class="filter-controls">
+            <select id="stageFilter" aria-label="Filter by stage">
+              <option value="all" data-i18n="filterStageAll">All Stages</option>
+              <option value="learn" data-i18n="filterStageLearn">Learn</option>
+              <option value="build" data-i18n="filterStageBuild">Build</option>
+              <option value="launch" data-i18n="filterStageLaunch">Launch</option>
+            </select>
+
+            <select id="levelFilter" aria-label="Filter by difficulty">
+              <option value="all" data-i18n="filterLevelAll">All Levels</option>
+              <option value="beginner" data-i18n="filterLevelBeginner">Beginner</option>
+              <option value="intermediate" data-i18n="filterLevelIntermediate">Intermediate</option>
+            </select>
+
+            <select id="originFilter" aria-label="Filter by module creator">
+              <option value="all" data-i18n="filterOriginAll">All Creators</option>
+              <option value="original" data-i18n="filterOriginOriginal">SmartConnect Original (30%)</option>
+              <option value="partner" data-i18n="filterOriginPartner">Content Partner (70%)</option>
+            </select>
+          </div>
+
+          <div class="catalog-meta">
+            <span id="courseCountText">Showing 8 practical courses</span>
+          </div>
+        </div>
+
+        <!-- Course Grid -->
+        <div class="course-grid" id="courseGrid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+
+        <div class="empty-state" id="emptyCatalog" hidden>
+          <p data-i18n="noResults">No courses match your current search or filters.</p>
+          <button type="button" class="btn btn-outline" id="resetFiltersBtn" data-i18n="resetFilters">Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Matrix (Slide 6 Differentiation) -->
+    <section class="section compare-section" id="compare">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-eyebrow" data-i18n="compareEyebrow">WHY SMARTCONNECT</span>
+          <h2 class="section-title" data-i18n="compareTitle">Focused on practice, local language, and one payment</h2>
+          <p class="section-sub" data-i18n="compareSub">
+            Purpose-built for Malaysia and Southeast Asia — not a generic global catalogue.
+          </p>
+        </div>
+
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th data-i18n="colFeature">What Matters</th>
+                <th data-i18n="colUdemy">Udemy & Coursera</th>
+                <th data-i18n="colRakyat">Rakyat Digital</th>
+                <th class="highlight-col" data-i18n="colSmartConnect">SmartConnect Technologies</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-label" data-i18n="rowFocus">Focus</td>
+                <td data-i18n="rowFocusUdemy">Broad catalogue across many subjects</td>
+                <td data-i18n="rowFocusRakyat">Digital literacy and basic awareness</td>
+                <td class="highlight-col" data-i18n="rowFocusSC">Only AI, emerging tech & startup creation</td>
+              </tr>
+              <tr>
+                <td class="row-label" data-i18n="rowPayment">Payment</td>
+                <td data-i18n="rowPaymentUdemy">Per-course fee or monthly subscription</td>
+                <td data-i18n="rowPaymentRakyat">Free literacy; mix of paid skills courses</td>
+                <td class="highlight-col" data-i18n="rowPaymentSC">One payment for lifetime library access</td>
+              </tr>
+              <tr>
+                <td class="row-label" data-i18n="rowLanguage">Language</td>
+                <td data-i18n="rowLanguageUdemy">Mostly English; varies by instructor</td>
+                <td data-i18n="rowLanguageRakyat">AI untuk Rakyat offered in 4 languages</td>
+                <td class="highlight-col" data-i18n="rowLanguageSC">Built in English & Bahasa Malaysia from the start</td>
+              </tr>
+              <tr>
+                <td class="row-label" data-i18n="rowOutcome">Outcome</td>
+                <td data-i18n="rowOutcomeUdemy">Video completion or PDF certificate</td>
+                <td data-i18n="rowOutcomeRakyat">Awareness, badges, and intro skills</td>
+                <td class="highlight-col" data-i18n="rowOutcomeSC">A working project ready to become a startup</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- One-Time Lifetime Pass Pricing -->
+    <section class="section pricing-section" id="pricing">
+      <div class="container">
+        <div class="section-head center">
+          <span class="section-eyebrow" data-i18n="pricingEyebrow">PILOT LIFETIME OFFER</span>
+          <h2 class="section-title" data-i18n="pricingTitle">Pay once. Learn & build for life.</h2>
+          <p class="section-sub" data-i18n="pricingSub">
+            Skip recurring monthly bills. Lock in early pilot access to our entire bilingual library, capstone kits, and future course drops.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <span class="plan-tag" data-i18n="planSingleTag">FLEXIBLE</span>
+            <h3 data-i18n="planSingleName">Single Course</h3>
+            <div class="plan-price">
+              <strong data-i18n="planSinglePrice">RM79 – RM129</strong>
+              <span data-i18n="planSinglePer">one-time per course</span>
+            </div>
+            <p class="plan-desc" data-i18n="planSingleDesc">
+              Perfect if you want to test one specific AI skill or project track first.
+            </p>
+            <ul class="plan-list">
+              <li data-i18n="planSingleFeat1">Lifetime access to your chosen course</li>
+              <li data-i18n="planSingleFeat2">Full English & Bahasa Malaysia lessons</li>
+              <li data-i18n="planSingleFeat3">Starter code, templates & project guide</li>
+              <li data-i18n="planSingleFeat4">Project completion verification</li>
+            </ul>
+            <a href="#catalog" class="btn btn-outline btn-block" data-i18n="planSingleCta">Pick a Course Above</a>
+          </div>
+
+          <div class="pricing-card featured">
+            <span class="plan-tag featured-tag" data-i18n="planLifetimeTag">BEST VALUE · PILOT COHORT</span>
+            <h3 data-i18n="planLifetimeName">All-Access Lifetime Pass</h3>
+            <div class="plan-price">
+              <strong data-i18n="planLifetimePrice">RM299</strong>
+              <del data-i18n="planLifetimeOld">RM699</del>
+              <span data-i18n="planLifetimePer">pay once · zero monthly fees</span>
+            </div>
+            <p class="plan-desc" data-i18n="planLifetimeDesc">
+              Full access to all 4 tracks (Learn → Build → Launch), all original & partner modules, plus every future course update.
+            </p>
+            <ul class="plan-list">
+              <li data-i18n="planLifetimeFeat1">Unlimited lifetime access to the entire library</li>
+              <li data-i18n="planLifetimeFeat2">All 4 tracks: GenAI, Building, Agents & Startup</li>
+              <li data-i18n="planLifetimeFeat3">Bilingual EN & BM video lessons + starter repos</li>
+              <li data-i18n="planLifetimeFeat4">Startup launch templates & pitch deck kit</li>
+              <li data-i18n="planLifetimeFeat5">Direct pilot community & founder Q&A</li>
+            </ul>
+            <button type="button" class="btn btn-coral btn-block btn-lg" id="pricingLifetimeBtn" data-i18n="planLifetimeCta">
+              Unlock Lifetime Pass Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 70 / 30 Content Partner Section + Live Calculator -->
+    <section class="section partners-section" id="partners">
+      <div class="container partner-grid">
+        <div class="partner-info">
+          <span class="section-eyebrow" data-i18n="partnerEyebrow">70 / 30 CONTENT PARTNER MODEL</span>
+          <h2 class="section-title" data-i18n="partnerTitle">Teach AI in English or Bahasa Malaysia. Keep 70% of sales.</h2>
+          <p class="section-sub" data-i18n="partnerSub">
+            Partners supply 70% of our practical modules while SmartConnect creates 30% original flagship courses and handles platform, payments, and regional marketing.
+          </p>
+
+          <div class="partner-visual-row">
+            <!-- 70/30 Donut Chart SVG matching deck Slide 7 -->
+            <div class="donut-wrap" aria-label="70% Partner Modules, 30% SmartConnect Original Modules">
+              <svg viewBox="0 0 120 120" class="donut-svg">
+                <circle cx="60" cy="60" r="44" fill="none" stroke="#F2B134" stroke-width="20"/>
+                <circle cx="60" cy="60" r="44" fill="none" stroke="#239B84" stroke-width="20"
+                  stroke-dasharray="193.5 276.5" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
+              </svg>
+              <div class="donut-center">
+                <strong>70 / 30</strong>
+                <span>Split</span>
+              </div>
+            </div>
+
+            <div class="partner-stats">
+              <div class="p-stat">
+                <strong class="teal" data-i18n="partnerStat1">70%</strong>
+                <span data-i18n="partnerStat1Text">Revenue share paid directly to content partners</span>
+              </div>
+              <div class="p-stat">
+                <strong class="gold" data-i18n="partnerStat2">30%</strong>
+                <span data-i18n="partnerStat2Text">Funds platform hosting, payments & original modules</span>
+              </div>
+              <div class="p-stat">
+                <strong class="plum" data-i18n="partnerStat3">SEA</strong>
+                <span data-i18n="partnerStat3Text">Built for Malaysia & Southeast Asia’s US$300B+ digital economy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Partner Revenue Calculator -->
+        <div class="calc-card">
+          <h3 data-i18n="calcTitle">Partner Revenue Estimator</h3>
+
+          <div class="calc-control">
+            <div class="calc-label-row">
+              <label for="calcLearners" data-i18n="calcLearnersLabel">Learners enrolled in your module:</label>
+              <strong id="calcLearnersVal">200</strong>
+            </div>
+            <input type="range" id="calcLearners" min="20" max="2000" step="10" value="200" />
+          </div>
+
+          <div class="calc-control">
+            <div class="calc-label-row">
+              <label for="calcPrice" data-i18n="calcPriceLabel">Module price (RM):</label>
+              <strong id="calcPriceVal">RM99</strong>
+            </div>
+            <input type="range" id="calcPrice" min="49" max="249" step="10" value="99" />
+          </div>
+
+          <div class="calc-results">
+            <div class="calc-box primary">
+              <span data-i18n="calcYourEarnings">Your 70% Partner Earnings</span>
+              <strong id="calcPartnerTotal">RM13,860</strong>
+            </div>
+            <div class="calc-box">
+              <span data-i18n="calcPlatformShare">Platform Share (30%)</span>
+              <strong id="calcPlatformTotal">RM5,940</strong>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-block" id="openPartnerModalBtn" data-i18n="partnerApplyBtn">
+            Apply as a Content Partner
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder & Pilot Roadmap Section -->
+    <section class="section founder-section" id="about">
+      <div class="container founder-grid">
+        <div class="founder-card">
+          <span class="section-eyebrow light" data-i18n="founderEyebrow">BUILT BY AN EDUCATOR & BUILDER</span>
+          <div class="founder-header">
+            <div class="founder-avatar" aria-hidden="true">NM</div>
+            <div>
+              <h2 data-i18n="founderTitle">Dr Nik Mohd Izual Nik Ibrahim</h2>
+              <p data-i18n="founderRole">Founder, SmartConnect Technologies</p>
+            </div>
+          </div>
+          <ul class="founder-list">
+            <li data-i18n="founderBio1">Doctor of Engineering, Kyushu University, Japan (2018)</li>
+            <li data-i18n="founderBio2">20 years of experience as a university lecturer in education and engineering</li>
+            <li data-i18n="founderBio3">Hands-on builder using VS Code, Google Antigravity, GitHub & AI tools</li>
+            <li data-i18n="founderBio4">Developing 30% of flagship modules alongside Southeast Asian AI trainers</li>
+          </ul>
+          <div class="founder-contact-row">
+            <a href="mailto:dr.nikmohd@gmail.com">dr.nikmohd@gmail.com</a>
+            <span>·</span>
+            <span>010-7715714</span>
+            <span>·</span>
+            <span>sctechlabs.github.io</span>
+          </div>
+        </div>
+
+        <div class="roadmap-card">
+          <h3 data-i18n="roadmapTitle">Pilot Roadmap</h3>
+          <div class="roadmap-steps">
+            <div class="rm-item active">
+              <span class="rm-num">1</span>
+              <div>
+                <strong data-i18n="rm1">Validate</strong>
+                <p data-i18n="rm1Sub">Learner interviews & first partners</p>
+              </div>
+            </div>
+            <div class="rm-item active">
+              <span class="rm-num">2</span>
+              <div>
+                <strong data-i18n="rm2">Build</strong>
+                <p data-i18n="rm2Sub">Bilingual platform & starter catalogue</p>
+              </div>
+            </div>
+            <div class="rm-item">
+              <span class="rm-num">3</span>
+              <div>
+                <strong data-i18n="rm3">Pilot</strong>
+                <p data-i18n="rm3Sub">Paid cohort measuring real projects</p>
+              </div>
+            </div>
+            <div class="rm-item">
+              <span class="rm-num">4</span>
+              <div>
+                <strong data-i18n="rm4">Grow</strong>
+                <p data-i18n="rm4Sub">Malaysia rollout & SEA expansion</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sea-momentum">
+            <div class="momentum-chip">
+              <strong>+156%</strong>
+              <span>Agentic workflows YoY (MY)</span>
+            </div>
+            <div class="momentum-chip">
+              <strong>US$300B+</strong>
+              <span>SEA digital economy</span>
+            </div>
+            <div class="momentum-chip">
+              <strong>680+</strong>
+              <span>AI startups in SEA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="10" fill="#5A257B"/>
+              <circle cx="12" cy="13" r="4" fill="#B67CE8"/>
+              <circle cx="24" cy="13" r="4" fill="#239B84"/>
+              <circle cx="18" cy="24" r="4.2" fill="#E85B3C"/>
+              <path d="M15 14.8L21 14.8M13.5 16.5L16.5 21M22.5 16.5L19.5 21" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-text light">
+            <strong>SmartConnect</strong>
+            <small>Technologies</small>
+          </span>
+        </div>
+        <p data-i18n="footerTagline">
+          AI and emerging technology courses for Southeast Asia, in English and Bahasa Malaysia. Pay once, learn for life.
+        </p>
+      </div>
+
+      <div>
+        <h4 data-i18n="footerLinksTitle">Platform</h4>
+        <ul>
+          <li><a href="#journey" data-i18n="navJourney">Learn → Build → Launch</a></li>
+          <li><a href="#catalog" data-i18n="navExplore">Explore Courses</a></li>
+          <li><a href="#pricing" data-i18n="navPricing">Lifetime Pass</a></li>
+          <li><a href="#partners" data-i18n="navPartners">Teach (70% Share)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 data-i18n="footerTracksTitle">Core Tracks</h4>
+        <ul>
+          <li><a href="#catalog" data-quick-track="genai" data-i18n="trackGenai">Generative AI at Work</a></li>
+          <li><a href="#catalog" data-quick-track="building" data-i18n="trackBuilding">Building with AI</a></li>
+          <li><a href="#catalog" data-quick-track="automation" data-i18n="trackAutomation">Automation & AI Agents</a></li>
+          <li><a href="#catalog" data-quick-track="startup" data-i18n="trackStartup">Startup Creation</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 data-i18n="footerContactTitle">Contact & Pilot</h4>
+        <ul>
+          <li><a href="mailto:dr.nikmohd@gmail.com">dr.nikmohd@gmail.com</a></li>
+          <li><span>+60 10-771 5714</span></li>
+          <li><span>sctechlabs.github.io</span></li>
+          <li><span>Malaysia & Southeast Asia</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p data-i18n="footerRights">© 2026 SmartConnect Technologies (sctechlabs.github.io). All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Course Detail & Bilingual Lesson Player Modal -->
+  <div class="modal-backdrop" id="courseModal" hidden aria-modal="true" role="dialog">
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" data-close-modal="courseModal" aria-label="Close">&times;</button>
+      <div id="courseModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer" hidden aria-modal="true" role="dialog">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3 data-i18n="cartTitle">Your Learning Cart</h3>
+        <button type="button" class="modal-close" data-close-modal="cartDrawer" aria-label="Close">&times;</button>
+      </div>
+      <div class="drawer-body" id="cartBody"></div>
+    </div>
+  </div>
+
+  <!-- My Learning & Project Launchpad Drawer -->
+  <div class="drawer-backdrop" id="learningDrawer" hidden aria-modal="true" role="dialog">
+    <div class="drawer-panel drawer-wide">
+      <div class="drawer-head">
+        <h3 data-i18n="learningTitle">My Learning & Launchpad</h3>
+        <button type="button" class="modal-close" data-close-modal="learningDrawer" aria-label="Close">&times;</button>
+      </div>
+      <div class="drawer-body" id="learningBody"></div>
+    </div>
+  </div>
+
+  <!-- Auth / Pilot Account Modal -->
+  <div class="modal-backdrop" id="authModal" hidden aria-modal="true" role="dialog">
+    <div class="modal-dialog modal-sm">
+      <button type="button" class="modal-close" data-close-modal="authModal" aria-label="Close">&times;</button>
+      <h3 data-i18n="authTitle">Welcome to SmartConnect</h3>
+      <p class="modal-sub" data-i18n="authSub">Sign in to save your bilingual progress and capstone projects in this browser.</p>
+      <form id="authForm" class="stack-form">
+        <label>
+          <span data-i18n="authNameLabel">Full Name</span>
+          <input type="text" id="authName" required placeholder="e.g. Aiman Hakimi" />
+        </label>
+        <label>
+          <span data-i18n="authEmailLabel">Email Address</span>
+          <input type="email" id="authEmail" required placeholder="you@example.com" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="authSubmit">Continue to Learning Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Content Partner Application Modal -->
+  <div class="modal-backdrop" id="partnerModal" hidden aria-modal="true" role="dialog">
+    <div class="modal-dialog modal-sm">
+      <button type="button" class="modal-close" data-close-modal="partnerModal" aria-label="Close">&times;</button>
+      <h3 data-i18n="partnerModalTitle">Become a SmartConnect Content Partner</h3>
+      <p class="modal-sub" data-i18n="partnerModalSub">Share practical AI or emerging tech projects in EN or BM and earn 70% revenue share.</p>
+      <form id="partnerForm" class="stack-form">
+        <label>
+          <span data-i18n="partnerNameLabel">Your Name / Organisation</span>
+          <input type="text" id="partnerName" required placeholder="Dr / Trainer / Studio Name" />
+        </label>
+        <label>
+          <span data-i18n="partnerEmailLabel">Email Address</span>
+          <input type="email" id="partnerEmail" required placeholder="trainer@example.com" />
+        </label>
+        <label>
+          <span data-i18n="partnerTopicLabel">Proposed Course / Project Topic</span>
+          <input type="text" id="partnerTopic" required placeholder="e.g. Building AI Customer Bots for Malaysian SMEs" />
+        </label>
+        <label>
+          <span data-i18n="partnerLangLabel">Teaching Language</span>
+          <select id="partnerLang">
+            <option value="EN + BM">Bilingual (English & Bahasa Malaysia)</option>
+            <option value="BM">Bahasa Malaysia</option>
+            <option value="EN">English</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-coral btn-block" data-i18n="partnerSubmit">Submit Partner Proposal</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/courses.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
