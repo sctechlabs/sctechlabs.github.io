@@ -1,5 +1,5 @@
 // SmartConnect Technologies — Bilingual Course Catalogue (EN & BM)
-// Reflects the 4 core tracks, Learn -> Build -> Launch stages, and 30% Original / 70% Partner model
+// 4 practical tracks across Learn -> Build -> Launch stages
 
 window.SC_COURSES = [
   {
@@ -16,9 +16,9 @@ window.SC_COURSES = [
     languages: ['EN', 'BM'],
     image: 'assets/images/track-genai.jpg',
     instructor: {
-      name: 'Dr Nik Mohd Izual',
-      roleEn: 'Founder · Doctor of Engineering (Kyushu Univ.)',
-      roleMs: 'Pengasas · Doktor Kejuruteraan (Univ. Kyushu)',
+      name: 'SmartConnect AI Faculty',
+      roleEn: 'Applied AI & Workplace Productivity Curriculum Team',
+      roleMs: 'Pasukan Kurikulum AI Gunaan & Produktiviti Kerja',
     },
     title: {
       en: 'Generative AI at Work: Bilingual Prompting & Daily Productivity',
@@ -101,9 +101,9 @@ window.SC_COURSES = [
     languages: ['EN', 'BM'],
     image: 'assets/images/track-building.jpg',
     instructor: {
-      name: 'Dr Nik Mohd Izual',
-      roleEn: 'Founder · VS Code, Antigravity & Web Builder',
-      roleMs: 'Pengasas · Pembangun VS Code, Antigravity & Web',
+      name: 'SmartConnect Engineering Faculty',
+      roleEn: 'Web Architecture, AI Coding & Deployment Team',
+      roleMs: 'Pasukan Seni Bina Web, Kod AI & Pelancaran',
     },
     title: {
       en: 'Building Real Websites & Web Apps with AI Coding Tools & GitHub',
@@ -187,8 +187,8 @@ window.SC_COURSES = [
     image: 'assets/images/track-automation.jpg',
     instructor: {
       name: 'Aina Sofea Razak',
-      roleEn: 'Content Partner · Automation Architect (KL)',
-      roleMs: 'Rakan Kandungan · Arkitek Automasi (KL)',
+      roleEn: 'Industry Practitioner · Automation Architect (KL)',
+      roleMs: 'Pengamal Industri · Arkitek Automasi (KL)',
     },
     title: {
       en: 'Automation & AI Agents for Small Businesses (WhatsApp, Sheets & Email)',
@@ -254,9 +254,9 @@ window.SC_COURSES = [
     languages: ['EN', 'BM'],
     image: 'assets/images/track-startup.jpg',
     instructor: {
-      name: 'Dr Nik Mohd Izual',
-      roleEn: 'Founder · Tech Educator & Startup Mentor',
-      roleMs: 'Pengasas · Pendidik Teknologi & Mentor Startup',
+      name: 'SmartConnect Venture Faculty',
+      roleEn: 'Product Validation & Startup Launch Team',
+      roleMs: 'Pasukan Pengesahan Produk & Pelancaran Startup',
     },
     title: {
       en: 'Startup Creation: From AI Prototype to First Paying Users & Pitch',
@@ -323,8 +323,8 @@ window.SC_COURSES = [
     image: 'assets/images/track-genai.jpg',
     instructor: {
       name: 'Farid Hakim',
-      roleEn: 'Content Partner · Digital Growth Strategist (Penang)',
-      roleMs: 'Rakan Kandungan · Pakar Strategi Pertumbuhan Digital (Pulau Pinang)',
+      roleEn: 'Industry Practitioner · Digital Growth Strategist',
+      roleMs: 'Pengamal Industri · Pakar Strategi Pertumbuhan Digital',
     },
     title: {
       en: 'AI Content Studio for Local Brands: Copy, Visuals & Bilingual Campaigns',
@@ -391,8 +391,8 @@ window.SC_COURSES = [
     image: 'assets/images/track-building.jpg',
     instructor: {
       name: 'Lim Wei Jian',
-      roleEn: 'Content Partner · Full-Stack AI Engineer (SG/MY)',
-      roleMs: 'Rakan Kandungan · Jurutera AI Full-Stack (SG/MY)',
+      roleEn: 'Industry Practitioner · Full-Stack AI Engineer',
+      roleMs: 'Pengamal Industri · Jurutera AI Full-Stack',
     },
     title: {
       en: 'Build a Micro-SaaS AI Tool: APIs, Auth & Local Payment Flows',
@@ -459,8 +459,8 @@ window.SC_COURSES = [
     image: 'assets/images/track-automation.jpg',
     instructor: {
       name: 'Nurul Huda Ismail',
-      roleEn: 'Content Partner · Applied AI Trainer (Johor)',
-      roleMs: 'Rakan Kandungan · Jurulatih AI Gunaan (Johor)',
+      roleEn: 'Industry Practitioner · Applied AI Trainer',
+      roleMs: 'Pengamal Industri · Jurulatih AI Gunaan',
     },
     title: {
       en: 'Agentic Workflows & Document Q&A Bots for Teams & Educators',
@@ -527,8 +527,8 @@ window.SC_COURSES = [
     image: 'assets/images/track-startup.jpg',
     instructor: {
       name: 'Hafizuddin Karim',
-      roleEn: 'Content Partner · SEA SaaS Founder & Advisor',
-      roleMs: 'Rakan Kandungan · Pengasas & Penasihat SaaS SEA',
+      roleEn: 'Industry Practitioner · SaaS Growth Advisor',
+      roleMs: 'Pengamal Industri · Penasihat Pertumbuhan SaaS',
     },
     title: {
       en: 'Go-To-Market in Southeast Asia: Pricing, Pilots & First 100 Customers',

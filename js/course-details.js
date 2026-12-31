@@ -91,8 +91,8 @@ window.SC_COURSE_DETAILS = {
       ],
     },
     instructorBio: {
-      en: 'Dr Nik Mohd Izual holds a Doctor of Engineering from Kyushu University, Japan (2018) with over 20 years of university teaching experience in education and engineering. He builds practical bilingual AI curricula and real web products tailored for Malaysia and Southeast Asia.',
-      ms: 'Dr Nik Mohd Izual memiliki Ijazah Doktor Kejuruteraan dari Universiti Kyushu, Jepun (2018) dengan lebih 20 tahun pengalaman mengajar di universiti. Beliau membina kurikulum AI dwibahasa dan produk web sebenar khusus untuk Malaysia dan Asia Tenggara.',
+      en: 'SmartConnect AI Faculty brings together university engineering educators and applied AI practitioners designing practical bilingual curricula for professionals, students, and businesses across Southeast Asia.',
+      ms: 'SmartConnect AI Faculty menghimpunkan pendidik kejuruteraan universiti dan pengamal AI gunaan untuk membina kurikulum dwibahasa praktikal bagi profesional, pelajar, dan perniagaan di Asia Tenggara.',
     },
     sections: [
       {
@@ -214,7 +214,7 @@ window.SC_COURSE_DETAILS = {
       {
         id: 'a2',
         date: { en: '2 weeks ago', ms: '2 minggu lalu' },
-        title: { en: 'Pilot Cohort Live Q&A Schedule', ms: 'Jadual Sesi Soal Jawab Kohort Perintis' },
+        title: { en: 'Bi-Weekly Live Project Clinic', ms: 'Klinik Projek Langsung Dwimingguan' },
         body: {
           en: 'Bring your toughest workplace prompt or capstone draft to our bi-weekly Saturday morning clinic (10:00 AM MYT). Recordings are uploaded automatically.',
           ms: 'Bawa draf prompt atau projek akhir anda ke klinik Sabtu pagi dwimingguan kami (10:00 pagi MYT). Rakaman akan dimuat naik secara automatik.',
@@ -325,8 +325,8 @@ window.SC_COURSE_DETAILS = {
       ],
     },
     instructorBio: {
-      en: 'Dr Nik Mohd Izual combines 20 years of engineering education with daily hands-on web development using VS Code, Google Antigravity, and GitHub Pages.',
-      ms: 'Dr Nik Mohd Izual menggabungkan 20 tahun pendidikan kejuruteraan dengan pembangunan web harian menggunakan VS Code, Google Antigravity, dan GitHub Pages.',
+      en: 'SmartConnect Engineering Faculty specializes in modern AI-assisted software development, responsive web design, and zero-cost cloud deployment workflows.',
+      ms: 'SmartConnect Engineering Faculty pakar dalam pembangunan perisian berbantukan AI moden, reka bentuk web responsif, dan pelancaran awan berkos rendah.',
     },
     sections: [
       {
@@ -584,7 +584,7 @@ window.getCourseStudioData = function (course) {
       {
         id: 'a-default',
         date: { en: '1 week ago', ms: '1 minggu lalu' },
-        title: { en: 'Welcome to the Bilingual Pilot Track!', ms: 'Selamat Datang ke Trek Perintis Dwibahasa!' },
+        title: { en: 'Welcome to the Bilingual Learning Track!', ms: 'Selamat Datang ke Trek Pembelajaran Dwibahasa!' },
         body: {
           en: 'Use the Lesson Notes tab to bookmark prompts as you watch, and schedule a 30-minute weekly rhythm in Habit & Launchpad to stay consistent.',
           ms: 'Gunakan tab Nota Pelajaran untuk menyimpan prompt semasa menonton, dan jadualkan rutin 30 minit mingguan di tab Tabiat & Pelancar.',

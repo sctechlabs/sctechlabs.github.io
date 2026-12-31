@@ -269,6 +269,103 @@ img { max-width: 100%; display: block; }
   font-weight: 600;
 }
 
+.rail-upgrade-btn {
+  width: 100%;
+  background: linear-gradient(90deg, var(--coral-500), #F07B3F);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 0.58rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(232, 91, 60, 0.28);
+  transition: transform 0.15s ease;
+}
+.rail-upgrade-btn:hover { transform: translateY(-1px); }
+
+/* Locked Module / Upgrade Callout Styles */
+.starter-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--gold-100);
+  color: var(--gold-600);
+  border: 1px solid rgba(242, 177, 52, 0.45);
+  border-radius: 999px;
+  padding: 0.18rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.syl-lesson-row.locked {
+  opacity: 0.72;
+}
+.syl-lock-icon {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.theater-lock-box {
+  background: rgba(15, 5, 24, 0.82);
+  border: 1px solid rgba(242, 177, 52, 0.45);
+  border-radius: 18px;
+  padding: 1.35rem 1.5rem;
+  max-width: 540px;
+  margin: 0.5rem auto;
+  text-align: center;
+}
+.theater-lock-box h4 {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: #FFE7B3;
+}
+.theater-lock-box p {
+  margin: 0 0 1rem;
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+.theater-lock-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.unlock-catalog-band {
+  margin-top: 2rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--border);
+}
+.unlock-banner {
+  background: linear-gradient(125deg, var(--plum-950), #4A1E6B 65%, #1B6B5C);
+  color: #fff;
+  border-radius: var(--r-lg);
+  padding: 1.3rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin-bottom: 1.35rem;
+  flex-wrap: wrap;
+}
+.unlock-banner h3 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+}
+.unlock-banner p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.84);
+}
+
 .rail-nav {
   display: flex;
   flex-direction: column;

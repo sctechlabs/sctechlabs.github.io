@@ -3,7 +3,7 @@
   const I18N = window.SC_I18N;
   const COURSES = window.SC_COURSES;
   const STORAGE_KEY = 'smartconnect_pilot_state_v1';
-  const LIFETIME_PRICE = 299;
+  const LIFETIME_PRICE = 399;
 
   // Persistent State
   const defaultState = {
@@ -153,13 +153,13 @@
       },
       launch: {
         en: {
-          kicker: 'STAGE 3 · FIRST USERS & PITCH',
-          desc: 'Example: Validate pricing in RM, run a pilot cohort, and prepare a 10-slide startup & grant pitch deck.',
+          kicker: 'STAGE 3 · FIRST USERS & LAUNCH',
+          desc: 'Example: Publish your finished product, test local RM pricing, and win your first real customers.',
           cta: 'Filter Launch Courses →',
         },
         ms: {
-          kicker: 'FASA 3 · PENGGUNA PERTAMA & PITCH',
-          desc: 'Contoh: Sahkan harga dalam RM, jalankan kohort perintis, dan sediakan dek pembentangan geran 10 slaid.',
+          kicker: 'FASA 3 · PENGGUNA PERTAMA & PELANCARAN',
+          desc: 'Contoh: Terbitkan produk siap anda, uji harga dalam RM, dan dapatkan pelanggan pertama anda.',
           cta: 'Lihat Kursus Fasa Lancar →',
         },
       },
@@ -364,7 +364,7 @@
                     ${inCart ? t('cardInCart') + ' ✓' : `${t('cardAddCart')} — RM${course.priceRM}`}
                   </button>
                   <button type="button" class="btn btn-coral" id="modalAddLifetimeBtn">
-                    ${state.lang === 'ms' ? 'Pas Seumur Hidup — RM299' : 'Lifetime Pass — RM299'}
+                    ${state.lang === 'ms' ? 'Pas Seumur Hidup — RM399' : 'Lifetime Pass — RM399'}
                   </button>
                 </div>`
           }
@@ -401,7 +401,7 @@
                 <h4>🔒 ${activeMod.title[playerLang]}</h4>
                 <p>${t('modalEnrollPrompt')}</p>
                 <button type="button" class="btn btn-sm btn-coral" id="unlockFromPlayerBtn">
-                  ${state.lang === 'ms' ? 'Buka dengan Pas Seumur Hidup RM299' : 'Unlock with RM299 Lifetime Pass'}
+                  ${state.lang === 'ms' ? 'Buka dengan Pas Seumur Hidup RM399' : 'Unlock with RM399 Lifetime Pass'}
                 </button>
               `
           }
@@ -523,8 +523,8 @@
     renderCatalog();
     showToast(
       state.lang === 'ms'
-        ? 'Pas Akses Seumur Hidup RM299 ditambah ke troli!'
-        : 'All-Access Lifetime Pass (RM299) added to cart!'
+        ? 'Pas Akses Seumur Hidup RM399 ditambah ke troli!'
+        : 'All-Access Lifetime Pass (RM399) added to cart!'
     );
   }
 
@@ -610,7 +610,7 @@
           ? `<div class="upsell-box">
               <div>${t('cartUpgradeHint')}</div>
               <button type="button" class="btn btn-sm btn-primary" style="margin-top:0.55rem;" id="switchToLifetimeBtn">
-                ${state.lang === 'ms' ? 'Tukar ke Pas Seumur Hidup RM299' : 'Switch to RM299 Lifetime Pass'}
+                ${state.lang === 'ms' ? 'Tukar ke Pas Seumur Hidup RM399' : 'Switch to RM399 Lifetime Pass'}
               </button>
             </div>`
           : ''
@@ -639,6 +639,16 @@
     const checkoutBtn = document.getElementById('checkoutDemoBtn');
     if (checkoutBtn) {
       checkoutBtn.addEventListener('click', () => {
+        if (!state.user) {
+          closeModal('cartDrawer');
+          openAuthModal('signup');
+          showToast(
+            state.lang === 'ms'
+              ? 'Sila log masuk dengan Gmail dahulu untuk melengkapkan pembelian.'
+              : 'Please sign in or sign up with Gmail first to complete checkout.'
+          );
+          return;
+        }
         if (state.cart.includes('LIFETIME_PASS')) {
           state.hasLifetimePass = true;
           state.enrolled = COURSES.map((c) => c.id);
@@ -649,14 +659,17 @@
         }
         state.cart = [];
         saveState();
+        if (window.SCAuth) {
+          window.SCAuth.syncAccountPurchases(state.enrolled, state.hasLifetimePass);
+        }
         applyTranslations();
         closeModal('cartDrawer');
         showToast(
           state.lang === 'ms'
-            ? 'Tahniah! Akses seumur hidup anda kini aktif.'
-            : 'Success! Your lifetime learning access is now active.'
+            ? 'Pembayaran berjaya! Membuka Studio Pelajar anda...'
+            : 'Purchase unlocked! Opening your Learner Studio...'
         );
-        openLearning();
+        window.location.href = 'dashboard.html';
       });
     }
   }
@@ -773,8 +786,18 @@
 
     const nameWrap = document.getElementById('authNameWrap');
     const nameInput = document.getElementById('authName');
+    const starterWrap = document.getElementById('authStarterWrap');
+    const starterSelect = document.getElementById('authStarterCourse');
     if (nameWrap) nameWrap.hidden = !isSignup;
     if (nameInput) nameInput.required = isSignup;
+    if (starterWrap) starterWrap.hidden = !isSignup;
+    if (starterSelect) {
+      const currentVal = starterSelect.value;
+      starterSelect.innerHTML = COURSES.map(
+        (c) => `<option value="${c.id}">${c.title[state.lang]} (Module 1 Free)</option>`
+      ).join('');
+      if (currentVal) starterSelect.value = currentVal;
+    }
 
     const titleEl = document.getElementById('authModalTitle');
     const subEl = document.getElementById('authModalSub');
@@ -1050,17 +1073,28 @@
       });
     });
 
+    // Platform CTA opens Gmail sign up for 1 free starter module
+    const platformCta = document.getElementById('platformStartFreeBtn');
+    if (platformCta) {
+      platformCta.addEventListener('click', () => {
+        if (state.user) window.location.href = 'dashboard.html';
+        else openAuthModal('signup');
+      });
+    }
+
     // Gmail Sign In / Sign Up Form -> Enter Dashboard immediately after login
     document.getElementById('authForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('authName').value.trim();
       const email = document.getElementById('authEmail').value.trim();
       const password = document.getElementById('authPassword').value;
+      const starterCourseEl = document.getElementById('authStarterCourse');
+      const starterCourseId = starterCourseEl ? starterCourseEl.value : COURSES[0].id;
 
       const res =
         authMode === 'signup'
-          ? window.SCAuth.signUp({ name, email, password, provider: 'gmail' })
-          : window.SCAuth.signIn({ email, password, provider: 'gmail' });
+          ? window.SCAuth.signUp({ name, email, password, starterCourseId })
+          : window.SCAuth.signIn({ email, password });
 
       if (!res.ok) {
         showAuthError(res.error);

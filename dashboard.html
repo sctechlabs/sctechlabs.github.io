@@ -74,8 +74,12 @@
           <span data-d-i18n="gateNameLabel">Full Name</span>
           <input type="text" id="gateNameInput" placeholder="e.g. Aiman Hakimi" />
         </label>
+        <label id="gateStarterWrap" hidden>
+          <span data-d-i18n="gateStarterLabel">Choose Your 1 Free Starter Module</span>
+          <select id="gateStarterSelect"></select>
+        </label>
         <label>
-          <span data-d-i18n="gateGmailLabel">Gmail Address</span>
+          <span data-d-i18n="gateGmailLabel">Gmail Address (@gmail.com only)</span>
           <input type="email" id="gateEmailInput" required placeholder="yourname@gmail.com" />
         </label>
         <label>
@@ -134,10 +138,15 @@
       <div class="rail-profile" id="railProfileBox">
         <div class="profile-avatar" id="profileInitials">SC</div>
         <div class="profile-meta">
-          <strong id="profileName">Pilot Learner</strong>
-          <span id="profileTier">Lifetime Pass · Active</span>
+          <strong id="profileName">Learner</strong>
+          <span id="profileTier">Starter · 1 Module</span>
         </div>
       </div>
+
+      <!-- Compact Upgrade Pill (hidden once Lifetime Pass is active) -->
+      <button type="button" class="rail-upgrade-btn" id="railUpgradeLifetimeBtn" hidden>
+        <span data-d-i18n="railUpgradeLabel">★ Lifetime Pass — RM399</span>
+      </button>
 
       <!-- Vertical Workspace Navigation -->
       <nav class="rail-nav" aria-label="Dashboard sections">

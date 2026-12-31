@@ -112,15 +112,17 @@
       authSignOut: 'Sign out',
       gateEyebrow: 'LEARNER STUDIO ACCESS',
       gateTitleSignin: 'Sign in with Gmail to enter your dashboard',
-      gateTitleSignup: 'Sign up with Gmail to enter your dashboard',
-      gateDescSignin: 'Access your bilingual English & Bahasa Malaysia courses, weekly study rhythm, and notes.',
-      gateDescSignup: 'Create your free SmartConnect account with Gmail for instant access to your bilingual studio.',
+      gateTitleSignup: 'Sign up with Gmail — Unlock 1 Free Starter Module',
+      gateDescSignin: 'Sign in with your Gmail account (@gmail.com) to access your unlocked modules, notes, and study rhythm.',
+      gateDescSignup: 'Create your account with Gmail (@gmail.com) to try 1 respective starter module free. Upgrade anytime with one-time pricing.',
       gateGmailBtn: 'Continue with Gmail',
       gateNameLabel: 'Full Name',
-      gateGmailLabel: 'Gmail Address',
+      gateStarterLabel: 'Choose Your 1 Free Starter Module',
+      gateGmailLabel: 'Gmail Address (@gmail.com only)',
       gatePassLabel: 'Password',
       gateSubmitSignin: 'Sign in & Enter Dashboard',
-      gateSubmitSignup: 'Sign up & Enter Dashboard',
+      gateSubmitSignup: 'Sign up & Unlock 1 Starter Module',
+      railUpgradeLabel: '★ Lifetime Pass — RM399',
     },
     ms: {
       studioSub: 'Studio Pelajar',
@@ -226,15 +228,17 @@
       authSignOut: 'Log keluar',
       gateEyebrow: 'AKSES STUDIO PELAJAR',
       gateTitleSignin: 'Log masuk dengan Gmail untuk masuk ke papan pemuka',
-      gateTitleSignup: 'Daftar dengan Gmail untuk masuk ke papan pemuka',
-      gateDescSignin: 'Akses kursus dwibahasa Bahasa Inggeris & Bahasa Malaysia, rentak belajar mingguan, dan nota anda.',
-      gateDescSignup: 'Cipta akaun SmartConnect dengan Gmail untuk akses terus ke Studio Pelajar dwibahasa anda.',
+      gateTitleSignup: 'Daftar dengan Gmail — Buka 1 Modul Permulaan Percuma',
+      gateDescSignin: 'Log masuk dengan akaun Gmail (@gmail.com) anda untuk mengakses modul, nota, dan rentak belajar anda.',
+      gateDescSignup: 'Cipta akaun Gmail (@gmail.com) anda untuk mencuba 1 modul permulaan percuma. Naik taraf bila-bila masa dengan bayaran sekali.',
       gateGmailBtn: 'Teruskan dengan Gmail',
       gateNameLabel: 'Nama Penuh',
-      gateGmailLabel: 'Alamat Gmail',
+      gateStarterLabel: 'Pilih 1 Modul Permulaan Percuma Anda',
+      gateGmailLabel: 'Alamat Gmail (@gmail.com sahaja)',
       gatePassLabel: 'Kata Laluan',
       gateSubmitSignin: 'Log Masuk & Buka Papan Pemuka',
-      gateSubmitSignup: 'Daftar & Buka Papan Pemuka',
+      gateSubmitSignup: 'Daftar & Buka 1 Modul Permulaan',
+      railUpgradeLabel: '★ Pas Seumur Hidup — RM399',
     },
   };
 
@@ -246,6 +250,8 @@
         lang: saved.lang || 'en',
         enrolled: Array.isArray(saved.enrolled) ? saved.enrolled : [],
         hasLifetimePass: Boolean(saved.hasLifetimePass),
+        starterCourseId: saved.starterCourseId || (COURSES[0] ? COURSES[0].id : 'genai-work-toolkit'),
+        starterModuleId: saved.starterModuleId || 'm1',
         completedLessons: saved.completedLessons || {},
         launchChecklist: saved.launchChecklist || {
           learned: false,
@@ -261,6 +267,8 @@
         lang: 'en',
         enrolled: [],
         hasLifetimePass: false,
+        starterCourseId: COURSES[0] ? COURSES[0].id : 'genai-work-toolkit',
+        starterModuleId: 'm1',
         completedLessons: {},
         launchChecklist: { learned: false, built: false, deployed: false, pitched: false },
         user: null,
@@ -340,15 +348,60 @@
   let studio = loadStudioState();
   let gateMode = 'signin';
 
-  function ensureEnrolledCoursesForUser() {
-    if (!pilot.hasLifetimePass && pilot.enrolled.length === 0) {
-      pilot.hasLifetimePass = true;
-      pilot.enrolled = COURSES.map((c) => c.id);
-      if (!pilot.completedLessons['genai-work-toolkit']) {
-        pilot.completedLessons['genai-work-toolkit'] = ['m1'];
-      }
-      saveAll();
+  // Ensure new Gmail user has their 1 respective starter module configured (NOT Lifetime Pass!)
+  function ensureStarterModuleAssigned() {
+    if (!pilot.starterCourseId && COURSES[0]) {
+      pilot.starterCourseId = COURSES[0].id;
     }
+    const starterCourse = getCourseById(pilot.starterCourseId) || COURSES[0];
+    if (starterCourse && !pilot.starterModuleId) {
+      const flat = getFlatLessons(starterCourse);
+      pilot.starterModuleId = flat[0] ? flat[0].id : 'm1';
+    }
+    saveAll();
+  }
+
+  function isCourseFullyUnlocked(courseId) {
+    return pilot.hasLifetimePass || pilot.enrolled.includes(courseId);
+  }
+
+  function isLessonUnlocked(courseId, lessonId) {
+    if (isCourseFullyUnlocked(courseId)) return true;
+    return courseId === pilot.starterCourseId && lessonId === pilot.starterModuleId;
+  }
+
+  function unlockSingleCourse(courseId) {
+    if (!pilot.enrolled.includes(courseId)) {
+      pilot.enrolled.push(courseId);
+    }
+    saveAll();
+    if (window.SCAuth) {
+      window.SCAuth.syncAccountPurchases(pilot.enrolled, pilot.hasLifetimePass);
+    }
+    const c = getCourseById(courseId);
+    showToast(
+      pilot.lang === 'ms'
+        ? `Akses penuh dibuka untuk "${c ? c.title.ms : ''}" (RM${c ? c.priceRM : ''})!`
+        : `Full course unlocked: "${c ? c.title.en : ''}" (RM${c ? c.priceRM : ''} one-time)!`
+    );
+    if (player.courseId) renderPlayerView();
+    else renderAllDashboard();
+  }
+
+  function unlockLifetimePass399() {
+    pilot.hasLifetimePass = true;
+    pilot.enrolled = COURSES.map((c) => c.id);
+    saveAll();
+    if (window.SCAuth) {
+      window.SCAuth.syncAccountPurchases(pilot.enrolled, true);
+    }
+    showToast(
+      pilot.lang === 'ms'
+        ? 'Pas Seumur Hidup RM399 diaktifkan! Semua 8 kursus kini dibuka.'
+        : 'RM399 All-Access Lifetime Pass activated! All 8 courses are now unlocked.'
+    );
+    if (player.courseId) renderPlayerView();
+    else renderAllDashboard();
   }
 
   function saveAll() {
@@ -408,7 +461,9 @@
 
   function getOwnedCourses() {
     if (pilot.hasLifetimePass) return COURSES;
-    return COURSES.filter((c) => pilot.enrolled.includes(c.id));
+    const ids = new Set(pilot.enrolled);
+    if (pilot.starterCourseId) ids.add(pilot.starterCourseId);
+    return COURSES.filter((c) => ids.has(c.id));
   }
 
   function getStageLabel(stage) {
@@ -487,15 +542,20 @@
       .toUpperCase();
     document.getElementById('profileInitials').textContent = initials || 'SC';
     document.getElementById('profileName').textContent = name;
-    document.getElementById('profileTier').textContent =
-      (pilot.user && pilot.user.email) ||
-      (pilot.hasLifetimePass
-        ? pilot.lang === 'ms'
-          ? 'Pas Seumur Hidup · Aktif'
-          : 'Lifetime Pass · Active'
-        : pilot.lang === 'ms'
-        ? 'Akaun Pelajar'
-        : 'Learner Account');
+    document.getElementById('profileTier').textContent = pilot.hasLifetimePass
+      ? pilot.lang === 'ms'
+        ? 'Pas Seumur Hidup · Aktif'
+        : 'Lifetime Pass · Active'
+      : pilot.enrolled.length > 0
+      ? pilot.lang === 'ms'
+        ? `${pilot.enrolled.length} Kursus Dibayar`
+        : `${pilot.enrolled.length} Course(s) Unlocked`
+      : pilot.lang === 'ms'
+      ? 'Akses Permulaan · 1 Modul'
+      : 'Starter Access · 1 Module';
+
+    const upgBtn = document.getElementById('railUpgradeLifetimeBtn');
+    if (upgBtn) upgBtn.hidden = pilot.hasLifetimePass;
 
     const hour = new Date().getHours();
     const greetKey =
@@ -730,6 +790,7 @@
   // Render Reusable Editorial Studio Course Card
   function renderCourseCardHtml(course, context = 'courses') {
     const prog = getCourseProgress(course);
+    const fullUnlocked = isCourseFullyUnlocked(course.id);
     const isArchived = studio.archived.includes(course.id);
     const isWishlisted = studio.wishlist.includes(course.id);
     const userRating = studio.ratings[course.id];
@@ -761,6 +822,13 @@
         </div>
 
         <div class="sc-card-body">
+          ${
+            !fullUnlocked
+              ? `<div><span class="starter-pill-badge">🔓 ${
+                  pilot.lang === 'ms' ? 'Permulaan · 1 Modul Dibuka' : 'Starter · 1 Module Unlocked'
+                }</span></div>`
+              : ''
+          }
           <h3 class="sc-card-title" data-launch-course="${course.id}">${course.title[pilot.lang]}</h3>
           <div class="sc-card-instructor">${course.instructor.name}</div>
           <div class="sc-card-project">
@@ -778,10 +846,16 @@
           </div>
 
           <div class="sc-card-footer">
-            <button type="button" class="card-rate-btn" data-open-rating="${course.id}">
-              <span class="stars-inline">${starsFilled}</span>
-              <span>${userRating ? t('yourRating', { n: userRating.stars }) : t('leaveRating')}</span>
-            </button>
+            ${
+              fullUnlocked
+                ? `<button type="button" class="card-rate-btn" data-open-rating="${course.id}">
+                     <span class="stars-inline">${starsFilled}</span>
+                     <span>${userRating ? t('yourRating', { n: userRating.stars }) : t('leaveRating')}</span>
+                   </button>`
+                : `<button type="button" class="text-link-btn" data-buy-single="${course.id}">
+                     ${pilot.lang === 'ms' ? `Buka Penuh RM${course.priceRM}` : `Unlock Full RM${course.priceRM}`}
+                   </button>`
+            }
             <button type="button" class="sc-btn sc-btn-sm ${prog.pct > 0 ? 'sc-btn-teal' : 'sc-btn-plum'}" data-launch-course="${course.id}">
               ${prog.pct > 0 ? t('continueCourse') : t('startCourse')}
             </button>
@@ -896,7 +970,75 @@
                <button type="button" class="sc-btn sc-btn-outline" id="resetStudioFiltersBtn">Reset Filters</button>
              </div>`
       }
+
+      ${
+        !pilot.hasLifetimePass
+          ? (() => {
+              const lockedOthers = COURSES.filter((c) => !isCourseFullyUnlocked(c.id));
+              return `
+                <div class="unlock-catalog-band">
+                  <div class="unlock-banner">
+                    <div>
+                      <h3>${
+                        pilot.lang === 'ms'
+                          ? 'Buka Semua 8 Kursus dengan Pas Seumur Hidup RM399'
+                          : 'Unlock All 8 Courses Forever with the RM399 Lifetime Pass'
+                      }</h3>
+                      <p>${
+                        pilot.lang === 'ms'
+                          ? 'Atau buka mana-mana kursus individu di bawah pada harga bayaran sekali masing-masing (RM79–RM129).'
+                          : 'Or purchase any individual course below at its respective one-time price (RM79–RM129) — zero monthly fees.'
+                      }</p>
+                    </div>
+                    <button type="button" class="sc-btn sc-btn-coral" id="dashUpgradeLifetimeBtn">
+                      ${pilot.lang === 'ms' ? 'Buka Pas Seumur Hidup — RM399' : 'Unlock Lifetime Pass — RM399'}
+                    </button>
+                  </div>
+
+                  <div class="ws-header">
+                    <h2>${pilot.lang === 'ms' ? 'Kursus Tersedia untuk Dibuka (Bayaran Sekali)' : 'Available Courses to Unlock (One-Time Payment)'}</h2>
+                  </div>
+
+                  <div class="studio-course-grid">
+                    ${lockedOthers
+                      .map(
+                        (c) => `
+                        <article class="sc-course-card">
+                          <div class="sc-card-media" style="cursor:default;">
+                            <img src="${c.image}" alt="${c.title[pilot.lang]}" loading="lazy" />
+                            <span class="card-stage-pill ${c.stage}">${getStageLabel(c.stage)}</span>
+                            <div class="card-media-bottom">
+                              <span>🔒 ${pilot.lang === 'ms' ? 'Bayaran Sekali' : 'One-Time'}</span>
+                              <span>RM${c.priceRM}</span>
+                            </div>
+                          </div>
+                          <div class="sc-card-body">
+                            <h3 class="sc-card-title" style="cursor:default;">${c.title[pilot.lang]}</h3>
+                            <div class="sc-card-instructor">${c.instructor.name} · ${c.duration}</div>
+                            <div class="sc-card-project">${pilot.lang === 'ms' ? 'Projek:' : 'Build:'} ${c.projectDeliverable[pilot.lang]}</div>
+                            <div class="sc-card-footer">
+                              <strong style="font-family:var(--font-serif);font-size:1.15rem;color:var(--plum-950);">RM${c.priceRM}</strong>
+                              <button type="button" class="sc-btn sc-btn-plum sc-btn-sm" data-buy-single="${c.id}">
+                                ${pilot.lang === 'ms' ? `Buka Kursus (RM${c.priceRM})` : `Unlock Course (RM${c.priceRM})`}
+                              </button>
+                            </div>
+                          </div>
+                        </article>
+                      `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+              `;
+            })()
+          : ''
+      }
     `;
+
+    const upgDashBtn = document.getElementById('dashUpgradeLifetimeBtn');
+    if (upgDashBtn) {
+      upgDashBtn.addEventListener('click', unlockLifetimePass399);
+    }
 
     document.getElementById('fTrack').addEventListener('change', (e) => {
       studio.filterTrack = e.target.value;
@@ -1362,6 +1504,7 @@
                        .map((les) => {
                          const active = les.id === player.lessonId;
                          const checked = doneIds.includes(les.id);
+                         const unlocked = isLessonUnlocked(course.id, les.id);
                          const typeLabel = {
                            video: pilot.lang === 'ms' ? 'Video' : 'Video',
                            lab: pilot.lang === 'ms' ? 'Makmal' : 'Lab',
@@ -1369,13 +1512,18 @@
                            capstone: pilot.lang === 'ms' ? 'Projek' : 'Capstone',
                          }[les.type || 'video'];
                          return `
-                           <div class="syl-lesson-row ${active ? 'active' : ''}" data-select-lesson="${les.id}">
-                             <input type="checkbox" class="syl-check" data-check-lesson="${les.id}" ${checked ? 'checked' : ''} aria-label="Mark complete" />
+                           <div class="syl-lesson-row ${active ? 'active' : ''} ${unlocked ? '' : 'locked'}" data-select-lesson="${les.id}">
+                             ${
+                               unlocked
+                                 ? `<input type="checkbox" class="syl-check" data-check-lesson="${les.id}" ${checked ? 'checked' : ''} aria-label="Mark complete" />`
+                                 : `<span class="syl-lock-icon" title="Locked">🔒</span>`
+                             }
                              <div class="syl-lesson-info">
                                <span>${les.title[pilot.lang]}</span>
                                <div class="syl-lesson-sub">
                                  <span class="type-chip ${les.type || 'video'}">${typeLabel}</span>
                                  <span>${les.durationMin} min</span>
+                                 ${!unlocked ? `<span style="color:var(--coral-600);font-weight:700;">${pilot.lang === 'ms' ? 'Terkunci' : 'Locked'}</span>` : ''}
                                </div>
                              </div>
                            </div>
@@ -1449,39 +1597,73 @@
 
     const doneIds = pilot.completedLessons[course.id] || [];
     const isDone = doneIds.includes(les.id);
+    const unlocked = isLessonUnlocked(course.id, les.id);
 
     document.getElementById('stageSectionChip').textContent = les.sectionTitle[pilot.lang];
-    document.getElementById('stageTypeChip').textContent =
-      les.type === 'capstone'
-        ? pilot.lang === 'ms'
-          ? 'Projek Akhir'
-          : 'Capstone Build'
-        : les.type === 'lab'
-        ? pilot.lang === 'ms'
-          ? 'Makmal Praktikal'
-          : 'Hands-On Lab'
-        : les.type === 'roleplay'
-        ? pilot.lang === 'ms'
-          ? 'Simulasi Interaktif'
-          : 'Interactive Role Play'
-        : pilot.lang === 'ms'
-        ? 'Pelajaran Dwibahasa'
-        : 'Bilingual Lesson';
+    document.getElementById('stageTypeChip').textContent = !unlocked
+      ? pilot.lang === 'ms'
+        ? '🔒 Modul Terkunci'
+        : '🔒 Locked Module'
+      : les.type === 'capstone'
+      ? pilot.lang === 'ms'
+        ? 'Projek Akhir'
+        : 'Capstone Build'
+      : les.type === 'lab'
+      ? pilot.lang === 'ms'
+        ? 'Makmal Praktikal'
+        : 'Hands-On Lab'
+      : les.type === 'roleplay'
+      ? pilot.lang === 'ms'
+        ? 'Simulasi Interaktif'
+        : 'Interactive Role Play'
+      : pilot.lang === 'ms'
+      ? 'Pelajaran Dwibahasa'
+      : 'Bilingual Lesson';
 
     document.getElementById('theaterDeliverableHint').textContent = `${
       pilot.lang === 'ms' ? 'Hasil Projek:' : 'Course Build:'
     } ${course.projectDeliverable[pilot.lang]}`;
     document.getElementById('theaterLessonTitle').textContent = les.title[pilot.lang];
-    document.getElementById('theaterActionCard').textContent = les.actionTip[pilot.lang];
 
-    // Captions
+    const actionCard = document.getElementById('theaterActionCard');
+    const bigPlay = document.getElementById('bigPlayBtn');
     const capWrap = document.getElementById('theaterCaptions');
-    if (player.captionLang === 'off') {
+
+    if (!unlocked) {
+      stopPlayback();
+      bigPlay.hidden = true;
       capWrap.hidden = true;
+      actionCard.innerHTML = `
+        <div class="theater-lock-box">
+          <h4>🔒 ${pilot.lang === 'ms' ? 'Buka Modul Penuh Kursus Ini' : 'Unlock the Full Course Modules'}</h4>
+          <p>${
+            pilot.lang === 'ms'
+              ? `Akaun permulaan Gmail anda merangkumi 1 modul percuma. Buat bayaran sekali RM${course.priceRM} untuk membuka semua modul kursus ini, atau pilih Pas Seumur Hidup RM399 untuk semua 8 kursus.`
+              : `Your Gmail starter account includes 1 free respective module. Pay RM${course.priceRM} once to unlock every module in this course, or choose the RM399 Lifetime Pass for all 8 courses.`
+          }</p>
+          <div class="theater-lock-actions">
+            <button type="button" class="sc-btn sc-btn-teal sc-btn-sm" id="stageUnlockSingleBtn">
+              ${pilot.lang === 'ms' ? `Buka Kursus Ini — RM${course.priceRM}` : `Unlock This Course — RM${course.priceRM}`}
+            </button>
+            <button type="button" class="sc-btn sc-btn-coral sc-btn-sm" id="stageUnlockLifetimeBtn">
+              ${pilot.lang === 'ms' ? 'Pas Seumur Hidup — RM399' : 'Lifetime Pass — RM399'}
+            </button>
+          </div>
+        </div>
+      `;
+      document.getElementById('stageUnlockSingleBtn').addEventListener('click', () => unlockSingleCourse(course.id));
+      document.getElementById('stageUnlockLifetimeBtn').addEventListener('click', unlockLifetimePass399);
     } else {
-      capWrap.hidden = false;
-      document.getElementById('captionLangPill').textContent = player.captionLang === 'ms' ? 'BM' : 'EN';
-      document.getElementById('captionText').textContent = les.script[player.captionLang] || les.script.en;
+      bigPlay.hidden = false;
+      actionCard.textContent = les.actionTip[pilot.lang];
+      // Captions
+      if (player.captionLang === 'off') {
+        capWrap.hidden = true;
+      } else {
+        capWrap.hidden = false;
+        document.getElementById('captionLangPill').textContent = player.captionLang === 'ms' ? 'BM' : 'EN';
+        document.getElementById('captionText').textContent = les.script[player.captionLang] || les.script.en;
+      }
     }
 
     document.querySelectorAll('.cap-btn').forEach((b) => {
@@ -1489,19 +1671,24 @@
     });
 
     // Transcript panel content
-    document.getElementById('transcriptBody').innerHTML = `
-      <div class="transcript-col">
-        <strong>English (EN)</strong>
-        <p style="margin:0;">${les.script.en}</p>
-      </div>
-      <div class="transcript-col">
-        <strong>Bahasa Malaysia (BM)</strong>
-        <p style="margin:0;">${les.script.ms}</p>
-      </div>
-    `;
+    document.getElementById('transcriptBody').innerHTML = unlocked
+      ? `
+        <div class="transcript-col">
+          <strong>English (EN)</strong>
+          <p style="margin:0;">${les.script.en}</p>
+        </div>
+        <div class="transcript-col">
+          <strong>Bahasa Malaysia (BM)</strong>
+          <p style="margin:0;">${les.script.ms}</p>
+        </div>
+      `
+      : `<p style="margin:0;color:var(--ink-500);font-size:0.86rem;">${
+          pilot.lang === 'ms' ? 'Buka kursus ini untuk membaca transkrip penuh.' : 'Unlock this course to read the full bilingual transcript.'
+        }</p>`;
 
     // Complete button state
     const compBtn = document.getElementById('markCompleteBtn');
+    compBtn.disabled = !unlocked;
     compBtn.textContent = isDone ? t('completedBtn') : `✓ ${t('markComplete')}`;
     compBtn.classList.toggle('done', isDone);
 
@@ -1530,6 +1717,14 @@
   }
 
   function togglePlayback() {
+    if (!isLessonUnlocked(player.courseId, player.lessonId)) {
+      showToast(
+        pilot.lang === 'ms'
+          ? 'Modul ini terkunci. Buka kursus penuh atau Pas Seumur Hidup RM399.'
+          : 'This module is locked. Unlock the full course or RM399 Lifetime Pass.'
+      );
+      return;
+    }
     if (player.isPlaying) {
       stopPlayback();
     } else {
@@ -2256,12 +2451,13 @@
       });
     });
 
-    // Dashboard Sign Out
+    // Dashboard Sign Out & Rail Lifetime Pass Upgrade
     document.getElementById('studioSignOutBtn').addEventListener('click', () => {
       if (window.SCAuth) window.SCAuth.signOut();
       pilot.user = null;
       window.location.href = 'index.html';
     });
+    document.getElementById('railUpgradeLifetimeBtn').addEventListener('click', unlockLifetimePass399);
 
     // Auth Gate controls
     document.querySelectorAll('[data-gate-mode]').forEach((btn) => {
@@ -2278,10 +2474,12 @@
       const name = document.getElementById('gateNameInput').value.trim();
       const email = document.getElementById('gateEmailInput').value.trim();
       const password = document.getElementById('gatePassInput').value;
+      const starterEl = document.getElementById('gateStarterSelect');
+      const starterCourseId = starterEl ? starterEl.value : COURSES[0].id;
       const res =
         gateMode === 'signup'
-          ? window.SCAuth.signUp({ name, email, password, provider: 'gmail' })
-          : window.SCAuth.signIn({ email, password, provider: 'gmail' });
+          ? window.SCAuth.signUp({ name, email, password, starterCourseId })
+          : window.SCAuth.signIn({ email, password });
       if (!res.ok) {
         showGateError(res.error);
         return;
@@ -2338,6 +2536,13 @@
           saveAll();
           renderAllDashboard();
         }
+        return;
+      }
+
+      const buyBtn = e.target.closest('[data-buy-single]');
+      if (buyBtn) {
+        e.stopPropagation();
+        unlockSingleCourse(buyBtn.dataset.buySingle);
         return;
       }
 
@@ -2580,6 +2785,16 @@
     document.getElementById('gateTabSignup').classList.toggle('active', isSignup);
     document.getElementById('gateNameWrap').hidden = !isSignup;
     document.getElementById('gateNameInput').required = isSignup;
+    const gStarterWrap = document.getElementById('gateStarterWrap');
+    const gStarterSel = document.getElementById('gateStarterSelect');
+    if (gStarterWrap) gStarterWrap.hidden = !isSignup;
+    if (gStarterSel) {
+      const prev = gStarterSel.value;
+      gStarterSel.innerHTML = COURSES.map(
+        (c) => `<option value="${c.id}">${c.title[pilot.lang]} (Module 1 Free)</option>`
+      ).join('');
+      if (prev) gStarterSel.value = prev;
+    }
     document.getElementById('gateTitle').textContent = isSignup ? t('gateTitleSignup') : t('gateTitleSignin');
     document.getElementById('gateDesc').textContent = isSignup ? t('gateDescSignup') : t('gateDescSignin');
     document.getElementById('gateSubmitBtn').textContent = isSignup ? t('gateSubmitSignup') : t('gateSubmitSignin');
@@ -2631,7 +2846,7 @@
   }
 
   function enterAuthorizedStudio() {
-    ensureEnrolledCoursesForUser();
+    ensureStarterModuleAssigned();
     document.getElementById('authGateView').hidden = true;
     const hashMatch = window.location.hash.match(/^#course\/(.+)$/);
     if (hashMatch && getCourseById(hashMatch[1])) {

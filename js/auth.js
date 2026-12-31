@@ -1,11 +1,11 @@
-// SmartConnect Technologies — Shared Gmail / Google & Email Authentication
-// Supports both:
-// 1) Live Google Identity Services (OAuth 2.0) — paste your Web Client ID below
-//    from Google Cloud Console (Authorized JS Origin: https://sctechlabs.github.io)
-// 2) Instant Gmail Sign Up / Sign In flow out-of-the-box (persisted per browser)
+// SmartConnect Technologies — Shared Gmail Authentication & Access Control
+// Rules:
+// - Sign up & Sign in require a valid Gmail account (@gmail.com)
+// - New Gmail accounts unlock ONLY ONE respective starter module (not the Lifetime Pass)
+// - Full course access requires one-time course purchase (RM79-RM129) or RM399 Lifetime Pass
+// - Optional live Google OAuth 2.0: paste Web Client ID in SC_AUTH_CONFIG.googleClientId
 
 window.SC_AUTH_CONFIG = {
-  // Optional: paste your Google OAuth 2.0 Client ID (e.g. "1234567890-abc.apps.googleusercontent.com")
   googleClientId: '',
 };
 
@@ -52,7 +52,11 @@ window.SCAuth = (function () {
   }
 
   function getSavedGmailAccounts() {
-    return loadAccounts().filter((a) => a.provider === 'gmail' || /@gmail\.com$/i.test(a.email));
+    return loadAccounts().filter((a) => /@(gmail\.com|googlemail\.com)$/i.test(a.email));
+  }
+
+  function isValidGmail(email) {
+    return /^[^\s@]+@(gmail\.com|googlemail\.com)$/i.test((email || '').trim());
   }
 
   function decodeJwtPayload(token) {
@@ -71,41 +75,69 @@ window.SCAuth = (function () {
     }
   }
 
+  function getFirstLessonIdForCourse(courseId) {
+    const courses = window.SC_COURSES || [];
+    const course = courses.find((c) => c.id === courseId) || courses[0];
+    if (!course) return 'm1';
+    if (typeof window.getCourseStudioData === 'function') {
+      const details = window.getCourseStudioData(course);
+      if (details && details.sections && details.sections[0] && details.sections[0].lessons[0]) {
+        return details.sections[0].lessons[0].id;
+      }
+    }
+    return (course.modules && course.modules[0] && course.modules[0].id) || 'm1';
+  }
+
   function completeSession(userObj) {
     const prev = loadPilot();
-    const allCourses = (window.SC_COURSES || []).map((c) => c.id);
-    const enrolled = Array.isArray(prev.enrolled) && prev.enrolled.length ? prev.enrolled : allCourses;
-    const hasLifetimePass = prev.hasLifetimePass !== undefined ? prev.hasLifetimePass : true;
-    const completedLessons =
-      prev.completedLessons && Object.keys(prev.completedLessons).length
-        ? prev.completedLessons
-        : { 'genai-work-toolkit': ['m1'] };
+    const accounts = loadAccounts();
+    const emailLower = userObj.email.toLowerCase();
+    const existingAcc = accounts.find((a) => a.email.toLowerCase() === emailLower);
+
+    // Determine the single free respective starter module (NOT Lifetime Pass!)
+    const defaultCourseId =
+      userObj.starterCourseId ||
+      (existingAcc && existingAcc.starterCourseId) ||
+      prev.starterCourseId ||
+      ((window.SC_COURSES && window.SC_COURSES[0] && window.SC_COURSES[0].id) || 'genai-work-toolkit');
+
+    const starterModuleId =
+      (existingAcc && existingAcc.starterModuleId) || getFirstLessonIdForCourse(defaultCourseId);
+
+    // Preserve only genuinely paid courses / paid lifetime pass belonging to this account
+    const paidCourses = (existingAcc && Array.isArray(existingAcc.paidCourses)) ? existingAcc.paidCourses : [];
+    const hasLifetimePass = Boolean(existingAcc && existingAcc.hasLifetimePass);
 
     const sessionUser = {
       name: userObj.name,
-      email: userObj.email.toLowerCase(),
-      provider: userObj.provider || 'gmail',
-      picture: userObj.picture || '',
+      email: emailLower,
+      provider: 'gmail',
+      picture: userObj.picture || (existingAcc && existingAcc.picture) || '',
       signedInAt: new Date().toISOString(),
     };
 
     savePilot({
       user: sessionUser,
-      enrolled,
+      starterCourseId: defaultCourseId,
+      starterModuleId,
+      enrolled: paidCourses,
       hasLifetimePass,
-      completedLessons,
+      completedLessons: prev.completedLessons || {},
     });
 
-    // Remember account locally for quick future sign-in
-    const accounts = loadAccounts();
-    const idx = accounts.findIndex((a) => a.email.toLowerCase() === sessionUser.email);
     const record = {
       name: sessionUser.name,
       email: sessionUser.email,
-      provider: sessionUser.provider,
+      provider: 'gmail',
       picture: sessionUser.picture,
-      password: userObj.password || (idx >= 0 ? accounts[idx].password : ''),
+      password: userObj.password || (existingAcc && existingAcc.password) || '',
+      starterCourseId: defaultCourseId,
+      starterModuleId,
+      paidCourses,
+      hasLifetimePass,
     };
+
+    const idx = accounts.findIndex((a) => a.email.toLowerCase() === emailLower);
     if (idx >= 0) accounts[idx] = record;
     else accounts.unshift(record);
     saveAccounts(accounts);
@@ -113,48 +145,49 @@ window.SCAuth = (function () {
     return sessionUser;
   }
 
-  function signUp({ name, email, password, provider = 'gmail' }) {
+  function syncAccountPurchases(paidCourses, hasLifetimePass) {
+    const user = getUser();
+    if (!user) return;
+    const accounts = loadAccounts();
+    const idx = accounts.findIndex((a) => a.email.toLowerCase() === user.email.toLowerCase());
+    if (idx >= 0) {
+      accounts[idx].paidCourses = Array.isArray(paidCourses) ? [...paidCourses] : [];
+      accounts[idx].hasLifetimePass = Boolean(hasLifetimePass);
+      saveAccounts(accounts);
+    }
+  }
+
+  function signUp({ name, email, password, starterCourseId }) {
     const cleanEmail = (email || '').trim().toLowerCase();
     const cleanName = (name || '').trim() || cleanEmail.split('@')[0];
 
-    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-      return { ok: false, error: 'invalid_email' };
-    }
-    if (provider === 'gmail' && !/@(gmail\.com|googlemail\.com)$/i.test(cleanEmail)) {
+    if (!isValidGmail(cleanEmail)) {
       return { ok: false, error: 'gmail_required' };
     }
-    if (provider === 'email' && (!password || password.length < 6)) {
+    if (!password || password.length < 6) {
       return { ok: false, error: 'weak_password' };
     }
 
     const user = completeSession({
       name: cleanName,
       email: cleanEmail,
-      password: password || '',
-      provider,
+      password,
+      starterCourseId,
     });
     return { ok: true, user };
   }
 
-  function signIn({ email, password, provider = 'gmail' }) {
+  function signIn({ email, password }) {
     const cleanEmail = (email || '').trim().toLowerCase();
-    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
-      return { ok: false, error: 'invalid_email' };
-    }
-    if (provider === 'gmail' && !/@(gmail\.com|googlemail\.com)$/i.test(cleanEmail)) {
+    if (!isValidGmail(cleanEmail)) {
       return { ok: false, error: 'gmail_required' };
     }
 
     const accounts = loadAccounts();
     const existing = accounts.find((a) => a.email.toLowerCase() === cleanEmail);
 
-    if (provider === 'email') {
-      if (!existing) {
-        return { ok: false, error: 'not_found' };
-      }
-      if (existing.password && existing.password !== password) {
-        return { ok: false, error: 'wrong_password' };
-      }
+    if (existing && existing.password && password && existing.password !== password) {
+      return { ok: false, error: 'wrong_password' };
     }
 
     const derivedName =
@@ -168,8 +201,8 @@ window.SCAuth = (function () {
       name: derivedName,
       email: cleanEmail,
       password: password || (existing && existing.password) || '',
-      provider,
       picture: (existing && existing.picture) || '',
+      starterCourseId: existing && existing.starterCourseId,
     });
     return { ok: true, user };
   }
@@ -186,7 +219,7 @@ window.SCAuth = (function () {
   }
 
   function initGoogleIdentity(buttonContainer, onSuccess) {
-    const clientId = (window.SC_AUTH_CONFIG && window.SC_AUTH_CONFIG.googleClientId || '').trim();
+    const clientId = ((window.SC_AUTH_CONFIG && window.SC_AUTH_CONFIG.googleClientId) || '').trim();
     if (!clientId || !buttonContainer || !window.google || !window.google.accounts || !window.google.accounts.id) {
       return false;
     }
@@ -196,11 +229,11 @@ window.SCAuth = (function () {
         callback: (response) => {
           const payload = decodeJwtPayload(response.credential);
           if (payload && payload.email) {
+            if (!isValidGmail(payload.email)) return;
             const user = completeSession({
               name: payload.name || payload.email.split('@')[0],
               email: payload.email,
               picture: payload.picture || '',
-              provider: 'gmail',
             });
             if (typeof onSuccess === 'function') onSuccess(user);
           }
@@ -223,9 +256,11 @@ window.SCAuth = (function () {
   return {
     getUser,
     getSavedGmailAccounts,
+    isValidGmail,
     signUp,
     signIn,
     signOut,
+    syncAccountPurchases,
     initGoogleIdentity,
   };
 })();
