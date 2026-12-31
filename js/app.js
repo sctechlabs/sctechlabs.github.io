@@ -1042,7 +1042,7 @@
 
     if (titleEl) titleEl.textContent = isSignup ? t('authTitleSignup') : t('authTitle');
     if (subEl) subEl.textContent = isSignup ? t('authSubSignup') : t('authSub');
-    if (submitEl) submitEl.textContent = isSignup ? t('authSubmitSignup') : t('authSubmitSignin');
+    if (submitEl) submitEl.textContent = isSignup ? t('authSubmitSignup') : t('authGmailBtn');
     if (promptEl) promptEl.textContent = isSignup ? t('authHaveAccount') : t('authNoAccount');
     if (switchBtn) switchBtn.textContent = isSignup ? t('login') : t('signup');
   }
@@ -1058,12 +1058,10 @@
 
     // Render live Google button if Client ID is configured
     const gsiSlot = document.getElementById('googleGsiSlot');
-    const gmailFallbackBtn = document.getElementById('gmailContinueToggle');
     if (window.SCAuth && gsiSlot) {
-      const liveReady = window.SCAuth.initGoogleIdentity(gsiSlot, () => {
+      window.SCAuth.initGoogleIdentity(gsiSlot, () => {
         window.location.href = 'dashboard.html';
       });
-      if (gmailFallbackBtn) gmailFallbackBtn.hidden = liveReady;
     }
 
     // Show saved Gmail quick-pickers on Sign In
@@ -1305,19 +1303,12 @@
       handleSignOut();
     });
 
-    // Auth modal tabs & Gmail button
+    // Auth modal tabs
     document.querySelectorAll('[data-auth-mode]').forEach((tab) => {
       tab.addEventListener('click', () => openAuthModal(tab.dataset.authMode));
     });
     document.getElementById('authSwitchModeBtn').addEventListener('click', () => {
       openAuthModal(authMode === 'signin' ? 'signup' : 'signin');
-    });
-    document.getElementById('gmailContinueToggle').addEventListener('click', () => {
-      const emailField = document.getElementById('authEmail');
-      emailField.focus();
-      if (!emailField.value) {
-        emailField.placeholder = 'yourname@gmail.com';
-      }
     });
 
     // Close modals/drawers
@@ -1339,19 +1330,18 @@
       });
     }
 
-    // Gmail Sign In / Sign Up Form -> Enter Dashboard immediately after login
+    // Gmail-Only Continue Form -> Enters Dashboard immediately
     document.getElementById('authForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('authName').value.trim();
       const email = document.getElementById('authEmail').value.trim();
-      const password = document.getElementById('authPassword').value;
       const starterCourseEl = document.getElementById('authStarterCourse');
       const starterCourseId = starterCourseEl ? starterCourseEl.value : COURSES[0].id;
 
       const res =
         authMode === 'signup'
-          ? window.SCAuth.signUp({ name, email, password, starterCourseId })
-          : window.SCAuth.signIn({ email, password });
+          ? window.SCAuth.signUp({ name, email, starterCourseId })
+          : window.SCAuth.signIn({ email });
 
       if (!res.ok) {
         showAuthError(res.error);

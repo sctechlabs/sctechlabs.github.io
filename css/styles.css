@@ -1624,6 +1624,20 @@ button, input, select {
   transform: translateY(-1px);
 }
 
+.btn-gmail-primary {
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+  background: var(--plum-900);
+  color: var(--white);
+  border-color: var(--plum-900);
+  box-shadow: 0 8px 20px rgba(62, 25, 86, 0.24);
+}
+.btn-gmail-primary:hover {
+  background: var(--plum-800);
+  border-color: var(--plum-800);
+  color: var(--white);
+}
+
 .google-gsi-slot:not(:empty) {
   display: flex;
   justify-content: center;

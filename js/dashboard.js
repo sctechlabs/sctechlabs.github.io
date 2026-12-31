@@ -3143,27 +3143,23 @@
     });
     document.getElementById('railUpgradeLifetimeBtn').addEventListener('click', unlockLifetimePass399);
 
-    // Auth Gate controls
+    // Auth Gate controls (Gmail-only, no password)
     document.querySelectorAll('[data-gate-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {
         gateMode = btn.dataset.gateMode;
         renderAuthGate();
       });
     });
-    document.getElementById('gateGmailBtn').addEventListener('click', () => {
-      document.getElementById('gateEmailInput').focus();
-    });
     document.getElementById('gateAuthForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('gateNameInput').value.trim();
       const email = document.getElementById('gateEmailInput').value.trim();
-      const password = document.getElementById('gatePassInput').value;
       const starterEl = document.getElementById('gateStarterSelect');
       const starterCourseId = starterEl ? starterEl.value : COURSES[0].id;
       const res =
         gateMode === 'signup'
-          ? window.SCAuth.signUp({ name, email, password, starterCourseId })
-          : window.SCAuth.signIn({ email, password });
+          ? window.SCAuth.signUp({ name, email, starterCourseId })
+          : window.SCAuth.signIn({ email });
       if (!res.ok) {
         showGateError(res.error);
         return;
@@ -3506,17 +3502,16 @@
     }
     document.getElementById('gateTitle').textContent = isSignup ? t('gateTitleSignup') : t('gateTitleSignin');
     document.getElementById('gateDesc').textContent = isSignup ? t('gateDescSignup') : t('gateDescSignin');
-    document.getElementById('gateSubmitBtn').textContent = isSignup ? t('gateSubmitSignup') : t('gateSubmitSignin');
+    const gSubmitTxt = document.getElementById('gateSubmitText');
+    if (gSubmitTxt) gSubmitTxt.textContent = isSignup ? t('gateSubmitSignup') : t('gateGmailBtn');
     document.getElementById('gateErrorMsg').hidden = true;
 
     const gsiSlot = document.getElementById('gateGoogleGsiSlot');
-    const gmailBtn = document.getElementById('gateGmailBtn');
     if (window.SCAuth && gsiSlot) {
-      const liveReady = window.SCAuth.initGoogleIdentity(gsiSlot, () => {
+      window.SCAuth.initGoogleIdentity(gsiSlot, () => {
         pilot = loadPilotState();
         enterAuthorizedStudio();
       });
-      if (gmailBtn) gmailBtn.hidden = liveReady;
     }
 
     const savedWrap = document.getElementById('gateSavedGmails');

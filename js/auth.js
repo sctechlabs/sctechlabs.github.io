@@ -157,27 +157,28 @@ window.SCAuth = (function () {
     }
   }
 
-  function signUp({ name, email, password, starterCourseId }) {
+  function signUp({ name, email, starterCourseId }) {
     const cleanEmail = (email || '').trim().toLowerCase();
-    const cleanName = (name || '').trim() || cleanEmail.split('@')[0];
+    const cleanName =
+      (name || '').trim() ||
+      cleanEmail
+        .split('@')[0]
+        .replace(/[._-]+/g, ' ')
+        .replace(/\b\w/g, (c) => c.toUpperCase());
 
     if (!isValidGmail(cleanEmail)) {
       return { ok: false, error: 'gmail_required' };
-    }
-    if (!password || password.length < 6) {
-      return { ok: false, error: 'weak_password' };
     }
 
     const user = completeSession({
       name: cleanName,
       email: cleanEmail,
-      password,
       starterCourseId,
     });
     return { ok: true, user };
   }
 
-  function signIn({ email, password }) {
+  function signIn({ email }) {
     const cleanEmail = (email || '').trim().toLowerCase();
     if (!isValidGmail(cleanEmail)) {
       return { ok: false, error: 'gmail_required' };
@@ -185,10 +186,6 @@ window.SCAuth = (function () {
 
     const accounts = loadAccounts();
     const existing = accounts.find((a) => a.email.toLowerCase() === cleanEmail);
-
-    if (existing && existing.password && password && existing.password !== password) {
-      return { ok: false, error: 'wrong_password' };
-    }
 
     const derivedName =
       (existing && existing.name) ||
@@ -200,7 +197,6 @@ window.SCAuth = (function () {
     const user = completeSession({
       name: derivedName,
       email: cleanEmail,
-      password: password || (existing && existing.password) || '',
       picture: (existing && existing.picture) || '',
       starterCourseId: existing && existing.starterCourseId,
     });

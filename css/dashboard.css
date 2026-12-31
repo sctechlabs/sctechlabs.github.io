@@ -573,6 +573,18 @@ img { max-width: 100%; display: block; }
   border-color: var(--plum-700);
   background: var(--plum-50);
 }
+.btn-gmail-studio-primary {
+  margin-bottom: 0;
+  background: var(--plum-900);
+  color: #fff;
+  border-color: var(--plum-900);
+  box-shadow: 0 8px 20px rgba(53, 21, 75, 0.25);
+}
+.btn-gmail-studio-primary:hover {
+  background: var(--plum-800);
+  border-color: var(--plum-800);
+  color: #fff;
+}
 
 .gate-gsi-slot:not(:empty) {
   display: flex;
