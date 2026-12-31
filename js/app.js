@@ -664,6 +664,9 @@
       body.innerHTML = `
         <p style="color:var(--ink-500);margin-bottom:1.2rem;">${t('learningEmpty')}</p>
         <button type="button" class="btn btn-coral btn-block" id="learningUnlockBtn">${t('heroCtaPrimary')}</button>
+        <a href="dashboard.html" class="btn btn-outline btn-block" style="margin-top:0.65rem;text-align:center;">
+          ${state.lang === 'ms' ? 'Buka Studio Pelajar Penuh →' : 'Open Full Learner Studio →'}
+        </a>
       `;
       document.getElementById('learningUnlockBtn').addEventListener('click', () => {
         closeModal('learningDrawer');
@@ -704,11 +707,16 @@
 
     const chk = state.launchChecklist;
     body.innerHTML = `
-      ${
-        state.hasLifetimePass
-          ? `<div style="margin-bottom:1rem;"><span class="showcase-badge">${t('planLifetimeOwned')}</span></div>`
-          : ''
-      }
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;margin-bottom:1rem;flex-wrap:wrap;">
+        ${
+          state.hasLifetimePass
+            ? `<span class="showcase-badge">${t('planLifetimeOwned')}</span>`
+            : '<span></span>'
+        }
+        <a href="dashboard.html" class="btn btn-sm btn-coral">
+          ${state.lang === 'ms' ? 'Buka Studio Penuh →' : 'Open Full Studio →'}
+        </a>
+      </div>
       ${listHtml}
       <div class="launchpad-box">
         <h4>${t('learningLaunchCheck')}</h4>
@@ -733,8 +741,7 @@
 
     body.querySelectorAll('[data-resume-course]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        closeModal('learningDrawer');
-        openCourseModal(btn.dataset.resumeCourse);
+        window.location.href = `dashboard.html#course/${btn.dataset.resumeCourse}`;
       });
     });
 
@@ -744,20 +751,6 @@
         saveState();
       });
     });
-  }
-
-  // Partner 70/30 Revenue Calculator
-  function updateCalculator() {
-    const learners = Number(document.getElementById('calcLearners').value);
-    const price = Number(document.getElementById('calcPrice').value);
-    const gross = learners * price;
-    const partner = Math.round(gross * 0.7);
-    const platform = gross - partner;
-
-    document.getElementById('calcLearnersVal').textContent = learners.toLocaleString();
-    document.getElementById('calcPriceVal').textContent = `RM${price}`;
-    document.getElementById('calcPartnerTotal').textContent = `RM${partner.toLocaleString()}`;
-    document.getElementById('calcPlatformTotal').textContent = `RM${platform.toLocaleString()}`;
   }
 
   function closeModal(id) {
@@ -886,16 +879,15 @@
 
     // Drawers & Modals triggers
     document.getElementById('openCartBtn').addEventListener('click', openCart);
-    document.getElementById('openLearningBtn').addEventListener('click', openLearning);
+    document.getElementById('openLearningBtn').addEventListener('click', () => {
+      window.location.href = 'dashboard.html';
+    });
     document.getElementById('authTriggerBtn').addEventListener('click', () => {
       if (state.user) {
-        openLearning();
+        window.location.href = 'dashboard.html';
       } else {
         document.getElementById('authModal').hidden = false;
       }
-    });
-    document.getElementById('openPartnerModalBtn').addEventListener('click', () => {
-      document.getElementById('partnerModal').hidden = false;
     });
 
     // Close modals/drawers
@@ -926,27 +918,10 @@
       openLearning();
     });
 
-    // Partner Application Form
-    document.getElementById('partnerForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('partnerName').value.trim();
-      closeModal('partnerModal');
-      e.target.reset();
-      showToast(
-        state.lang === 'ms'
-          ? `Terima kasih, ${name}! Cadangan rakan kandungan anda diterima.`
-          : `Thank you, ${name}! Your 70/30 Content Partner proposal has been received.`
-      );
-    });
-
-    // Partner Calculator
-    document.getElementById('calcLearners').addEventListener('input', updateCalculator);
-    document.getElementById('calcPrice').addEventListener('input', updateCalculator);
-
     // Escape key closes active modal/drawer
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        ['courseModal', 'cartDrawer', 'learningDrawer', 'authModal', 'partnerModal'].forEach(
+        ['courseModal', 'cartDrawer', 'learningDrawer', 'authModal'].forEach(
           closeModal
         );
       }
@@ -955,6 +930,5 @@
 
   // Boot
   initEvents();
-  updateCalculator();
   applyTranslations();
 })();

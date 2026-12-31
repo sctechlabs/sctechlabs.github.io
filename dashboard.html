@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learner Studio — SmartConnect Technologies (EN & BM)</title>
+  <meta name="description" content="SmartConnect Technologies Learner Studio — track weekly study rhythm, manage course collections, schedule learning habits, and complete bilingual AI projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <!-- =========================================================
+       VIEW 1: LEARNER STUDIO DASHBOARD (Left Plum Rail + Ivory Bento Canvas)
+       ========================================================= -->
+  <div class="studio-shell" id="dashboardView">
+    <!-- Mobile Top Header -->
+    <header class="mobile-studio-bar">
+      <button type="button" class="rail-toggle-btn" id="openMobileRailBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a href="index.html" class="mobile-brand-mark">
+        <strong>SmartConnect</strong> <span>Studio</span>
+      </a>
+      <div class="lang-pill-mini" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ms">BM</button>
+      </div>
+    </header>
+
+    <!-- Backdrop for Mobile Rail -->
+    <div class="rail-backdrop" id="railBackdrop" hidden></div>
+
+    <!-- Left Deep-Plum Navigation Rail (Distinct vertical workspace architecture) -->
+    <aside class="studio-rail" id="studioRail" aria-label="Learner Studio Navigation">
+      <div class="rail-top">
+        <a href="index.html" class="rail-brand" aria-label="SmartConnect Technologies Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="11" fill="#51216F"/>
+              <circle cx="12" cy="13" r="4" fill="#C78AF2"/>
+              <circle cx="24" cy="13" r="4" fill="#239B84"/>
+              <circle cx="18" cy="24" r="4.2" fill="#E85B3C"/>
+              <path d="M15 14.8L21 14.8M13.5 16.5L16.5 21M22.5 16.5L19.5 21" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="rail-brand-text">
+            <strong>SmartConnect</strong>
+            <small data-d-i18n="studioSub">Learner Studio</small>
+          </span>
+        </a>
+
+        <button type="button" class="rail-close-mobile" id="closeMobileRailBtn" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <!-- Learner Profile Pill -->
+      <div class="rail-profile" id="railProfileBox">
+        <div class="profile-avatar" id="profileInitials">SC</div>
+        <div class="profile-meta">
+          <strong id="profileName">Pilot Learner</strong>
+          <span id="profileTier">Lifetime Pass · Active</span>
+        </div>
+      </div>
+
+      <!-- Vertical Workspace Navigation -->
+      <nav class="rail-nav" aria-label="Dashboard sections">
+        <span class="rail-section-label" data-d-i18n="railWorkspace">WORKSPACE</span>
+
+        <button type="button" class="rail-item active" data-tab="courses">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span data-d-i18n="tabAllCourses">All Courses</span>
+          <em class="rail-count" id="countAllCourses">0</em>
+        </button>
+
+        <button type="button" class="rail-item" data-tab="lists">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h12M4 18h8"/><circle cx="19" cy="17" r="2.5"/></svg>
+          <span data-d-i18n="tabLists">Collections</span>
+          <em class="rail-count" id="countLists">0</em>
+        </button>
+
+        <button type="button" class="rail-item" data-tab="wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span data-d-i18n="tabWishlist">Saved Later</span>
+          <em class="rail-count" id="countWishlist">0</em>
+        </button>
+
+        <button type="button" class="rail-item" data-tab="certifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.8 7 21l5-2.5L17 21l-1.5-8.2"/></svg>
+          <span data-d-i18n="tabCertifications">Credentials</span>
+          <em class="rail-count" id="countCerts">0</em>
+        </button>
+
+        <button type="button" class="rail-item" data-tab="archived">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/></svg>
+          <span data-d-i18n="tabArchived">Archived</span>
+          <em class="rail-count" id="countArchived">0</em>
+        </button>
+
+        <button type="button" class="rail-item" data-tab="tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span data-d-i18n="tabTools">Habit Studio</span>
+          <em class="rail-count accent" id="countReminders">0</em>
+        </button>
+
+        <span class="rail-section-label" data-d-i18n="railDiscover">DISCOVER</span>
+        <a href="index.html#catalog" class="rail-item rail-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.3 5.2-5.2 2.3 2.3-5.2 5.2-2.3Z"/></svg>
+          <span data-d-i18n="railCatalog">Explore Catalog</span>
+        </a>
+      </nav>
+
+      <!-- Rail Footer: Bilingual Switch & Return -->
+      <div class="rail-footer">
+        <div class="rail-lang-row">
+          <span data-d-i18n="railLanguage">Language</span>
+          <div class="lang-pill-mini" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="ms">BM</button>
+          </div>
+        </div>
+        <a href="index.html" class="rail-back-home" data-d-i18n="railBackHome">← Back to SmartConnect Home</a>
+      </div>
+    </aside>
+
+    <!-- Main Warm Ivory Workspace Canvas -->
+    <main class="studio-main">
+      <!-- Top Editorial Greeting & Quick Actions -->
+      <header class="studio-header">
+        <div>
+          <p class="studio-kicker" id="studioDateKicker">SMARTCONNECT LEARNER STUDIO</p>
+          <h1 class="studio-title" id="studioGreeting">Welcome back to your studio</h1>
+        </div>
+        <div class="studio-header-actions">
+          <button type="button" class="sc-btn sc-btn-outline" id="quickScheduleBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span data-d-i18n="btnPlanStudy">Schedule Study Time</span>
+          </button>
+          <a href="index.html#catalog" class="sc-btn sc-btn-plum">
+            <span data-d-i18n="btnBrowseMore">+ Add Courses</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Editorial Bento Command Strip (Weekly Rhythm + Study Habit Card) -->
+      <section class="bento-strip" id="bentoStrip" aria-label="Learning momentum and habits">
+        <!-- Bento Card 1: 7-Day Weekly Rhythm & Minutes Meter (100% distinct from Udemy's concentric donut) -->
+        <div class="bento-card rhythm-card" id="rhythmCard">
+          <!-- Dynamically populated by dashboard.js -->
+        </div>
+
+        <!-- Bento Card 2: Compact Study Habit / Scheduler Prompt -->
+        <div class="bento-card habit-card" id="habitPromptCard">
+          <!-- Dynamically populated by dashboard.js -->
+        </div>
+      </section>
+
+      <!-- Continue Right Where You Left Off Spotlight -->
+      <section class="resume-spotlight" id="resumeSpotlight" hidden>
+        <!-- Dynamically populated by dashboard.js -->
+      </section>
+
+      <!-- Active Tab Workspace Body -->
+      <section class="workspace-panel" id="workspacePanel">
+        <!-- Dynamically rendered per tab: courses, lists, wishlist, certifications, archived, tools -->
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       VIEW 2: COURSE LEARNING STUDIO / PLAYER
+       100% opposite layout from Udemy:
+       Left Collapsible Timeline Syllabus + Right Theater & Segmented Workspace
+       ========================================================= -->
+  <div class="player-shell" id="playerView" hidden>
+    <!-- Floating Compact Top Studio Bar -->
+    <header class="player-topbar">
+      <div class="pt-left">
+        <button type="button" class="pt-back-btn" id="exitPlayerBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+          <span data-d-i18n="playerBack">Studio</span>
+        </button>
+        <div class="pt-divider"></div>
+        <div class="pt-course-meta">
+          <span class="pt-track-badge" id="ptTrackBadge">TRACK</span>
+          <h2 id="ptCourseTitle">Course Title</h2>
+        </div>
+      </div>
+
+      <div class="pt-right">
+        <button type="button" class="pt-pill-btn" id="ptRateBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 14.9 8.4l6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z"/></svg>
+          <span id="ptRateLabel" data-d-i18n="leaveRating">Rate course</span>
+        </button>
+
+        <!-- Progress Popover Trigger -->
+        <div class="pt-progress-wrap">
+          <button type="button" class="pt-pill-btn progress-trigger" id="ptProgressBtn" aria-expanded="false">
+            <span class="mini-ring" id="ptMiniRing"></span>
+            <span id="ptProgressText">0%</span>
+            <svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 8 4 4 4-4"/></svg>
+          </button>
+          <div class="pt-popover" id="ptProgressPopover" hidden>
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <button type="button" class="pt-pill-btn" id="ptShareBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+          <span data-d-i18n="shareCourse">Share</span>
+        </button>
+
+        <button type="button" class="pt-icon-btn" id="toggleSyllabusBtn" title="Toggle syllabus">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+        </button>
+
+        <div class="lang-pill-mini dark" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ms">BM</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Asymmetric Split Workspace: LEFT Syllabus Rail + RIGHT Theater & Tabs -->
+    <div class="player-layout" id="playerLayout">
+      <!-- LEFT Collapsible Timeline Syllabus Drawer -->
+      <aside class="syllabus-rail" id="syllabusRail" aria-label="Course syllabus">
+        <div class="syllabus-head">
+          <div>
+            <span class="syllabus-kicker" data-d-i18n="syllabusLabel">COURSE ROADMAP</span>
+            <strong id="syllabusStats">0 / 0 lessons</strong>
+          </div>
+          <button type="button" class="syllabus-close-btn" id="collapseSyllabusBtn" aria-label="Collapse syllabus">&times;</button>
+        </div>
+
+        <div class="syllabus-progress-bar">
+          <div class="syllabus-progress-fill" id="syllabusProgressFill" style="width:0%"></div>
+        </div>
+
+        <div class="syllabus-search-wrap">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6"/><path d="m17 17-3.5-3.5"/></svg>
+          <input type="search" id="syllabusQuickSearch" placeholder="Filter lessons..." data-d-i18n-placeholder="filterLessonsPlaceholder" />
+        </div>
+
+        <div class="syllabus-accordion" id="syllabusAccordion">
+          <!-- Collapsible Sections & Lesson Timeline rendered by JS -->
+        </div>
+      </aside>
+
+      <!-- RIGHT Main Theater Stage + Segmented Workspace -->
+      <div class="player-stage-column">
+        <!-- Cinematic Rounded Interactive Lesson Theater -->
+        <section class="theater-card" id="theaterCard">
+          <!-- Stage Visual Canvas -->
+          <div class="theater-screen" id="theaterScreen">
+            <div class="theater-ambient"></div>
+            <div class="theater-top-badges">
+              <span class="stage-chip" id="stageSectionChip">Section 1</span>
+              <span class="stage-chip type" id="stageTypeChip">Bilingual Lesson</span>
+              <span class="stage-chip live-dot" id="stagePlayingBadge" hidden>● PLAYING</span>
+            </div>
+
+            <div class="theater-center-content">
+              <p class="theater-deliverable-hint" id="theaterDeliverableHint"></p>
+              <h3 class="theater-lesson-title" id="theaterLessonTitle">Lesson Title</h3>
+              <div class="theater-action-card" id="theaterActionCard">
+                <!-- Interactive bilingual lab / tip callout -->
+              </div>
+
+              <button type="button" class="theater-big-play" id="bigPlayBtn" aria-label="Play or pause lesson">
+                <svg id="bigPlayIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+              </button>
+            </div>
+
+            <!-- Live Bilingual Captions Strip -->
+            <div class="theater-captions" id="theaterCaptions">
+              <span class="caption-lang-pill" id="captionLangPill">EN</span>
+              <p id="captionText"></p>
+            </div>
+
+            <!-- Floating Prev / Next Lesson Nav Arrows -->
+            <button type="button" class="stage-nav-arrow prev" id="prevLessonBtn" aria-label="Previous lesson">‹</button>
+            <button type="button" class="stage-nav-arrow next" id="nextLessonBtn" aria-label="Next lesson">›</button>
+          </div>
+
+          <!-- Custom Pill Media Control Dock -->
+          <div class="theater-controls">
+            <div class="scrubber-row">
+              <span class="time-readout" id="currentTimeDisplay">00:00</span>
+              <input type="range" id="lessonScrubber" min="0" max="100" value="0" aria-label="Lesson progress" />
+              <span class="time-readout" id="totalTimeDisplay">12:00</span>
+            </div>
+
+            <div class="controls-bar">
+              <div class="ctrl-group">
+                <button type="button" class="ctrl-btn primary" id="playPauseBtn" aria-label="Play or pause">
+                  <svg id="ctrlPlayIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+                </button>
+                <button type="button" class="ctrl-btn" id="rewindBtn" title="-10s">↺ 10s</button>
+                <button type="button" class="ctrl-btn" id="forwardBtn" title="+10s">10s ↻</button>
+                <button type="button" class="ctrl-btn" id="speedBtn" title="Playback speed">1x</button>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="caption-switcher" role="group" aria-label="Caption language">
+                  <button type="button" class="cap-btn active" data-cap="en">CC EN</button>
+                  <button type="button" class="cap-btn" data-cap="ms">CC BM</button>
+                  <button type="button" class="cap-btn" data-cap="off">OFF</button>
+                </div>
+                <button type="button" class="ctrl-btn" id="toggleTranscriptBtn" data-d-i18n="btnTranscript">Transcript</button>
+                <button type="button" class="ctrl-btn" id="addQuickNoteBtn" data-d-i18n="btnQuickNote">+ Note</button>
+                <button type="button" class="ctrl-btn complete-btn" id="markCompleteBtn">✓ Complete</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Optional Expandable Bilingual Transcript Drawer -->
+          <div class="transcript-drawer" id="transcriptDrawer" hidden>
+            <div class="transcript-head">
+              <strong data-d-i18n="transcriptHeading">Bilingual Lesson Transcript</strong>
+              <button type="button" class="text-link-btn" id="closeTranscriptBtn">&times;</button>
+            </div>
+            <div class="transcript-columns" id="transcriptBody"></div>
+          </div>
+        </section>
+
+        <!-- Segmented Pill Workspace Tabs (NOT Udemy's flat underline tabs) -->
+        <div class="player-tabs-shell">
+          <div class="segmented-tabs" id="playerTabs" role="tablist" aria-label="Course tools">
+            <button type="button" class="seg-tab active" data-ptab="overview" role="tab" data-d-i18n="ptabOverview">Overview</button>
+            <button type="button" class="seg-tab" data-ptab="notes" role="tab">
+              <span data-d-i18n="ptabNotes">Lesson Notes</span>
+              <em class="seg-badge" id="notesTabCount">0</em>
+            </button>
+            <button type="button" class="seg-tab" data-ptab="announcements" role="tab" data-d-i18n="ptabAnnouncements">Updates</button>
+            <button type="button" class="seg-tab" data-ptab="reviews" role="tab" data-d-i18n="ptabReviews">Reviews</button>
+            <button type="button" class="seg-tab" data-ptab="tools" role="tab" data-d-i18n="ptabTools">Habit & Launchpad</button>
+            <button type="button" class="seg-tab" data-ptab="search" role="tab">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="m17 17-3.5-3.5"/></svg>
+              <span data-d-i18n="ptabSearch">Search</span>
+            </button>
+          </div>
+
+          <div class="player-tab-content" id="playerTabContent">
+            <!-- Populated dynamically by dashboard.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STUDIO MODALS (Rating, Collections, Scheduler, Share, Certificate)
+       ========================================================= -->
+
+  <!-- Interactive Rating Modal -->
+  <div class="sc-modal-backdrop" id="ratingModal" hidden aria-modal="true" role="dialog">
+    <div class="sc-modal sc-modal-sm">
+      <button type="button" class="sc-modal-close" data-close-modal="ratingModal" aria-label="Close">&times;</button>
+      <span class="modal-eyebrow" data-d-i18n="ratingEyebrow">YOUR FEEDBACK</span>
+      <h3 id="ratingModalCourseTitle">Rate this course</h3>
+      <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Star rating">
+        <button type="button" class="star-btn" data-star="1" aria-label="1 star">★</button>
+        <button type="button" class="star-btn" data-star="2" aria-label="2 stars">★</button>
+        <button type="button" class="star-btn" data-star="3" aria-label="3 stars">★</button>
+        <button type="button" class="star-btn" data-star="4" aria-label="4 stars">★</button>
+        <button type="button" class="star-btn" data-star="5" aria-label="5 stars">★</button>
+      </div>
+      <p class="star-label" id="starRatingLabel">Select a rating</p>
+      <textarea id="ratingCommentInput" rows="3" placeholder="Share what you built or what helped you most..."></textarea>
+      <button type="button" class="sc-btn sc-btn-coral sc-btn-block" id="saveRatingBtn" data-d-i18n="saveRating">Save Rating & Review</button>
+    </div>
+  </div>
+
+  <!-- Manage Collections (My Lists) Modal -->
+  <div class="sc-modal-backdrop" id="listModal" hidden aria-modal="true" role="dialog">
+    <div class="sc-modal sc-modal-sm">
+      <button type="button" class="sc-modal-close" data-close-modal="listModal" aria-label="Close">&times;</button>
+      <span class="modal-eyebrow" data-d-i18n="listsEyebrow">ORGANIZE LEARNING</span>
+      <h3 id="listModalTitle" data-d-i18n="listsModalHeading">Add to Collection</h3>
+      <div id="listModalCheckboxes" class="list-check-stack"></div>
+      <form id="createListInlineForm" class="inline-create-form">
+        <input type="text" id="newListNameInput" placeholder="New collection name..." required />
+        <button type="submit" class="sc-btn sc-btn-plum sc-btn-sm" data-d-i18n="createBtn">Create</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Study Habit Scheduler Modal -->
+  <div class="sc-modal-backdrop" id="schedulerModal" hidden aria-modal="true" role="dialog">
+    <div class="sc-modal sc-modal-md">
+      <button type="button" class="sc-modal-close" data-close-modal="schedulerModal" aria-label="Close">&times;</button>
+      <span class="modal-eyebrow" data-d-i18n="schedEyebrow">LEARNING HABIT BUILDER</span>
+      <h3 data-d-i18n="schedHeading">Schedule Your Study Rhythm</h3>
+      <p class="modal-desc" data-d-i18n="schedDesc">Learners who block 30 minutes twice a week are 3× more likely to ship their capstone project.</p>
+      <form id="schedulerForm" class="studio-form">
+        <label>
+          <span data-d-i18n="schedTitleLabel">Reminder Label</span>
+          <input type="text" id="schedTitleInput" required placeholder="e.g. Evening AI Build Sprint" />
+        </label>
+        <label>
+          <span data-d-i18n="schedCourseLabel">Focus Course</span>
+          <select id="schedCourseSelect"></select>
+        </label>
+        <div class="form-row-2">
+          <label>
+            <span data-d-i18n="schedTimeLabel">Preferred Time</span>
+            <input type="time" id="schedTimeInput" value="20:30" required />
+          </label>
+          <label>
+            <span data-d-i18n="schedDurationLabel">Session Duration</span>
+            <select id="schedDurationSelect">
+              <option value="15">15 min</option>
+              <option value="30" selected>30 min</option>
+              <option value="45">45 min</option>
+              <option value="60">60 min</option>
+            </select>
+          </label>
+        </div>
+        <div class="days-field">
+          <span data-d-i18n="schedDaysLabel">Repeat Days</span>
+          <div class="day-toggle-group" id="schedDaysGroup">
+            <button type="button" class="day-chip" data-day="Mon">Mon</button>
+            <button type="button" class="day-chip active" data-day="Tue">Tue</button>
+            <button type="button" class="day-chip" data-day="Wed">Wed</button>
+            <button type="button" class="day-chip active" data-day="Thu">Thu</button>
+            <button type="button" class="day-chip" data-day="Fri">Fri</button>
+            <button type="button" class="day-chip active" data-day="Sat">Sat</button>
+            <button type="button" class="day-chip" data-day="Sun">Sun</button>
+          </div>
+        </div>
+        <div class="modal-btn-row">
+          <button type="submit" class="sc-btn sc-btn-coral" data-d-i18n="schedSaveBtn">Save Study Schedule</button>
+          <button type="button" class="sc-btn sc-btn-outline" id="downloadIcsBtn" data-d-i18n="schedIcsBtn">Download Calendar (.ics)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Share Course Modal -->
+  <div class="sc-modal-backdrop" id="shareModal" hidden aria-modal="true" role="dialog">
+    <div class="sc-modal sc-modal-sm">
+      <button type="button" class="sc-modal-close" data-close-modal="shareModal" aria-label="Close">&times;</button>
+      <span class="modal-eyebrow" data-d-i18n="shareEyebrow">SHARE THIS TRACK</span>
+      <h3 id="shareModalTitle">Share course</h3>
+      <div class="share-url-row">
+        <input type="text" id="shareUrlInput" readonly />
+        <button type="button" class="sc-btn sc-btn-plum sc-btn-sm" id="copyShareUrlBtn" data-d-i18n="copyLink">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Credential / Certificate Preview Modal -->
+  <div class="sc-modal-backdrop" id="certModal" hidden aria-modal="true" role="dialog">
+    <div class="sc-modal sc-modal-md">
+      <button type="button" class="sc-modal-close" data-close-modal="certModal" aria-label="Close">&times;</button>
+      <div id="certPreviewBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="studioToastStack" aria-live="polite"></div>
+
+  <script src="js/courses.js"></script>
+  <script src="js/course-details.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
