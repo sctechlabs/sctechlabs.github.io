@@ -3178,6 +3178,7 @@
     const learnerName = (pilot.user && pilot.user.name) || 'SCTechLabs Builder';
     document.getElementById('certPreviewBody').innerHTML = `
       <div class="cert-frame">
+        <img src="assets/images/logo.jpg" alt="SCTechLabs Logo" class="cert-logo-img" />
         <span class="cert-kicker">SCTECHLABS · VERIFIED CAPSTONE CREDENTIAL</span>
         <h2>${learnerName}</h2>
         <p style="margin:0.25rem 0;color:var(--ink-500);font-size:0.86rem;">
