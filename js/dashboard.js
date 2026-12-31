@@ -123,6 +123,14 @@
       gateSubmitSignin: 'Sign in & Enter Dashboard',
       gateSubmitSignup: 'Sign up & Unlock 1 Starter Module',
       railUpgradeLabel: '★ Lifetime Pass — RM399',
+      railPersonal: 'PERSONAL & BILLING',
+      tabMessages: 'Messages',
+      tabAccount: 'Account & Billing',
+      tabAccountShort: 'Account',
+      quickCoursesLabel: 'Quick Jump',
+      notifEyebrow: 'ACTIVITY FEED',
+      notifTitle: 'Notifications',
+      markAllRead: 'Mark all read',
     },
     ms: {
       studioSub: 'Studio Pelajar',
@@ -239,6 +247,14 @@
       gateSubmitSignin: 'Log Masuk & Buka Papan Pemuka',
       gateSubmitSignup: 'Daftar & Buka 1 Modul Permulaan',
       railUpgradeLabel: '★ Pas Seumur Hidup — RM399',
+      railPersonal: 'AKAUN & BIL',
+      tabMessages: 'Mesej',
+      tabAccount: 'Akaun & Pembayaran',
+      tabAccountShort: 'Akaun',
+      quickCoursesLabel: 'Akses Pantas',
+      notifEyebrow: 'AKTIVITI TERKINI',
+      notifTitle: 'Notifikasi',
+      markAllRead: 'Tandakan semua dibaca',
     },
   };
 
@@ -329,6 +345,85 @@
         ],
       },
       overviewExpanded: false,
+      accountSubTab: 'settings',
+      activeThreadId: 'th-faculty',
+      credits: 0,
+      redeemedCodes: [],
+      prefs: { studyReminders: true, courseUpdates: true },
+      paymentMethods: [
+        { id: 'pm-fpx', type: 'FPX Online Banking', label: 'Maybank2u / CIMB Clicks (FPX)', isDefault: true },
+        { id: 'pm-tng', type: 'eWallet', label: 'Touch ’n Go eWallet', isDefault: false },
+      ],
+      purchases: [],
+      notifications: [
+        {
+          id: 'n-welcome',
+          unread: true,
+          time: 'Just now',
+          title: { en: '1 Free Starter Module Ready', ms: '1 Modul Permulaan Percuma Sedia' },
+          body: {
+            en: 'Your Gmail starter module is unlocked in the Learner Studio. Open Module 1 to begin!',
+            ms: 'Modul permulaan Gmail anda telah dibuka di Studio Pelajar. Buka Modul 1 untuk bermula!',
+          },
+          targetTab: 'courses',
+        },
+        {
+          id: 'n-rhythm',
+          unread: true,
+          time: 'Today',
+          title: { en: 'Set Your Weekly Study Rhythm', ms: 'Tetapkan Rentak Belajar Mingguan' },
+          body: {
+            en: 'Block 30 minutes twice a week in Habit Studio and export an .ics calendar reminder.',
+            ms: 'Tetapkan 30 minit dua kali seminggu di Studio Tabiat dan eksport peringatan kalendar .ics.',
+          },
+          targetTab: 'tools',
+        },
+        {
+          id: 'n-promo',
+          unread: false,
+          time: '2 days ago',
+          title: { en: 'RM399 All-Access Lifetime Pass Available', ms: 'Pas Seumur Hidup RM399 Kini Tersedia' },
+          body: {
+            en: 'Pay once to unlock all 8 bilingual courses and every future update with zero monthly fees.',
+            ms: 'Bayar sekali untuk membuka kesemua 8 kursus dwibahasa tanpa yuran bulanan.',
+          },
+          targetTab: 'account',
+        },
+      ],
+      messages: [
+        {
+          id: 'th-faculty',
+          sender: 'SmartConnect AI Faculty',
+          role: { en: 'Curriculum Mentor Team', ms: 'Pasukan Mentor Kurikulum' },
+          unread: true,
+          items: [
+            {
+              from: 'incoming',
+              time: 'Today · 09:15',
+              text: {
+                en: 'Welcome to SmartConnect Learner Studio! Start with your unlocked Module 1, bookmark key prompts in Lesson Notes, and reply here anytime you have a question about a lab.',
+                ms: 'Selamat datang ke Studio Pelajar SmartConnect! Mulakan dengan Modul 1 anda, simpan prompt penting dalam Nota Pelajaran, dan balas di sini jika ada soalan.',
+              },
+            },
+          ],
+        },
+        {
+          id: 'th-support',
+          sender: 'SmartConnect Learner Support',
+          role: { en: 'Billing & Technical Desk', ms: 'Meja Bil & Teknikal' },
+          unread: false,
+          items: [
+            {
+              from: 'incoming',
+              time: 'Yesterday',
+              text: {
+                en: 'Need help with one-time course purchases, FPX payments, or redeeming a voucher code (try WELCOME20)? Send us a message here.',
+                ms: 'Perlukan bantuan dengan bayaran sekali kursus, FPX, atau menebus baucar (cuba WELCOME20)? Hantar mesej kepada kami di sini.',
+              },
+            },
+          ],
+        },
+      ],
     };
 
     try {
@@ -379,6 +474,28 @@
       window.SCAuth.syncAccountPurchases(pilot.enrolled, pilot.hasLifetimePass);
     }
     const c = getCourseById(courseId);
+    if (c) {
+      studio.purchases.unshift({
+        id: `INV-${Date.now().toString().slice(-6)}`,
+        date: new Date().toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' }),
+        item: c.title.en,
+        amount: `RM${c.priceRM}`,
+        method: (studio.paymentMethods.find((p) => p.isDefault) || { type: 'FPX Online Banking' }).type,
+        status: 'Paid · One-Time',
+      });
+      studio.notifications.unshift({
+        id: `n-buy-${Date.now()}`,
+        unread: true,
+        time: 'Just now',
+        title: { en: `Course Unlocked: ${c.title.en}`, ms: `Kursus Dibuka: ${c.title.ms}` },
+        body: {
+          en: `One-time payment (RM${c.priceRM}) confirmed. Receipt saved in Purchase History.`,
+          ms: `Bayaran sekali (RM${c.priceRM}) disahkan. Resit disimpan dalam Sejarah Pembelian.`,
+        },
+        targetTab: 'account',
+      });
+      saveAll();
+    }
     showToast(
       pilot.lang === 'ms'
         ? `Akses penuh dibuka untuk "${c ? c.title.ms : ''}" (RM${c ? c.priceRM : ''})!`
@@ -391,6 +508,25 @@
   function unlockLifetimePass399() {
     pilot.hasLifetimePass = true;
     pilot.enrolled = COURSES.map((c) => c.id);
+    studio.purchases.unshift({
+      id: `INV-${Date.now().toString().slice(-6)}`,
+      date: new Date().toLocaleDateString('en-MY', { day: 'numeric', month: 'short', year: 'numeric' }),
+      item: 'SmartConnect All-Access Lifetime Pass (All 8 Courses)',
+      amount: 'RM399',
+      method: (studio.paymentMethods.find((p) => p.isDefault) || { type: 'FPX Online Banking' }).type,
+      status: 'Paid · Lifetime',
+    });
+    studio.notifications.unshift({
+      id: `n-life-${Date.now()}`,
+      unread: true,
+      time: 'Just now',
+      title: { en: 'RM399 All-Access Lifetime Pass Active!', ms: 'Pas Seumur Hidup RM399 Kini Aktif!' },
+      body: {
+        en: 'All 8 bilingual courses and future curriculum releases are now unlocked forever.',
+        ms: 'Kesemua 8 kursus dwibahasa dan kemas kini masa hadapan kini dibuka selamanya.',
+      },
+      targetTab: 'courses',
+    });
     saveAll();
     if (window.SCAuth) {
       window.SCAuth.syncAccountPurchases(pilot.enrolled, true);
@@ -582,8 +718,133 @@
     document.getElementById('countArchived').textContent = studio.archived.length;
     document.getElementById('countReminders').textContent = studio.reminders.length;
 
+    const unreadNotifs = (studio.notifications || []).filter((n) => n.unread).length;
+    const unreadMsgs = (studio.messages || []).filter((m) => m.unread).length;
+
+    const miniAv = document.getElementById('headerAvatarMini');
+    if (miniAv) miniAv.textContent = initials || 'SC';
+
+    const nBadge = document.getElementById('notifUnreadBadge');
+    if (nBadge) {
+      nBadge.textContent = unreadNotifs > 9 ? '9+' : unreadNotifs;
+      nBadge.classList.toggle('zero', unreadNotifs === 0);
+    }
+    const mBadge = document.getElementById('msgUnreadBadge');
+    if (mBadge) {
+      mBadge.textContent = unreadMsgs > 9 ? '9+' : unreadMsgs;
+      mBadge.classList.toggle('zero', unreadMsgs === 0);
+    }
+    const railMsg = document.getElementById('countMessages');
+    if (railMsg) railMsg.textContent = unreadMsgs;
+
+    // Show Bento Command Strip on learning views; hide on Messages / Account for focused layout
+    const bento = document.getElementById('bentoStrip');
+    if (bento) {
+      bento.hidden = studio.activeTab === 'messages' || studio.activeTab === 'account';
+    }
+
     document.querySelectorAll('.rail-item[data-tab], .mobile-bnav-item[data-tab]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.tab === studio.activeTab);
+    });
+  }
+
+  // Render Quick Jump Active Courses Popover
+  function renderQuickCoursesPopover() {
+    const pop = document.getElementById('quickCoursesPopover');
+    if (!pop) return;
+    const activeOwned = getOwnedCourses().filter((c) => !studio.archived.includes(c.id));
+    const sorted = [...activeOwned].sort(
+      (a, b) => (studio.lastAccessed[b.id] || 0) - (studio.lastAccessed[a.id] || 0)
+    );
+
+    pop.innerHTML = `
+      <div class="qp-head">
+        <strong>${pilot.lang === 'ms' ? 'Kursus Aktif Anda' : 'Your Active Courses'}</strong>
+        <span style="font-size:0.74rem;color:var(--ink-500);font-weight:700;">${sorted.length}</span>
+      </div>
+      ${sorted
+        .slice(0, 4)
+        .map((c) => {
+          const p = getCourseProgress(c);
+          const full = isCourseFullyUnlocked(c.id);
+          return `
+            <div class="qp-item" data-qp-launch="${c.id}">
+              <div class="qp-thumb"><img src="${c.image}" alt="${c.title[pilot.lang]}" /></div>
+              <div class="qp-info">
+                <strong>${c.title[pilot.lang]}</strong>
+                <div class="sc-prog-bar" style="margin-top:0.35rem;height:5px;">
+                  <div class="sc-prog-fill" style="width:${p.pct}%"></div>
+                </div>
+                <small>${
+                  p.pct > 0
+                    ? `${p.pct}% · ${pilot.lang === 'ms' ? 'Sambung' : 'Resume'}`
+                    : full
+                    ? pilot.lang === 'ms'
+                      ? 'Mula belajar →'
+                      : 'Start learning →'
+                    : pilot.lang === 'ms'
+                    ? 'Modul 1 Percuma →'
+                    : 'Module 1 Free →'
+                }</small>
+              </div>
+            </div>
+          `;
+        })
+        .join('')}
+      <div style="padding-top:0.65rem;margin-top:0.5rem;border-top:1px solid var(--border);display:flex;gap:0.5rem;">
+        <button type="button" class="sc-btn sc-btn-plum sc-btn-sm sc-btn-block" id="qpViewAllBtn">
+          ${pilot.lang === 'ms' ? 'Lihat Semua Kursus' : 'Open All Courses'}
+        </button>
+      </div>
+    `;
+
+    pop.querySelectorAll('[data-qp-launch]').forEach((item) => {
+      item.addEventListener('click', () => {
+        pop.hidden = true;
+        openCoursePlayer(item.dataset.qpLaunch);
+      });
+    });
+    const allBtn = document.getElementById('qpViewAllBtn');
+    if (allBtn) {
+      allBtn.addEventListener('click', () => {
+        pop.hidden = true;
+        switchDashboardTab('courses');
+      });
+    }
+  }
+
+  // Render Slide-Over Notifications Drawer
+  function renderNotificationsDrawer() {
+    const body = document.getElementById('notifListBody');
+    if (!body) return;
+    const list = studio.notifications || [];
+    if (list.length === 0) {
+      body.innerHTML = `<p style="color:var(--ink-500);font-size:0.86rem;">${
+        pilot.lang === 'ms' ? 'Tiada notifikasi buat masa ini.' : 'You are all caught up!'
+      }</p>`;
+      return;
+    }
+    body.innerHTML = list
+      .map(
+        (n) => `
+        <div class="notif-card ${n.unread ? 'unread' : ''}" data-notif-id="${n.id}" data-notif-tab="${n.targetTab || 'courses'}">
+          <strong>${n.title[pilot.lang] || n.title.en}</strong>
+          <p>${n.body[pilot.lang] || n.body.en}</p>
+          <small>${n.time}</small>
+        </div>
+      `
+      )
+      .join('');
+
+    body.querySelectorAll('[data-notif-id]').forEach((card) => {
+      card.addEventListener('click', () => {
+        const item = studio.notifications.find((n) => n.id === card.dataset.notifId);
+        if (item) item.unread = false;
+        saveAll();
+        closeModal('notifDrawer');
+        renderProfileAndRailCounts();
+        if (card.dataset.notifTab) switchDashboardTab(card.dataset.notifTab);
+      });
     });
   }
 
@@ -881,6 +1142,426 @@
       renderArchivedTab(panel);
     } else if (tab === 'tools') {
       renderHabitStudioTab(panel);
+    } else if (tab === 'messages') {
+      renderMessagesTab(panel);
+    } else if (tab === 'account') {
+      renderAccountTab(panel);
+    }
+  }
+
+  // Messages / Mentor Inbox Workspace Tab
+  function renderMessagesTab(panel) {
+    const threads = studio.messages || [];
+    const active = threads.find((th) => th.id === studio.activeThreadId) || threads[0];
+    if (active && active.unread) {
+      active.unread = false;
+      saveAll();
+      renderProfileAndRailCounts();
+    }
+
+    panel.innerHTML = `
+      <div class="ws-header">
+        <h2>${t('tabMessages')}</h2>
+      </div>
+      <div class="inbox-grid">
+        <div class="inbox-threads">
+          ${threads
+            .map((th) => {
+              const last = th.items[th.items.length - 1];
+              const lastText = last ? (typeof last.text === 'string' ? last.text : last.text[pilot.lang]) : '';
+              return `
+                <button type="button" class="thread-btn ${active && th.id === active.id ? 'active' : ''}" data-select-thread="${th.id}">
+                  <strong>
+                    <span>${th.sender}</span>
+                    ${th.unread ? '<span style="color:var(--coral-500);">●</span>' : ''}
+                  </strong>
+                  <small>${lastText}</small>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+
+        <div class="inbox-chat">
+          ${
+            active
+              ? `
+                <div class="chat-head">
+                  <strong>${active.sender}</strong>
+                  <small>${active.role[pilot.lang]}</small>
+                </div>
+                <div class="chat-messages" id="chatMessagesBox">
+                  ${active.items
+                    .map((m) => {
+                      const txt = typeof m.text === 'string' ? m.text : m.text[pilot.lang];
+                      return `
+                        <div class="chat-bubble ${m.from}">
+                          <div>${txt}</div>
+                          <small>${m.time}</small>
+                        </div>
+                      `;
+                    })
+                    .join('')}
+                </div>
+                <form class="chat-compose" id="chatComposeForm">
+                  <input type="text" id="chatComposeInput" required placeholder="${
+                    pilot.lang === 'ms' ? 'Tulis mesej kepada mentor atau sokongan...' : 'Write a message to faculty or support...'
+                  }" />
+                  <button type="submit" class="sc-btn sc-btn-plum sc-btn-sm">${pilot.lang === 'ms' ? 'Hantar' : 'Send'}</button>
+                </form>
+              `
+              : ''
+          }
+        </div>
+      </div>
+    `;
+
+    panel.querySelectorAll('[data-select-thread]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        studio.activeThreadId = btn.dataset.selectThread;
+        saveAll();
+        renderWorkspacePanel();
+      });
+    });
+
+    const form = document.getElementById('chatComposeForm');
+    if (form && active) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = document.getElementById('chatComposeInput').value.trim();
+        if (!val) return;
+        active.items.push({
+          from: 'outgoing',
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          text: val,
+        });
+        saveAll();
+        renderWorkspacePanel();
+        showToast(pilot.lang === 'ms' ? 'Mesej dihantar!' : 'Message sent!');
+      });
+    }
+  }
+
+  // Account & Billing Hub (Settings, Payment Methods, My Access & Plans, Credits & Vouchers, Purchase History)
+  function renderAccountTab(panel) {
+    const sub = studio.accountSubTab || 'settings';
+    const isMs = pilot.lang === 'ms';
+    const user = pilot.user || { name: 'Learner', email: '' };
+
+    const subTabsHtml = `
+      <div class="account-subtabs" role="tablist">
+        <button type="button" class="acc-subtab ${sub === 'settings' ? 'active' : ''}" data-acc-sub="settings">${isMs ? 'Tetapan Akaun' : 'Account Settings'}</button>
+        <button type="button" class="acc-subtab ${sub === 'payments' ? 'active' : ''}" data-acc-sub="payments">${isMs ? 'Kaedah Pembayaran' : 'Payment Methods'}</button>
+        <button type="button" class="acc-subtab ${sub === 'plans' ? 'active' : ''}" data-acc-sub="plans">${isMs ? 'Akses & Pelan' : 'My Access & Plans'}</button>
+        <button type="button" class="acc-subtab ${sub === 'credits' ? 'active' : ''}" data-acc-sub="credits">${isMs ? 'Kredit & Baucar' : 'Credits & Vouchers'}</button>
+        <button type="button" class="acc-subtab ${sub === 'history' ? 'active' : ''}" data-acc-sub="history">${isMs ? 'Sejarah Pembelian' : 'Purchase History'}</button>
+      </div>
+    `;
+
+    let bodyHtml = '';
+
+    if (sub === 'settings') {
+      bodyHtml = `
+        <div class="tools-grid">
+          <div class="tool-box">
+            <h3>${isMs ? 'Profil & Akaun Gmail' : 'Profile & Gmail Identity'}</h3>
+            <p>${isMs ? 'Kemaskini nama paparan dan keutamaan bahasa anda.' : 'Update your display name and bilingual preferences.'}</p>
+            <form id="accSettingsForm" class="studio-form">
+              <label>
+                <span>${isMs ? 'Nama Paparan' : 'Display Name'}</span>
+                <input type="text" id="accNameInput" value="${user.name}" required />
+              </label>
+              <label>
+                <span>${isMs ? 'Akaun Gmail Disahkan' : 'Verified Gmail Account'}</span>
+                <input type="email" value="${user.email}" readonly style="opacity:0.75;" />
+              </label>
+              <label>
+                <span>${isMs ? 'Bahasa Platform' : 'Platform Language'}</span>
+                <select id="accLangSelect">
+                  <option value="en" ${pilot.lang === 'en' ? 'selected' : ''}>English</option>
+                  <option value="ms" ${pilot.lang === 'ms' ? 'selected' : ''}>Bahasa Malaysia</option>
+                </select>
+              </label>
+              <button type="submit" class="sc-btn sc-btn-plum sc-btn-sm">${isMs ? 'Simpan Tetapan' : 'Save Settings'}</button>
+            </form>
+          </div>
+
+          <div class="tool-box">
+            <h3>${isMs ? 'Keutamaan Notifikasi' : 'Notification Preferences'}</h3>
+            <p>${isMs ? 'Kawal peringatan belajar dan pengumuman kursus.' : 'Control your study reminders and curriculum updates.'}</p>
+            <label class="check-row">
+              <input type="checkbox" id="prefStudyChk" ${studio.prefs.studyReminders ? 'checked' : ''} />
+              <span>${isMs ? 'Peringatan rentak belajar mingguan' : 'Weekly study rhythm reminders'}</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="prefUpdatesChk" ${studio.prefs.courseUpdates ? 'checked' : ''} />
+              <span>${isMs ? 'Kemas kini modul baharu & klinik projek' : 'New module releases & live project clinics'}</span>
+            </label>
+          </div>
+        </div>
+      `;
+    } else if (sub === 'payments') {
+      bodyHtml = `
+        <div class="tools-grid">
+          <div class="tool-box">
+            <h3>${isMs ? 'Kaedah Pembayaran Disimpan' : 'Saved Payment Methods'}</h3>
+            <p>${isMs ? 'Digunakan untuk pembelian sekali kursus atau Pas Seumur Hidup RM399.' : 'Used for one-time course purchases or the RM399 Lifetime Pass.'}</p>
+            ${studio.paymentMethods
+              .map(
+                (pm) => `
+                <div class="pay-method-card">
+                  <div>
+                    <strong>${pm.type} ${pm.isDefault ? '<span class="starter-pill-badge">Default</span>' : ''}</strong>
+                    <small style="display:block;color:var(--ink-500);">${pm.label}</small>
+                  </div>
+                  <div style="display:flex;gap:0.45rem;">
+                    ${!pm.isDefault ? `<button type="button" class="text-link-btn" data-set-default-pm="${pm.id}">${isMs ? 'Jadikan Utama' : 'Set Default'}</button>` : ''}
+                    ${studio.paymentMethods.length > 1 ? `<button type="button" class="text-link-btn" data-del-pm="${pm.id}">&times;</button>` : ''}
+                  </div>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+
+          <div class="tool-box">
+            <h3>${isMs ? 'Tambah Kaedah Pembayaran' : 'Add Payment Method'}</h3>
+            <p>${isMs ? 'Menyokong FPX Malaysia, Kad Debit/Kredit, dan e-Dompet.' : 'Supports Malaysian FPX, Visa/Mastercard, and local eWallets.'}</p>
+            <form id="addPayMethodForm" class="studio-form">
+              <label>
+                <span>${isMs ? 'Jenis Pembayaran' : 'Method Type'}</span>
+                <select id="newPmType">
+                  <option value="FPX Online Banking">FPX Online Banking (MY)</option>
+                  <option value="Visa / Mastercard">Visa / Mastercard</option>
+                  <option value="Touch ’n Go eWallet">Touch ’n Go eWallet</option>
+                  <option value="GrabPay">GrabPay</option>
+                </select>
+              </label>
+              <label>
+                <span>${isMs ? 'Label / 4 Digit Akhir' : 'Label / Bank or Last 4 Digits'}</span>
+                <input type="text" id="newPmLabel" required placeholder="e.g. Maybank2u or Visa •••• 4242" />
+              </label>
+              <button type="submit" class="sc-btn sc-btn-plum sc-btn-sm">${isMs ? '+ Tambah Kaedah' : '+ Add Payment Method'}</button>
+            </form>
+          </div>
+        </div>
+      `;
+    } else if (sub === 'plans') {
+      bodyHtml = `
+        <div class="tool-box">
+          <h3>${isMs ? 'Status Akses Semasa Anda' : 'Your Current Access & Plans'}</h3>
+          <p>${isMs ? 'SmartConnect menggunakan bayaran sekali sahaja — tiada yuran langganan bulanan.' : 'SmartConnect uses one-time payments only — zero recurring monthly subscriptions.'}</p>
+          <div class="credit-hero-card">
+            <div>
+              <span style="font-size:0.74rem;letter-spacing:0.1em;font-weight:800;color:#9EE7D8;">
+                ${pilot.hasLifetimePass ? 'ALL-ACCESS LIFETIME PASS' : 'ONE-TIME / STARTER ACCESS'}
+              </span>
+              <strong>${
+                pilot.hasLifetimePass
+                  ? isMs
+                    ? 'Pas Seumur Hidup Aktif ✓'
+                    : 'Lifetime Pass Active ✓'
+                  : pilot.enrolled.length > 0
+                  ? `${pilot.enrolled.length} ${isMs ? 'Kursus Dibuka Penuh' : 'Paid Course(s) Unlocked'}`
+                  : isMs
+                  ? 'Akses Permulaan · 1 Modul Percuma'
+                  : 'Starter Account · 1 Free Module'
+              }</strong>
+            </div>
+            ${
+              !pilot.hasLifetimePass
+                ? `<button type="button" class="sc-btn sc-btn-coral" id="accUpgradeLifetimeBtn">
+                     ${isMs ? 'Naik Taraf Pas Seumur Hidup — RM399' : 'Upgrade to Lifetime Pass — RM399'}
+                   </button>`
+                : ''
+            }
+          </div>
+          <p style="margin:0;font-size:0.84rem;color:var(--ink-700);">
+            ${
+              isMs
+                ? 'Setiap kursus yang dibeli pada harga masing-masing (RM79–RM129) kekal dalam akaun anda seumur hidup.'
+                : 'Every course purchased at its respective one-time price (RM79–RM129) remains unlocked in your account for life.'
+            }
+          </p>
+        </div>
+      `;
+    } else if (sub === 'credits') {
+      bodyHtml = `
+        <div class="tools-grid">
+          <div class="tool-box">
+            <h3>${isMs ? 'Baki Kredit SmartConnect' : 'SmartConnect Credits Balance'}</h3>
+            <p>${isMs ? 'Gunakan kredit atau baucar ke atas pembelian kursus atau Pas Seumur Hidup RM399.' : 'Apply credits or promotional vouchers toward any one-time course or the RM399 Lifetime Pass.'}</p>
+            <div class="credit-hero-card">
+              <div>
+                <span style="font-size:0.74rem;letter-spacing:0.1em;font-weight:800;color:#9EE7D8;">AVAILABLE BALANCE</span>
+                <strong>RM${studio.credits.toFixed(2)}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="tool-box">
+            <h3>${isMs ? 'Tebus Kod Baucar' : 'Redeem Voucher Code'}</h3>
+            <p>${isMs ? 'Cuba kod: WELCOME20 (RM20) atau SMART50 (RM50).' : 'Try promo codes: WELCOME20 (RM20 credit) or SMART50 (RM50 credit).'}</p>
+            <form id="redeemVoucherForm" class="inline-create-form">
+              <input type="text" id="voucherCodeInput" required placeholder="e.g. WELCOME20" style="text-transform:uppercase;" />
+              <button type="submit" class="sc-btn sc-btn-coral sc-btn-sm">${isMs ? 'Tebus' : 'Redeem'}</button>
+            </form>
+            ${
+              studio.redeemedCodes.length
+                ? `<p style="margin:0.85rem 0 0;font-size:0.8rem;color:var(--teal-600);font-weight:700;">${
+                    isMs ? 'Kod ditebus:' : 'Redeemed:'
+                  } ${studio.redeemedCodes.join(', ')}</p>`
+                : ''
+            }
+          </div>
+        </div>
+      `;
+    } else if (sub === 'history') {
+      bodyHtml = `
+        <div class="tool-box">
+          <h3>${isMs ? 'Sejarah Pembelian & Resit' : 'Purchase History & Receipts'}</h3>
+          <p>${isMs ? 'Rekod semua pembelian sekali kursus dan Pas Seumur Hidup anda.' : 'Records of all your one-time course purchases and Lifetime Pass upgrades.'}</p>
+          ${
+            studio.purchases.length === 0
+              ? `<p style="font-size:0.88rem;color:var(--ink-500);margin:0;">${
+                  isMs
+                    ? 'Belum ada transaksi berbayar. Anda kini menggunakan 1 modul permulaan percuma.'
+                    : 'No paid transactions yet. You are currently on your 1 free starter module.'
+                }</p>`
+              : `<div class="history-table-wrap">
+                   <table class="history-table">
+                     <thead>
+                       <tr>
+                         <th>${isMs ? 'Resit' : 'Receipt ID'}</th>
+                         <th>${isMs ? 'Tarikh' : 'Date'}</th>
+                         <th>${isMs ? 'Item' : 'Item'}</th>
+                         <th>${isMs ? 'Kaedah' : 'Method'}</th>
+                         <th>${isMs ? 'Jumlah' : 'Amount'}</th>
+                         <th>${isMs ? 'Status' : 'Status'}</th>
+                       </tr>
+                     </thead>
+                     <tbody>
+                       ${studio.purchases
+                         .map(
+                           (p) => `
+                           <tr>
+                             <td><strong>${p.id}</strong></td>
+                             <td>${p.date}</td>
+                             <td>${p.item}</td>
+                             <td>${p.method}</td>
+                             <td><strong>${p.amount}</strong></td>
+                             <td><span class="starter-pill-badge" style="background:var(--teal-100);color:var(--teal-700);border-color:transparent;">${p.status}</span></td>
+                           </tr>
+                         `
+                         )
+                         .join('')}
+                     </tbody>
+                   </table>
+                 </div>`
+          }
+        </div>
+      `;
+    }
+
+    panel.innerHTML = `
+      <div class="ws-header">
+        <h2>${t('tabAccount')}</h2>
+      </div>
+      ${subTabsHtml}
+      ${bodyHtml}
+    `;
+
+    panel.querySelectorAll('[data-acc-sub]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        studio.accountSubTab = btn.dataset.accSub;
+        saveAll();
+        renderWorkspacePanel();
+      });
+    });
+
+    const settingsForm = document.getElementById('accSettingsForm');
+    if (settingsForm) {
+      settingsForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newName = document.getElementById('accNameInput').value.trim();
+        const newLang = document.getElementById('accLangSelect').value;
+        if (newName && pilot.user) pilot.user.name = newName;
+        pilot.lang = newLang;
+        player.captionLang = newLang;
+        saveAll();
+        renderAllDashboard();
+        showToast(pilot.lang === 'ms' ? 'Tetapan akaun dikemaskini!' : 'Account settings saved!');
+      });
+    }
+    const prefStudy = document.getElementById('prefStudyChk');
+    if (prefStudy) {
+      prefStudy.addEventListener('change', () => {
+        studio.prefs.studyReminders = prefStudy.checked;
+        saveAll();
+      });
+    }
+    const prefUpd = document.getElementById('prefUpdatesChk');
+    if (prefUpd) {
+      prefUpd.addEventListener('change', () => {
+        studio.prefs.courseUpdates = prefUpd.checked;
+        saveAll();
+      });
+    }
+
+    const addPmForm = document.getElementById('addPayMethodForm');
+    if (addPmForm) {
+      addPmForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const type = document.getElementById('newPmType').value;
+        const label = document.getElementById('newPmLabel').value.trim();
+        if (!label) return;
+        studio.paymentMethods.push({ id: `pm-${Date.now()}`, type, label, isDefault: false });
+        saveAll();
+        renderWorkspacePanel();
+        showToast(isMs ? 'Kaedah pembayaran ditambah!' : 'Payment method added!');
+      });
+    }
+    panel.querySelectorAll('[data-set-default-pm]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        studio.paymentMethods.forEach((p) => (p.isDefault = p.id === btn.dataset.setDefaultPm));
+        saveAll();
+        renderWorkspacePanel();
+      });
+    });
+    panel.querySelectorAll('[data-del-pm]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        studio.paymentMethods = studio.paymentMethods.filter((p) => p.id !== btn.dataset.delPm);
+        if (!studio.paymentMethods.some((p) => p.isDefault) && studio.paymentMethods[0]) {
+          studio.paymentMethods[0].isDefault = true;
+        }
+        saveAll();
+        renderWorkspacePanel();
+      });
+    });
+
+    const accUpg = document.getElementById('accUpgradeLifetimeBtn');
+    if (accUpg) accUpg.addEventListener('click', unlockLifetimePass399);
+
+    const voucherForm = document.getElementById('redeemVoucherForm');
+    if (voucherForm) {
+      voucherForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = document.getElementById('voucherCodeInput').value.trim().toUpperCase();
+        const valid = { WELCOME20: 20, SMART50: 50 };
+        if (!valid[code]) {
+          showToast(isMs ? 'Kod baucar tidak sah. Cuba WELCOME20 atau SMART50.' : 'Invalid voucher code. Try WELCOME20 or SMART50.');
+          return;
+        }
+        if (studio.redeemedCodes.includes(code)) {
+          showToast(isMs ? 'Kod baucar ini telah ditebus.' : 'This voucher code has already been redeemed.');
+          return;
+        }
+        studio.credits += valid[code];
+        studio.redeemedCodes.push(code);
+        saveAll();
+        renderWorkspacePanel();
+        showToast(isMs ? `RM${valid[code]} kredit ditambah ke akaun anda!` : `RM${valid[code]} credit added to your account!`);
+      });
     }
   }
 
@@ -2491,8 +3172,29 @@
       enterAuthorizedStudio();
     });
 
-    // Header Quick Schedule button
+    // Header Utility Dock (Quick Jump, Notifications, Messages, Account, Schedule)
     document.getElementById('quickScheduleBtn').addEventListener('click', () => openSchedulerModal());
+    document.getElementById('quickCoursesBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const pop = document.getElementById('quickCoursesPopover');
+      const willOpen = pop.hidden;
+      if (willOpen) renderQuickCoursesPopover();
+      pop.hidden = !willOpen;
+    });
+    document.getElementById('openNotifBtn').addEventListener('click', () => {
+      renderNotificationsDrawer();
+      document.getElementById('notifDrawer').hidden = false;
+    });
+    document.getElementById('markAllNotifReadBtn').addEventListener('click', () => {
+      studio.notifications.forEach((n) => (n.unread = false));
+      saveAll();
+      renderNotificationsDrawer();
+      renderProfileAndRailCounts();
+    });
+    document.getElementById('openMsgHeaderBtn').addEventListener('click', () => switchDashboardTab('messages'));
+    document.getElementById('openAccountHeaderBtn').addEventListener('click', () => switchDashboardTab('account'));
+    document.getElementById('railProfileBox').addEventListener('click', () => switchDashboardTab('account'));
+    document.getElementById('railProfileBox').style.cursor = 'pointer';
 
     // Event delegation inside workspacePanel for course cards, ratings, dropdown menus
     document.getElementById('workspacePanel').addEventListener('click', (e) => {
@@ -2562,13 +3264,17 @@
       }
     });
 
-    // Click anywhere outside closes card dropdowns & progress popover
+    // Click anywhere outside closes card dropdowns, quick jump & progress popover
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.card-menu-wrap')) {
         document.querySelectorAll('.card-dropdown').forEach((el) => (el.hidden = true));
       }
       if (!e.target.closest('.pt-progress-wrap')) {
         document.getElementById('ptProgressPopover').hidden = true;
+      }
+      if (!e.target.closest('.util-pop-wrap')) {
+        const qp = document.getElementById('quickCoursesPopover');
+        if (qp) qp.hidden = true;
       }
     });
 
@@ -2750,7 +3456,7 @@
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        ['ratingModal', 'listModal', 'schedulerModal', 'shareModal', 'certModal'].forEach(closeModal);
+        ['ratingModal', 'listModal', 'schedulerModal', 'shareModal', 'certModal', 'notifDrawer'].forEach(closeModal);
       }
     });
   }

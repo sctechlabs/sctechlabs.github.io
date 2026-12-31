@@ -39,6 +39,7 @@
   let state = loadState();
   let activeModalCourseId = null;
   let activeLessonIndex = 0;
+  let activeModalTab = 'syllabus'; // 'syllabus' | 'outcomes' | 'details'
   let playerLang = state.lang;
   let authMode = 'signin'; // 'signin' | 'signup'
 
@@ -316,12 +317,13 @@
     document.getElementById('cartCountBadge').textContent = state.cart.length;
   }
 
-  // Course Detail & Bilingual Lesson Player Modal
+  // Course Detail & Professional Bilingual Preview & Syllabus Modal
   function openCourseModal(courseId) {
     const course = COURSES.find((c) => c.id === courseId);
     if (!course) return;
     activeModalCourseId = courseId;
     activeLessonIndex = 0;
+    activeModalTab = 'syllabus';
     playerLang = state.lang;
     renderCourseModal();
     document.getElementById('courseModal').hidden = false;
@@ -331,110 +333,319 @@
     const course = COURSES.find((c) => c.id === activeModalCourseId);
     if (!course) return;
 
+    const details =
+      typeof window.getCourseStudioData === 'function'
+        ? window.getCourseStudioData(course)
+        : null;
+    const flatLessons = [];
+    if (details && details.sections) {
+      details.sections.forEach((sec) => {
+        sec.lessons.forEach((les) => {
+          flatLessons.push({ ...les, sectionTitle: sec.title });
+        });
+      });
+    } else {
+      course.modules.forEach((m, i) => {
+        flatLessons.push({
+          id: m.id,
+          durationMin: parseInt(m.duration, 10) || 15,
+          type: i === course.modules.length - 1 ? 'capstone' : 'video',
+          title: m.title,
+          script: m.script,
+          actionTip: m.actionTip,
+          sectionTitle: { en: 'Curriculum', ms: 'Kurikulum' },
+        });
+      });
+    }
+
     const unlocked = isCourseUnlocked(course.id);
     const inCart = state.cart.includes(course.id);
     const completed = state.completedLessons[course.id] || [];
-    const activeMod = course.modules[activeLessonIndex] || course.modules[0];
+    const activeMod = flatLessons[activeLessonIndex] || flatLessons[0];
     const isModDone = completed.includes(activeMod.id);
-    const canViewMod = unlocked || activeMod.freePreview;
+    const canViewMod = unlocked || activeLessonIndex === 0;
+    const isMs = state.lang === 'ms';
+    const totalMins = flatLessons.reduce((sum, l) => sum + (l.durationMin || 12), 0);
+    const durFormatted =
+      totalMins >= 60 ? `${Math.floor(totalMins / 60)}h ${totalMins % 60}m` : `${totalMins} min`;
 
     const body = document.getElementById('courseModalBody');
     body.innerHTML = `
-      <div class="cm-header">
-        <div class="cm-thumb">
+      <div class="cm-pro-hero">
+        <div class="cm-pro-media">
           <img src="${course.image}" alt="${course.title[state.lang]}" />
-        </div>
-        <div>
-          <div class="cm-badges">
+          <div class="cm-media-overlay">
             <span class="pill-stage ${course.stage}">${getStageLabel(course.stage)}</span>
-            <span class="pill-origin ${course.origin}">${course.origin === 'original' ? t('cardOriginalBadge') : t('cardPartnerBadge')}</span>
             <span class="showcase-lang-tag">EN · BM</span>
           </div>
+        </div>
+        <div class="cm-pro-info">
+          <div class="cm-pro-kicker">
+            <span>${course.origin === 'original' ? t('cardOriginalBadge') : t('cardPartnerBadge')}</span>
+            <span>·</span>
+            <span>${course.level === 'beginner' ? (isMs ? 'Tahap Asas' : 'Beginner Friendly') : (isMs ? 'Pertengahan' : 'Intermediate')}</span>
+            <span>·</span>
+            <span>★ ${course.rating.toFixed(1)} (${course.reviews})</span>
+          </div>
           <h2 class="cm-title">${course.title[state.lang]}</h2>
-          <p class="cm-summary">${course.summary[state.lang]}</p>
-          <div class="deliverable-box">
-            <span>${t('modalDeliverable')}</span>
-            <strong>${course.projectDeliverable[state.lang]}</strong>
+          <p class="cm-summary">${details ? details.headline[state.lang] : course.summary[state.lang]}</p>
+
+          <div class="cm-quick-stats">
+            <div><strong>${flatLessons.length}</strong><span>${isMs ? 'Modul' : 'Lessons'}</span></div>
+            <div><strong>${durFormatted}</strong><span>${isMs ? 'Tempoh' : 'Duration'}</span></div>
+            <div><strong>${details ? details.students.toLocaleString() : course.reviews * 12}</strong><span>${isMs ? 'Pelajar' : 'Learners'}</span></div>
+            <div><strong>RM${course.priceRM}</strong><span>${isMs ? 'Bayar Sekali' : 'One-Time'}</span></div>
           </div>
-          ${
-            unlocked
-              ? `<span class="showcase-badge">${state.lang === 'ms' ? 'Akses Seumur Hidup Aktif ✓' : 'Lifetime Access Unlocked ✓'}</span>`
-              : `<div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
-                  <button type="button" class="btn btn-primary" id="modalAddSingleBtn">
-                    ${inCart ? t('cardInCart') + ' ✓' : `${t('cardAddCart')} — RM${course.priceRM}`}
-                  </button>
-                  <button type="button" class="btn btn-coral" id="modalAddLifetimeBtn">
-                    ${state.lang === 'ms' ? 'Pas Seumur Hidup — RM399' : 'Lifetime Pass — RM399'}
-                  </button>
-                </div>`
-          }
+
+          <div class="cm-cta-bar">
+            ${
+              unlocked
+                ? `<a href="dashboard.html#course/${course.id}" class="btn btn-teal">${isMs ? 'Buka di Studio Pelajar →' : 'Open in Learner Studio →'}</a>`
+                : `<button type="button" class="btn btn-primary" id="modalAddSingleBtn">
+                     ${inCart ? t('cardInCart') + ' ✓' : `${t('cardAddCart')} — RM${course.priceRM}`}
+                   </button>
+                   <button type="button" class="btn btn-coral" id="modalAddLifetimeBtn">
+                     ${isMs ? 'Pas Seumur Hidup — RM399' : 'Lifetime Pass — RM399'}
+                   </button>
+                   <button type="button" class="btn btn-outline" id="modalTryGmailBtn">
+                     ${isMs ? 'Cuba Modul 1 Percuma (Gmail)' : 'Try Module 1 Free (Gmail)'}
+                   </button>`
+            }
+          </div>
         </div>
       </div>
 
-      <div class="lesson-player-box">
-        <div class="lp-topbar">
-          <div>
-            <strong>${t('modalCurriculum')}</strong>
-            <div style="font-size:0.78rem;opacity:0.75;">${t('modalPreviewHint')}</div>
-          </div>
-          <div style="display:flex;align-items:center;gap:0.5rem;">
-            <span style="font-size:0.78rem;opacity:0.85;">${t('modalCaptionLang')}</span>
-            <div class="lp-lang-pills">
-              <button type="button" class="lp-lang-btn ${playerLang === 'en' ? 'active' : ''}" data-player-lang="en">English</button>
-              <button type="button" class="lp-lang-btn ${playerLang === 'ms' ? 'active' : ''}" data-player-lang="ms">Bahasa Malaysia</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="lp-screen">
-          ${
-            canViewMod
-              ? `
-                <h4>${activeMod.title[playerLang]} · ${activeMod.duration}</h4>
-                <p>${activeMod.script[playerLang]}</p>
-                <div class="lp-action-tip">${activeMod.actionTip[playerLang]}</div>
-                <button type="button" class="btn btn-sm ${isModDone ? 'btn-teal' : 'btn-coral'}" id="toggleLessonDoneBtn">
-                  ${isModDone ? t('modalCompleted') : t('modalMarkComplete')}
-                </button>
-              `
-              : `
-                <h4>🔒 ${activeMod.title[playerLang]}</h4>
-                <p>${t('modalEnrollPrompt')}</p>
-                <button type="button" class="btn btn-sm btn-coral" id="unlockFromPlayerBtn">
-                  ${state.lang === 'ms' ? 'Buka dengan Pas Seumur Hidup RM399' : 'Unlock with RM399 Lifetime Pass'}
-                </button>
-              `
-          }
-        </div>
+      <!-- Professional Modal Navigation Tabs -->
+      <div class="cm-tabs" role="tablist">
+        <button type="button" class="cm-tab ${activeModalTab === 'syllabus' ? 'active' : ''}" data-cm-tab="syllabus">
+          ${isMs ? 'Silibus & Pratonton Modul 1' : 'Syllabus & Module 1 Preview'}
+        </button>
+        <button type="button" class="cm-tab ${activeModalTab === 'outcomes' ? 'active' : ''}" data-cm-tab="outcomes">
+          ${isMs ? 'Hasil Pembelajaran & Projek' : 'What You’ll Build & Learn'}
+        </button>
+        <button type="button" class="cm-tab ${activeModalTab === 'details' ? 'active' : ''}" data-cm-tab="details">
+          ${isMs ? 'Butiran Kursus & Ulasan' : 'Course Specs & Reviews'}
+        </button>
       </div>
 
-      <div class="lesson-list">
-        ${course.modules
-          .map((mod, idx) => {
-            const done = completed.includes(mod.id);
-            const active = idx === activeLessonIndex;
-            return `
-              <button type="button" class="lesson-row ${active ? 'active' : ''}" data-lesson-idx="${idx}">
-                <span class="lesson-row-left">
-                  <span class="lesson-status-dot ${done ? 'done' : ''}">${done ? '✓' : idx + 1}</span>
-                  <span>
-                    <strong>${mod.title[playerLang]}</strong>
-                    <div style="font-size:0.78rem;color:var(--ink-500);">${mod.duration}</div>
-                  </span>
-                </span>
+      ${
+        activeModalTab === 'syllabus'
+          ? `
+            <div class="lesson-player-box">
+              <div class="lp-topbar">
+                <div>
+                  <strong>${isMs ? 'Pratonton Interaktif Dwibahasa' : 'Interactive Bilingual Lesson Preview'}</strong>
+                  <div style="font-size:0.78rem;opacity:0.78;">${activeMod.sectionTitle[playerLang]} · ${activeMod.durationMin} min</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.5rem;">
+                  <span style="font-size:0.76rem;opacity:0.85;">${t('modalCaptionLang')}</span>
+                  <div class="lp-lang-pills">
+                    <button type="button" class="lp-lang-btn ${playerLang === 'en' ? 'active' : ''}" data-player-lang="en">EN</button>
+                    <button type="button" class="lp-lang-btn ${playerLang === 'ms' ? 'active' : ''}" data-player-lang="ms">BM</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lp-screen">
                 ${
-                  mod.freePreview && !unlocked
-                    ? `<span class="lesson-tag-free">${state.lang === 'ms' ? 'Pratonton Percuma' : 'Free Preview'}</span>`
-                    : unlocked
-                    ? `<span class="lesson-tag-free">${done ? '✓' : 'Play'}</span>`
-                    : `<span style="font-size:0.82rem;">🔒</span>`
+                  canViewMod
+                    ? `
+                      <div class="lp-free-badge">${unlocked ? (isMs ? 'AKSES PENUH AKTIF' : 'FULL ACCESS UNLOCKED') : (isMs ? 'PRATONTON MODUL 1 PERCUMA' : 'FREE MODULE 1 PREVIEW')}</div>
+                      <h4>${activeMod.title[playerLang]}</h4>
+                      <p>${activeMod.script[playerLang]}</p>
+                      <div class="lp-action-tip">${activeMod.actionTip[playerLang]}</div>
+                      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;">
+                        <button type="button" class="btn btn-sm ${isModDone ? 'btn-teal' : 'btn-coral'}" id="toggleLessonDoneBtn">
+                          ${isModDone ? t('modalCompleted') : t('modalMarkComplete')}
+                        </button>
+                        ${
+                          !unlocked
+                            ? `<button type="button" class="btn btn-sm btn-ghost-light" id="lpStartGmailBtn">
+                                 ${isMs ? 'Buka di Studio dengan Gmail →' : 'Open Full Module 1 in Studio →'}
+                               </button>`
+                            : ''
+                        }
+                      </div>
+                    `
+                    : `
+                      <h4>🔒 ${activeMod.title[playerLang]}</h4>
+                      <p>${
+                        isMs
+                          ? `Modul ini adalah sebahagian daripada kursus penuh. Buat bayaran sekali RM${course.priceRM} untuk kursus ini atau buka semua 8 kursus dengan Pas Seumur Hidup RM399.`
+                          : `This lesson is part of the full course. Pay RM${course.priceRM} once for lifetime access to this course, or unlock all 8 courses with the RM399 Lifetime Pass.`
+                      }</p>
+                      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-sm btn-teal" id="unlockSingleFromPlayerBtn">
+                          ${isMs ? `Tambah Kursus — RM${course.priceRM}` : `Add Course — RM${course.priceRM}`}
+                        </button>
+                        <button type="button" class="btn btn-sm btn-coral" id="unlockFromPlayerBtn">
+                          ${isMs ? 'Pas Seumur Hidup — RM399' : 'Lifetime Pass — RM399'}
+                        </button>
+                      </div>
+                    `
                 }
-              </button>
-            `;
-          })
-          .join('')}
-      </div>
+              </div>
+            </div>
+
+            <div class="cm-syllabus-sections">
+              ${
+                details && details.sections
+                  ? (() => {
+                      let globalIdx = 0;
+                      return details.sections
+                        .map((sec) => {
+                          const secMins = sec.lessons.reduce((s, l) => s + (l.durationMin || 12), 0);
+                          const rowsHtml = sec.lessons
+                            .map((les) => {
+                              const idx = globalIdx++;
+                              const done = completed.includes(les.id);
+                              const active = idx === activeLessonIndex;
+                              const isFree = idx === 0 && !unlocked;
+                              const typeBadge = {
+                                video: 'Video',
+                                lab: isMs ? 'Makmal' : 'Hands-On Lab',
+                                roleplay: isMs ? 'Simulasi' : 'Role Play',
+                                capstone: isMs ? 'Projek Akhir' : 'Capstone',
+                              }[les.type || 'video'];
+                              return `
+                                <button type="button" class="lesson-row ${active ? 'active' : ''}" data-lesson-idx="${idx}">
+                                  <span class="lesson-row-left">
+                                    <span class="lesson-status-dot ${done ? 'done' : ''}">${done ? '✓' : idx + 1}</span>
+                                    <span>
+                                      <strong>${les.title[playerLang]}</strong>
+                                      <div class="cm-lesson-meta">
+                                        <span class="cm-type-pill ${les.type || 'video'}">${typeBadge}</span>
+                                        <span>${les.durationMin} min</span>
+                                      </div>
+                                    </span>
+                                  </span>
+                                  ${
+                                    isFree
+                                      ? `<span class="lesson-tag-free">${isMs ? 'Pratonton Percuma' : 'Free Preview'}</span>`
+                                      : unlocked
+                                      ? `<span class="lesson-tag-free">${done ? '✓' : (isMs ? 'Buka' : 'Play')}</span>`
+                                      : `<span class="cm-lock-pill">🔒</span>`
+                                  }
+                                </button>
+                              `;
+                            })
+                            .join('');
+
+                          return `
+                            <div class="cm-sec-block">
+                              <div class="cm-sec-header">
+                                <div>
+                                  <strong>${sec.title[state.lang]}</strong>
+                                  ${sec.tag ? `<span class="cm-sec-badge">${sec.tag[state.lang]}</span>` : ''}
+                                </div>
+                                <span class="cm-sec-meta">${sec.lessons.length} ${isMs ? 'pelajaran' : 'lessons'} · ${secMins} min</span>
+                              </div>
+                              <div class="lesson-list">${rowsHtml}</div>
+                            </div>
+                          `;
+                        })
+                        .join('');
+                    })()
+                  : ''
+              }
+            </div>
+          `
+          : activeModalTab === 'outcomes'
+          ? `
+            <div class="cm-pro-panel">
+              <div class="cm-capstone-callout">
+                <span class="cm-cap-kicker">${t('modalDeliverable')}</span>
+                <h4>${course.projectDeliverable[state.lang]}</h4>
+                <p>${
+                  isMs
+                    ? 'Anda akan menyiapkan projek sebenar ini langkah demi langkah sepanjang kursus untuk portfolio atau perniagaan anda.'
+                    : 'You will build and ship this real-world deliverable step-by-step throughout the course for your portfolio or business.'
+                }</p>
+              </div>
+
+              ${
+                details
+                  ? `
+                    <div class="cm-outcomes-grid">
+                      <div class="cm-info-card">
+                        <h4>${isMs ? 'Apa yang Akan Anda Kuasai' : 'What You’ll Learn'}</h4>
+                        <ul class="cm-check-list">
+                          ${details.whatYouLearn[state.lang].map((item) => `<li>${item}</li>`).join('')}
+                        </ul>
+                      </div>
+                      <div class="cm-info-card">
+                        <h4>${isMs ? 'Siapa yang Sesuai Menyertai' : 'Who This Course Is For'}</h4>
+                        <ul class="cm-check-list">
+                          ${details.audience[state.lang].map((item) => `<li>${item}</li>`).join('')}
+                        </ul>
+                        <h4 style="margin-top:1.1rem;">${isMs ? 'Keperluan & Prasyarat' : 'Requirements'}</h4>
+                        <ul class="cm-check-list">
+                          ${details.prerequisites[state.lang].map((item) => `<li>${item}</li>`).join('')}
+                        </ul>
+                      </div>
+                    </div>
+                  `
+                  : ''
+              }
+            </div>
+          `
+          : `
+            <div class="cm-pro-panel">
+              <div class="cm-outcomes-grid">
+                <div class="cm-info-card">
+                  <h4>${isMs ? 'Spesifikasi Kursus' : 'Course Specifications'}</h4>
+                  <div class="cm-spec-list">
+                    <div class="cm-spec-row"><span>${isMs ? 'Tahap Kemahiran' : 'Skill Level'}</span><strong>${course.level === 'beginner' ? (isMs ? 'Asas' : 'Beginner') : (isMs ? 'Pertengahan' : 'Intermediate')}</strong></div>
+                    <div class="cm-spec-row"><span>${isMs ? 'Bahasa & Kapsyen' : 'Languages & Captions'}</span><strong>English & Bahasa Malaysia</strong></div>
+                    <div class="cm-spec-row"><span>${isMs ? 'Jumlah Pelajaran' : 'Total Modules'}</span><strong>${flatLessons.length} (${durFormatted})</strong></div>
+                    <div class="cm-spec-row"><span>${isMs ? 'Model Akses' : 'Access Model'}</span><strong>${isMs ? 'Bayaran Sekali · Seumur Hidup' : 'One-Time Payment · Lifetime'}</strong></div>
+                    <div class="cm-spec-row"><span>${isMs ? 'Pensijilan' : 'Credential'}</span><strong>${isMs ? 'Sijil Projek Disahkan' : 'Verified Capstone Certificate'}</strong></div>
+                    <div class="cm-spec-row"><span>${isMs ? 'Kemas Kini Terakhir' : 'Last Updated'}</span><strong>${details ? details.lastUpdated[state.lang] : '2026'}</strong></div>
+                  </div>
+                </div>
+
+                <div class="cm-info-card">
+                  <h4>${isMs ? 'Pasukan Pengajar' : 'Course Faculty'}</h4>
+                  <p style="margin:0 0 0.3rem;"><strong style="color:var(--plum-900);">${course.instructor.name}</strong></p>
+                  <p style="margin:0 0 0.7rem;font-size:0.8rem;color:var(--teal-600);font-weight:700;">${isMs ? course.instructor.roleMs : course.instructor.roleEn}</p>
+                  <p style="margin:0;font-size:0.86rem;color:var(--ink-700);">${details ? details.instructorBio[state.lang] : ''}</p>
+                </div>
+              </div>
+
+              ${
+                details && details.sampleReviews && details.sampleReviews.length
+                  ? `
+                    <div class="cm-reviews-wrap">
+                      <h4>${isMs ? 'Ulasan Pelajar Disahkan' : 'Verified Learner Reviews'}</h4>
+                      ${details.sampleReviews
+                        .map(
+                          (rev) => `
+                          <div class="cm-review-item">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;">
+                              <strong>${rev.name} <small style="font-weight:600;color:var(--ink-500);">· ${rev.role}</small></strong>
+                              <span style="color:var(--gold-500);">${'★'.repeat(rev.rating)}</span>
+                            </div>
+                            <p style="margin:0;font-size:0.86rem;color:var(--ink-700);">${rev.text[state.lang] || rev.text.en}</p>
+                          </div>
+                        `
+                        )
+                        .join('')}
+                    </div>
+                  `
+                  : ''
+              }
+            </div>
+          `
+      }
     `;
+
+    // Bind modal tabs
+    body.querySelectorAll('[data-cm-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeModalTab = btn.dataset.cmTab;
+        renderCourseModal();
+      });
+    });
 
     // Bind inside modal
     body.querySelectorAll('[data-player-lang]').forEach((btn) => {
@@ -472,6 +683,21 @@
       });
     }
 
+    const tryGmail = () => {
+      closeModal('courseModal');
+      if (state.user) {
+        window.location.href = `dashboard.html#course/${course.id}`;
+      } else {
+        openAuthModal('signup');
+        const sel = document.getElementById('authStarterCourse');
+        if (sel) sel.value = course.id;
+      }
+    };
+    const tryGmailBtn = document.getElementById('modalTryGmailBtn');
+    if (tryGmailBtn) tryGmailBtn.addEventListener('click', tryGmail);
+    const lpGmailBtn = document.getElementById('lpStartGmailBtn');
+    if (lpGmailBtn) lpGmailBtn.addEventListener('click', tryGmail);
+
     const addSingle = document.getElementById('modalAddSingleBtn');
     if (addSingle) {
       addSingle.addEventListener('click', () => {
@@ -482,6 +708,15 @@
           addToCart(course.id);
           renderCourseModal();
         }
+      });
+    }
+
+    const unlockSinglePlayer = document.getElementById('unlockSingleFromPlayerBtn');
+    if (unlockSinglePlayer) {
+      unlockSinglePlayer.addEventListener('click', () => {
+        addToCart(course.id);
+        closeModal('courseModal');
+        openCart();
       });
     }
 
