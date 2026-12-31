@@ -104,13 +104,18 @@
 
     <!-- Mobile drawer -->
     <div class="mobile-nav" id="mobileNav" hidden>
+      <div class="mobile-search-wrap">
+        <input type="search" id="mobileSearchInput" placeholder="Search AI, agents, GitHub, startup..." data-i18n-placeholder="searchPlaceholder" aria-label="Search courses" />
+      </div>
       <a href="#catalog" data-i18n="navExplore">Explore Courses</a>
       <a href="#journey" data-i18n="navJourney">Learn → Build → Launch</a>
       <a href="#pricing" data-i18n="navPricing">Lifetime Pass</a>
-      <button type="button" class="mobile-auth-link" id="mobileSignInBtn" data-i18n="login">Sign in</button>
-      <button type="button" class="mobile-auth-link accent" id="mobileSignUpBtn" data-i18n="signup">Sign up</button>
-      <a href="dashboard.html" id="mobileDashboardLink" data-i18n="navDashboard" hidden>Dashboard</a>
-      <button type="button" class="mobile-auth-link" id="mobileSignOutBtn" data-i18n="signout" hidden>Sign out</button>
+      <div class="mobile-auth-actions">
+        <button type="button" class="btn btn-outline btn-block" id="mobileSignInBtn" data-i18n="login">Sign in</button>
+        <button type="button" class="btn btn-primary btn-block" id="mobileSignUpBtn" data-i18n="signup">Sign up</button>
+        <a href="dashboard.html" class="btn btn-coral btn-block" id="mobileDashboardLink" data-i18n="navDashboard" hidden>Dashboard</a>
+        <button type="button" class="btn btn-outline btn-block" id="mobileSignOutBtn" data-i18n="signout" hidden>Sign out</button>
+      </div>
     </div>
   </header>
 

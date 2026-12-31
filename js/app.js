@@ -937,11 +937,33 @@
       });
     });
 
-    // Global Search
+    // Global Search (desktop + mobile sync)
     const searchInput = document.getElementById('globalSearch');
+    const mobileSearchInput = document.getElementById('mobileSearchInput');
     searchInput.addEventListener('input', (e) => {
       state.search = e.target.value;
+      if (mobileSearchInput) mobileSearchInput.value = state.search;
       renderCatalog();
+    });
+    if (mobileSearchInput) {
+      mobileSearchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        searchInput.value = state.search;
+        renderCatalog();
+      });
+      mobileSearchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          document.getElementById('mobileNav').hidden = true;
+          document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+
+    // Close mobile nav automatically when tapping any nav link inside it
+    document.querySelectorAll('#mobileNav a').forEach((link) => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobileNav').hidden = true;
+      });
     });
 
     // Track Pills

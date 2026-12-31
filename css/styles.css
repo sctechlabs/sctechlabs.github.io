@@ -46,6 +46,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -55,6 +56,7 @@ body {
   background: var(--white);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 img {
@@ -1984,6 +1986,31 @@ button, input, select {
   to { opacity: 1; transform: translateY(0); }
 }
 
+.mobile-search-wrap {
+  padding: 0.4rem 0 0.7rem;
+}
+.mobile-search-wrap input {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--plum-50);
+  font-size: 16px;
+  color: var(--ink-900);
+  outline: none;
+}
+.mobile-search-wrap input:focus {
+  border-color: var(--plum-700);
+  background: var(--white);
+}
+.mobile-auth-actions {
+  display: grid;
+  gap: 0.55rem;
+  padding-top: 0.75rem;
+  margin-top: 0.4rem;
+  border-top: 1px solid var(--border);
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1060px) {
   .nav-links { display: none; }
@@ -2006,6 +2033,9 @@ button, input, select {
 }
 
 @media (max-width: 720px) {
+  .container {
+    width: calc(100% - 1.5rem);
+  }
   .nav-search { display: none; }
   .learning-btn .btn-label { display: none; }
   .hero-proof,
@@ -2016,7 +2046,155 @@ button, input, select {
     grid-template-columns: 1fr;
   }
   .announce-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0;
+    font-size: 0.78rem;
+  }
+  .announce-cta {
+    display: none;
+  }
+  .section {
+    padding: 3rem 0;
+  }
+  .hero {
+    padding: 2.3rem 0 2.8rem;
+  }
+  .hero-title {
+    font-size: clamp(1.85rem, 7.2vw, 2.35rem);
+  }
+  .hero-subtitle {
+    font-size: 0.96rem;
+  }
+  .hero-ctas {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+  }
+  .hero-ctas .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+  .hero-proof {
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+  }
+  .showcase-card {
+    padding: 1.15rem;
+  }
+  /* Horizontal swipeable track tabs on phones */
+  .track-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.35rem;
+    margin-inline: -0.75rem;
+    padding-inline: 0.75rem;
+  }
+  .track-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .track-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  .filter-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+  .filter-controls select:last-child {
+    grid-column: 1 / -1;
+  }
+  .filter-controls select {
+    width: 100%;
+    min-height: 42px;
+    font-size: 0.86rem;
+  }
+  .course-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+  .founder-card,
+  .roadmap-card,
+  .pricing-card {
+    padding: 1.35rem 1.2rem;
+  }
+  .modal-backdrop {
+    padding: 0.65rem;
+    align-items: flex-end;
+  }
+  .modal-dialog {
+    padding: 1.35rem 1.15rem 1.5rem;
+    border-radius: 20px;
+    max-height: 92dvh;
+  }
+  .drawer-panel,
+  .drawer-panel.drawer-wide {
+    width: 100%;
+    max-width: 100%;
+  }
+  .stack-form input,
+  .stack-form select {
+    font-size: 16px;
+  }
+  .toast-stack {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.85rem;
+  }
+  .toast {
+    max-width: none;
+  }
+}
+
+/* Narrow Phone View (360px - 560px): Keep navbar 100% single-row with zero overflow */
+@media (max-width: 560px) {
+  .nav-inner {
+    gap: 0.5rem;
+    padding: 0.6rem 0;
+  }
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+  .brand-text strong {
+    font-size: 1rem;
+  }
+  .brand-text small {
+    font-size: 0.62rem;
+  }
+  .nav-actions {
+    margin-left: auto;
+    gap: 0.4rem;
+  }
+  #guestAuthGroup,
+  #signOutNavBtn {
+    display: none !important;
+  }
+  .lang-switch {
+    padding: 2px 3px 2px 6px;
+  }
+  .lang-globe {
+    width: 13px;
+    height: 13px;
+  }
+  .lang-btn {
+    padding: 0.2rem 0.48rem;
+    font-size: 0.7rem;
+  }
+  .card-actions {
+    flex-direction: column;
+  }
+  .card-actions .btn {
+    width: 100%;
+    min-height: 44px;
   }
 }

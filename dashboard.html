@@ -251,6 +251,30 @@
         <!-- Dynamically rendered per tab: courses, lists, wishlist, certifications, archived, tools -->
       </section>
     </main>
+
+    <!-- Native-Style Mobile Bottom Tab Bar (visible <= 860px) -->
+    <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Mobile studio navigation">
+      <button type="button" class="mobile-bnav-item active" data-tab="courses">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span data-d-i18n="tabAllCourses">Courses</span>
+      </button>
+      <button type="button" class="mobile-bnav-item" data-tab="lists">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h12M4 18h8"/><circle cx="19" cy="17" r="2.5"/></svg>
+        <span data-d-i18n="tabLists">Collections</span>
+      </button>
+      <button type="button" class="mobile-bnav-item" data-tab="wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span data-d-i18n="tabWishlist">Saved</span>
+      </button>
+      <button type="button" class="mobile-bnav-item" data-tab="tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span data-d-i18n="tabTools">Habits</span>
+      </button>
+      <button type="button" class="mobile-bnav-item" id="bottomNavMoreBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span>Menu</span>
+      </button>
+    </nav>
   </div>
 
   <!-- =========================================================

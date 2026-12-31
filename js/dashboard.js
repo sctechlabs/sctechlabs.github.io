@@ -582,7 +582,7 @@
     document.getElementById('countArchived').textContent = studio.archived.length;
     document.getElementById('countReminders').textContent = studio.reminders.length;
 
-    document.querySelectorAll('.rail-item[data-tab]').forEach((btn) => {
+    document.querySelectorAll('.rail-item[data-tab], .mobile-bnav-item[data-tab]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.tab === studio.activeTab);
     });
   }
@@ -2421,16 +2421,19 @@
   // WIRE EVENTS & BOOT
   // =====================================================================
   function initEvents() {
-    // Mobile rail toggle
-    document.getElementById('openMobileRailBtn').addEventListener('click', () => {
+    // Mobile rail toggle (top bar + bottom nav More button)
+    const openMobileRail = () => {
       document.getElementById('studioRail').classList.add('open');
       document.getElementById('railBackdrop').hidden = false;
-    });
+    };
+    document.getElementById('openMobileRailBtn').addEventListener('click', openMobileRail);
+    const moreBtn = document.getElementById('bottomNavMoreBtn');
+    if (moreBtn) moreBtn.addEventListener('click', openMobileRail);
     document.getElementById('closeMobileRailBtn').addEventListener('click', closeMobileRail);
     document.getElementById('railBackdrop').addEventListener('click', closeMobileRail);
 
-    // Rail tab switching
-    document.querySelectorAll('.rail-item[data-tab]').forEach((btn) => {
+    // Rail & mobile bottom nav tab switching
+    document.querySelectorAll('.rail-item[data-tab], .mobile-bnav-item[data-tab]').forEach((btn) => {
       btn.addEventListener('click', () => switchDashboardTab(btn.dataset.tab));
     });
 

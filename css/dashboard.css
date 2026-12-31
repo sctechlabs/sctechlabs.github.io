@@ -48,6 +48,10 @@
   box-sizing: border-box;
 }
 
+html {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -55,6 +59,7 @@ body {
   color: var(--ink-900);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 a { color: inherit; text-decoration: none; }
@@ -2509,6 +2514,11 @@ img { max-width: 100%; display: block; }
   max-width: 340px;
 }
 
+/* Mobile Bottom Tab Bar (Desktop hidden) */
+.mobile-bottom-nav {
+  display: none;
+}
+
 /* =====================================================================
    RESPONSIVE BREAKPOINTS
    ===================================================================== */
@@ -2518,12 +2528,22 @@ img { max-width: 100%; display: block; }
   .overview-asymmetric {
     grid-template-columns: 1fr;
   }
+  /* Show Lesson Theater FIRST on tablets & phones, Syllabus directly underneath */
   .player-layout {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+    padding: 1rem 1rem 2.5rem;
+  }
+  .player-stage-column {
+    order: 1;
+    width: 100%;
   }
   .syllabus-rail {
+    order: 2;
     position: static;
-    max-height: 440px;
+    width: 100%;
+    max-height: none;
   }
 }
 
@@ -2537,10 +2557,11 @@ img { max-width: 100%; display: block; }
     justify-content: space-between;
     background: var(--plum-950);
     color: #fff;
-    padding: 0.75rem 1rem;
+    padding: 0.7rem 1rem;
     position: sticky;
     top: 0;
     z-index: 70;
+    box-shadow: 0 3px 14px rgba(20, 6, 32, 0.22);
   }
   .rail-toggle-btn {
     background: rgba(255,255,255,0.12);
@@ -2562,19 +2583,295 @@ img { max-width: 100%; display: block; }
     left: 0;
     top: 0;
     bottom: 0;
-    width: 280px;
+    width: 286px;
+    max-width: 86vw;
     transform: translateX(-105%);
     transition: transform 0.24s ease;
   }
   .studio-rail.open { transform: translateX(0); }
   .rail-close-mobile { display: inline-grid; place-items: center; }
 
-  .studio-main { padding: 1.25rem 1rem 3rem; }
-  .resume-spotlight { grid-template-columns: 1fr; }
-  .resume-thumb { width: 100%; height: 150px; }
-  .theater-screen { padding: 1.2rem 1.2rem; min-height: 360px; }
+  /* Sticky App-Like Bottom Tab Bar for Phones */
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 0.4rem 0.25rem calc(0.45rem + env(safe-area-inset-bottom));
+    z-index: 75;
+    box-shadow: 0 -6px 22px rgba(31, 11, 46, 0.08);
+  }
+  .mobile-bnav-item {
+    border: none;
+    background: transparent;
+    color: var(--ink-500);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.18rem;
+    padding: 0.35rem 0.2rem;
+    border-radius: 10px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 46px;
+  }
+  .mobile-bnav-item svg { width: 19px; height: 19px; }
+  .mobile-bnav-item.active {
+    color: var(--plum-900);
+    background: var(--plum-50);
+  }
+  .mobile-bnav-item.active svg { color: var(--teal-600); }
+
+  .studio-main {
+    padding: 1.15rem 0.95rem calc(5.8rem + env(safe-area-inset-bottom));
+  }
+  .studio-header {
+    margin-bottom: 1.15rem;
+  }
+  .studio-header-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+  .studio-header-actions .sc-btn {
+    width: 100%;
+    padding: 0.62rem 0.7rem;
+    font-size: 0.8rem;
+    min-height: 44px;
+  }
+
+  .resume-spotlight {
+    grid-template-columns: 1fr;
+    padding: 1.1rem;
+    gap: 0.9rem;
+  }
+  .resume-thumb { width: 100%; height: 148px; }
+  .resume-spotlight .sc-btn { width: 100%; min-height: 44px; }
+
+  .theater-screen { padding: 1.05rem 1rem; min-height: 310px; }
   .stage-nav-arrow { display: none; }
   .transcript-columns { grid-template-columns: 1fr; }
   .reviews-summary { grid-template-columns: 1fr; }
-  .pt-course-meta h2 { max-width: 160px; }
+  .pt-course-meta h2 { max-width: 150px; }
+}
+
+/* Dedicated Phone View Refinements (<= 600px, iPhone / Android 360px-430px) */
+@media (max-width: 600px) {
+  .bento-card {
+    padding: 1.05rem 1rem;
+    border-radius: 18px;
+  }
+  .rhythm-top {
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .rhythm-days {
+    gap: 0.28rem;
+  }
+  .r-day {
+    padding: 0.42rem 0.1rem;
+    font-size: 0.65rem;
+    border-radius: 10px;
+  }
+  .filter-deck {
+    padding: 0.75rem;
+    gap: 0.65rem;
+  }
+  .filter-selects {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .filter-selects select {
+    width: 100%;
+    min-height: 42px;
+    font-size: 0.82rem;
+  }
+  .filter-selects select:last-child {
+    grid-column: 1 / -1;
+  }
+  .filter-search-box {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+  }
+  .filter-search-box input {
+    font-size: 16px;
+  }
+  .studio-course-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .inline-create-form {
+    min-width: 0 !important;
+    width: 100%;
+  }
+  .inline-create-form input {
+    font-size: 16px;
+  }
+  .unlock-banner {
+    padding: 1.15rem;
+  }
+  .unlock-banner .sc-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  /* Compact Single-Row Player Topbar on Phones */
+  .player-topbar {
+    padding: 0.6rem 0.75rem;
+    gap: 0.5rem;
+  }
+  .pt-left {
+    gap: 0.45rem;
+    flex: 1;
+    min-width: 0;
+  }
+  .pt-back-btn {
+    padding: 0.38rem 0.65rem;
+    font-size: 0.78rem;
+  }
+  .pt-divider,
+  .pt-track-badge {
+    display: none;
+  }
+  .pt-course-meta h2 {
+    font-size: 0.84rem;
+    max-width: none;
+  }
+  .pt-right {
+    gap: 0.35rem;
+  }
+  #ptRateBtn span,
+  #ptShareBtn span {
+    display: none;
+  }
+  .pt-pill-btn {
+    padding: 0.38rem 0.55rem;
+  }
+  .pt-popover {
+    right: -44px;
+    width: min(270px, calc(100vw - 1.5rem));
+  }
+
+  /* Touch-Friendly Media Controls & Captions */
+  .theater-lesson-title {
+    font-size: 1.18rem;
+  }
+  .theater-action-card {
+    font-size: 0.8rem;
+    padding: 0.65rem 0.85rem;
+  }
+  .theater-captions {
+    padding: 0.6rem 0.75rem;
+  }
+  .theater-captions p {
+    font-size: 0.82rem;
+  }
+  .theater-controls {
+    padding: 0.75rem 0.85rem 0.9rem;
+  }
+  .controls-bar {
+    gap: 0.5rem;
+  }
+  .ctrl-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .ctrl-btn {
+    min-height: 36px;
+    padding: 0.34rem 0.62rem;
+    font-size: 0.74rem;
+  }
+  .theater-lock-box {
+    padding: 1rem;
+  }
+  .theater-lock-actions {
+    flex-direction: column;
+  }
+  .theater-lock-actions .sc-btn {
+    width: 100%;
+  }
+
+  /* Swipeable Segmented Workspace Tabs */
+  .player-tabs-shell {
+    padding: 0.95rem 0.9rem 1.25rem;
+    border-radius: 18px;
+  }
+  .segmented-tabs {
+    display: flex;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-bottom: 1.1rem;
+  }
+  .segmented-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .seg-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 0.48rem 0.82rem;
+    font-size: 0.8rem;
+  }
+  .ov-metrics-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+
+  /* Auth Gate & Modals on Phone */
+  .auth-gate-shell {
+    padding: 1rem 0.85rem 2.2rem;
+  }
+  .auth-gate-topbar {
+    margin-bottom: 1.25rem;
+  }
+  .gate-top-right .sc-btn {
+    display: none;
+  }
+  .auth-gate-card {
+    padding: 1.35rem 1.15rem;
+    border-radius: 18px;
+  }
+  .auth-gate-card h1 {
+    font-size: 1.32rem;
+  }
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+  .studio-form input,
+  .studio-form select,
+  .note-composer textarea,
+  #ratingCommentInput,
+  .course-search-input-wrap input {
+    font-size: 16px;
+  }
+  .sc-modal-backdrop {
+    padding: 0.65rem;
+    align-items: flex-end;
+  }
+  .sc-modal {
+    padding: 1.35rem 1.15rem 1.5rem;
+    border-radius: 20px;
+  }
+  .toast-stack {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: calc(4.8rem + env(safe-area-inset-bottom));
+  }
+  .toast {
+    max-width: none;
+  }
 }
